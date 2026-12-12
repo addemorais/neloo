@@ -112,6 +112,9 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #ccc;border-rad
 <div id="comprovanteWrap" class="oculto">
 <div id="comprovante"></div>
 <div class="comp-botoes">
+<button class="imprimir" style="background:#25d366" onclick="compartilharWhats()">📲 Compartilhar no WhatsApp</button>
+</div>
+<div class="comp-botoes">
 <button class="imprimir" onclick="window.print()">🧾 Imprimir / Salvar PDF</button>
 <button class="fechar" onclick="document.getElementById('comprovanteWrap').classList.add('oculto')">Fechar</button>
 </div></div>
@@ -122,7 +125,7 @@ if(!dados){
   const antigos=JSON.parse(localStorage.getItem(CHAVE_ANTIGA)||'[]');
   dados={listas:['Geral'],clientes:antigos.map(c=>({...c,lista:'Geral',itensLista:c.itens?[{nome:c.itens,valor:Number(c.valor||0)}]:[]}))};
 }
-let filtro='todos', listaAtual='Todas', editandoId=null;
+let filtro='todos', listaAtual='Todas', editandoId=null, comprovanteId=null;
 const dinheiro=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function salvar(){localStorage.setItem(CHAVE,JSON.stringify(dados))}
@@ -169,7 +172,7 @@ function editar(id){
   calcTotal();form.scrollIntoView({behavior:'smooth'});
 }
 function comprovante(id){
-  const c=dados.clientes.find(x=>x.id===id);if(!c)return;
+  const c=dados.clientes.find(x=>x.id===id);if(!c)return;comprovanteId=id;
   const hoje=new Date().toLocaleDateString('pt-BR');
   document.getElementById('comprovante').innerHTML=`
   <div class="cab"><h2>🎉 ALEGRIA FESTAS 🎈</h2><p>Locação de Brinquedos • Curitiba/PR</p><p>WhatsApp (41) 99917-5542</p></div>
@@ -186,6 +189,18 @@ function comprovante(id){
   <p style="text-align:center;color:#666">Comprovante gerado em ${hoje}<br>Obrigado pela preferência! 🎈</p>`;
   document.getElementById('comprovanteWrap').classList.remove('oculto');
   window.scrollTo(0,0);
+}
+function textoComprovante(c){
+  const hoje=new Date().toLocaleDateString('pt-BR');
+  return `🎉 *ALEGRIA FESTAS* 🎈\nLocação de Brinquedos • Curitiba/PR\nWhatsApp (41) 99917-5542\n\n*COMPROVANTE DE LOCAÇÃO*\n\n*Cliente:* ${c.cliente}\n⏩ *Entrega:* ${c.entrega}\n⏪ *Retirada:* ${c.retirada}\n📍 *Endereço:* ${c.endereco}${c.obs?`\n📝 *Obs:* ${c.obs}`:''}\n\n${(c.itensLista||[]).map(i=>`🎁 ${i.nome} — ${dinheiro(i.valor)}`).join('\n')}\n\n*Total: ${dinheiro(totalCliente(c))}*\n${c.pago?'✓ *PAGO*':'⏳ *A PAGAR*'}\n\nComprovante gerado em ${hoje}\nObrigado pela preferência! 🎈`;
+}
+async function compartilharWhats(){
+  const c=dados.clientes.find(x=>x.id===comprovanteId);if(!c)return;
+  const texto=textoComprovante(c);
+  if(navigator.share){
+    try{await navigator.share({title:'Comprovante Alegria Festas',text:texto});return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
 }
 function alternar(id,campo){const c=dados.clientes.find(x=>x.id===id);c[campo]=!c[campo];salvar();render()}
 function excluir(id){if(confirm('Excluir esta ficha?')){dados.clientes=dados.clientes.filter(x=>x.id!==id);salvar();render()}}
