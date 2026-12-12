@@ -52,7 +52,7 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #ccc;border-rad
 </div>
 <button class="novo" onclick="abrirForm()">＋ Novo cliente</button>
 <form id="form" class="oculto">
-<h2>Novo cliente</h2>
+<h2 id="formTitulo">Novo cliente</h2>
 <label>Lista</label><select id="fLista"></select>
 <label>Número / nome do cliente</label><input id="fCliente" placeholder="Ex.: 005 — Maria" required>
 <label>Entrega</label><input id="fEntrega" placeholder="Ex.: Domingo 13/12 às 9h" required>
@@ -78,7 +78,7 @@ if(!dados){
   const antigos=JSON.parse(localStorage.getItem(CHAVE_ANTIGA)||'[]');
   dados={listas:['Geral'],clientes:antigos.map(c=>({...c,lista:'Geral',itensLista:c.itens?[{nome:c.itens,valor:Number(c.valor||0)}]:[]}))};
 }
-let filtro='todos', listaAtual='Todas';
+let filtro='todos', listaAtual='Todas', editandoId=null;
 const dinheiro=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function salvar(){localStorage.setItem(CHAVE,JSON.stringify(dados))}
@@ -92,6 +92,10 @@ function novaLista(){
 }
 function trocarLista(v){listaAtual=v;render()}
 function abrirForm(){
+  editandoId=null;
+  document.getElementById('formTitulo').textContent='Novo cliente';
+  document.getElementById('form').reset();
+  document.getElementById('itensForm').innerHTML='';
   document.getElementById('form').classList.toggle('oculto');
   const sel=document.getElementById('fLista');
   sel.innerHTML=dados.listas.map(l=>`<option ${l===listaAtual?'selected':''}>${esc(l)}</option>`).join('');
@@ -107,6 +111,18 @@ function addItem(nome='',valor=''){
 function calcTotal(){
   const t=[...document.querySelectorAll('.item-valor')].reduce((s,i)=>s+Number(i.value||0),0);
   document.getElementById('totalForm').textContent=dinheiro(t);return t;
+}
+function editar(id){
+  const c=dados.clientes.find(x=>x.id===id);if(!c)return;
+  editandoId=id;
+  document.getElementById('formTitulo').textContent='Editar cliente';
+  const form=document.getElementById('form');form.classList.remove('oculto');
+  document.getElementById('fLista').innerHTML=dados.listas.map(l=>`<option ${l===c.lista?'selected':''}>${esc(l)}</option>`).join('');
+  fCliente.value=c.cliente||'';fEntrega.value=c.entrega||'';fRetirada.value=c.retirada||'';
+  fEndereco.value=c.endereco||'';fObs.value=c.obs||'';fTelefone.value=c.telefone||'';
+  document.getElementById('itensForm').innerHTML='';
+  (c.itensLista&&c.itensLista.length?c.itensLista:[{nome:'',valor:''}]).forEach(i=>addItem(i.nome,i.valor));
+  calcTotal();form.scrollIntoView({behavior:'smooth'});
 }
 function alternar(id,campo){const c=dados.clientes.find(x=>x.id===id);c[campo]=!c[campo];salvar();render()}
 function excluir(id){if(confirm('Excluir esta ficha?')){dados.clientes=dados.clientes.filter(x=>x.id!==id);salvar();render()}}
@@ -139,14 +155,16 @@ function render(){
     <div class="acoes">
       ${c.telefone?`<a href="tel:${esc(c.telefone)}">📞 Ligar</a>`:''}
       ${c.endereco?`<a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.endereco+', Curitiba')}">🧭 Como chegar</a>`:''}
-      <button class="excluir" onclick="excluir(${c.id})">🗑️</button>
+      <button onclick="editar(${c.id})">✏️ Editar</button><button class="excluir" onclick="excluir(${c.id})">🗑️</button>
     </div>
   </article>`).join(''):'<div class="vazio">Nenhuma ficha nesta lista ainda.<br>Toque em ＋ Novo cliente e preencha os campos. 🎈</div>';
 }
 document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('.filtros button').forEach(x=>x.classList.toggle('ativo',x===b));render()});
 document.getElementById('form').onsubmit=e=>{e.preventDefault();
   const itensLista=[...document.querySelectorAll('#itensForm .item-linha')].map(l=>({nome:l.querySelector('.item-nome').value.trim(),valor:Number(l.querySelector('.item-valor').value||0)})).filter(i=>i.nome);
-  dados.clientes.push({id:Date.now(),lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:fEndereco.value,obs:fObs.value,telefone:fTelefone.value,entregue:false,retirado:false,pago:false});
+  const ficha={lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:fEndereco.value,obs:fObs.value,telefone:fTelefone.value};
+  if(editandoId){Object.assign(dados.clientes.find(x=>x.id===editandoId),ficha);editandoId=null;}
+  else dados.clientes.push({id:Date.now(),...ficha,entregue:false,retirado:false,pago:false});
   listaAtual=fLista.value;salvar();e.target.reset();document.getElementById('itensForm').innerHTML='';e.target.classList.add('oculto');render()};
 salvar();render();
 </script></body></html>
