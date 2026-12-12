@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alegria Festas — Fichas de Clientes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Arial,sans-serif;background:#fff6f8;color:#222}
+header{background:#ff5a8a;color:#fff;text-align:center;padding:18px 12px}header h1{margin:0;font-size:26px}header p{margin:4px 0 0}
+.resumo{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;max-width:720px;margin:auto}
+.resumo div{background:#fff;border:2px solid #ffd166;border-radius:16px;padding:12px;text-align:center}
+.resumo b{display:block;font-size:22px;color:#b3004b}.resumo span{font-size:13px;color:#555}
+.filtros{display:flex;gap:8px;overflow:auto;padding:0 12px 12px;max-width:720px;margin:auto}
+.filtros button,.novo{border:0;border-radius:999px;padding:11px 16px;font-weight:700;background:#fff;border:2px solid #2ec4b6;color:#087f73;white-space:nowrap}
+.filtros button.ativo{background:#2ec4b6;color:#fff}
+.novo{display:block;margin:0 auto 14px;background:#ffd166;border-color:#ffd166;color:#7a4d00;font-size:16px}
+main{max-width:720px;margin:auto;padding:0 12px 30px}
+.card{background:#fff;border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 4px 18px #0001;border-top:8px solid #2ec4b6}
+.card.concluido{opacity:.65;border-top-color:#35c759}
+.topo{display:flex;justify-content:space-between;gap:10px}.topo h2{margin:0;font-size:21px}.valor{font-size:21px;font-weight:800;color:#b3004b;white-space:nowrap}
+p{margin:7px 0;line-height:1.4}.obs{color:#555}
+.botoes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.toggle{border:2px solid #ccc;background:#f2f2f2;color:#666;border-radius:14px;padding:14px 4px;font-size:15px;font-weight:800}
+.toggle.on{background:#35c759;border-color:#35c759;color:#fff}
+.acoes{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acoes a,.acoes button{flex:1;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:11px 6px;font-weight:700;background:#e8f8f6;color:#087f73;font-size:14px}
+.acoes .excluir{background:#ffe3e3;color:#b00020;flex:0 0 52px}
+form{background:#fff;border-radius:20px;padding:16px;margin:0 12px 16px;max-width:696px}
+@media(min-width:744px){form{margin-left:auto;margin-right:auto}}
+form h2{margin-top:0}label{display:block;font-weight:700;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1.5px solid #ccc;border-radius:12px;font-size:16px}
+.salvar{width:100%;margin-top:16px;border:0;border-radius:14px;padding:15px;background:#ff5a8a;color:#fff;font-size:17px;font-weight:800}
+.oculto{display:none}.vazio{text-align:center;color:#777;padding:30px}
+</style></head><body>
+<header><h1>🎉 ALEGRIA FESTAS 🎈</h1><p>Fichas de clientes — entregar, retirar e receber</p></header>
+<section class="resumo">
+<div><b id="rEntregar">0</b><span>a entregar</span></div>
+<div><b id="rRetirar">0</b><span>a retirar</span></div>
+<div><b id="rRecebido">R$ 0</b><span>já recebido</span></div>
+<div><b id="rFalta">R$ 0</b><span>falta receber</span></div>
+</section>
+<button class="novo" onclick="document.getElementById('form').classList.toggle('oculto')">＋ Novo cliente</button>
+<form id="form" class="oculto">
+<h2>Novo cliente</h2>
+<label>Número / nome do cliente</label><input id="fCliente" placeholder="Ex.: 008 — Maria" required>
+<label>Entrega</label><input id="fEntrega" placeholder="Ex.: Sábado 20/12 às 9h" required>
+<label>Retirada</label><input id="fRetirada" placeholder="Ex.: Domingo de manhã">
+<label>Itens</label><textarea id="fItens" rows="2" placeholder="Ex.: Cama 3,5 m + 6 jogos de mesas"></textarea>
+<label>Valor (R$)</label><input id="fValor" type="number" step="0.01" min="0" placeholder="300">
+<label>Endereço</label><input id="fEndereco" placeholder="Rua, número, bairro">
+<label>Observação</label><input id="fObs" placeholder="Ex.: vai ficar na frente">
+<label>Telefone / WhatsApp</label><input id="fTelefone" inputmode="tel" placeholder="41999999999">
+<button class="salvar" type="submit">Salvar ficha</button>
+</form>
+<nav class="filtros">
+<button data-f="todos" class="ativo">Todos</button><button data-f="entregar">A entregar</button>
+<button data-f="retirar">A retirar</button><button data-f="concluidos">Concluídos</button>
+</nav>
+<main id="lista"></main>
+<script>
+const CHAVE='alegria_festas_fichas_v1';
+const iniciais=[];
+let clientes=JSON.parse(localStorage.getItem(CHAVE)||'null')||iniciais;
+let filtro='todos';
+const dinheiro=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function salvar(){localStorage.setItem(CHAVE,JSON.stringify(clientes))}
+function alternar(id,campo){const c=clientes.find(x=>x.id===id);c[campo]=!c[campo];salvar();render()}
+function excluir(id){if(confirm('Excluir esta ficha?')){clientes=clientes.filter(x=>x.id!==id);salvar();render()}}
+function render(){
+ document.getElementById('rEntregar').textContent=clientes.filter(c=>!c.entregue).length;
+ document.getElementById('rRetirar').textContent=clientes.filter(c=>c.entregue&&!c.retirado).length;
+ const rec=clientes.filter(c=>c.pago).reduce((s,c)=>s+Number(c.valor||0),0);
+ const tot=clientes.reduce((s,c)=>s+Number(c.valor||0),0);
+ document.getElementById('rRecebido').textContent=dinheiro(rec);
+ document.getElementById('rFalta').textContent=dinheiro(tot-rec);
+ let lista=clientes.filter(c=>filtro==='todos'||(filtro==='entregar'&&!c.entregue)||(filtro==='retirar'&&c.entregue&&!c.retirado)||(filtro==='concluidos'&&c.entregue&&c.retirado&&c.pago));
+ document.getElementById('lista').innerHTML=lista.length?lista.map(c=>`
+ <article class="card ${c.entregue&&c.retirado&&c.pago?'concluido':''}">
+  <div class="topo"><h2>${esc(c.cliente)}</h2><div class="valor">${dinheiro(c.valor)}</div></div>
+  <p>⏩ <b>Entrega:</b> ${esc(c.entrega)}<br>⏪ <b>Retirada:</b> ${esc(c.retirada)}</p>
+  <p>🎁 ${esc(c.itens)}</p><p>📍 ${esc(c.endereco)}</p>
+  ${c.obs?`<p class="obs">📝 ${esc(c.obs)}</p>`:''}
+  <div class="botoes">
+   <button class="toggle ${c.entregue?'on':''}" onclick="alternar(${c.id},'entregue')">${c.entregue?'☑':'☐'} Entregue</button>
+   <button class="toggle ${c.retirado?'on':''}" onclick="alternar(${c.id},'retirado')">${c.retirado?'☑':'☐'} Retirado</button>
+   <button class="toggle ${c.pago?'on':''}" onclick="alternar(${c.id},'pago')">${c.pago?'☑':'☐'} Pago</button>
+  </div>
+  <div class="acoes">
+   ${c.telefone?`<a href="tel:${esc(c.telefone)}">📞 Ligar</a>`:''}
+   ${c.endereco?`<a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.endereco+', Curitiba')}">🧭 Como chegar</a>`:''}
+   <button class="excluir" onclick="excluir(${c.id})">🗑️</button>
+  </div>
+ </article>`).join(''):'<div class="vazio">Nenhuma ficha ainda. Toque em ＋ Novo cliente e preencha os campos. 🎈</div>';
+}
+document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('.filtros button').forEach(x=>x.classList.toggle('ativo',x===b));render()});
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+ clientes.push({id:Date.now(),cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itens:fItens.value,valor:Number(fValor.value||0),endereco:fEndereco.value,obs:fObs.value,telefone:fTelefone.value,entregue:false,retirado:false,pago:false});
+ salvar();e.target.reset();e.target.classList.add('oculto');render();window.scrollTo(0,document.body.scrollHeight)};
+salvar();render();
+</script></body></html>
