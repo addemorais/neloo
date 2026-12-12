@@ -38,6 +38,21 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #ccc;border-rad
 .total-form{background:#ffd166;border-radius:14px;padding:13px;text-align:center;font-size:19px;font-weight:800;color:#7a4d00;margin-top:14px}
 .salvar{width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px;background:#ff5a8a;color:#fff;font-size:17px;font-weight:800}
 .oculto{display:none}.vazio{text-align:center;color:#777;padding:30px}
+
+#comprovanteWrap{position:fixed;inset:0;background:#0008;overflow:auto;padding:14px;z-index:10}
+#comprovante{background:#fff;border-radius:18px;max-width:640px;margin:auto;padding:22px}
+#comprovante .cab{background:#ff5a8a;color:#fff;text-align:center;border-radius:14px;padding:16px}
+#comprovante .cab h2{margin:0;font-size:25px}#comprovante .cab p{margin:4px 0 0}
+#comprovante table{width:100%;border-collapse:collapse;margin:14px 0}
+#comprovante td,#comprovante th{border-bottom:1.5px solid #ffd166;padding:9px 6px;text-align:left}
+#comprovante td:last-child,#comprovante th:last-child{text-align:right;white-space:nowrap}
+#comprovante .total td{font-size:19px;font-weight:800;color:#b3004b;border-bottom:0}
+.carimbo{display:inline-block;border:3px solid #35c759;color:#1d8a3e;border-radius:10px;padding:5px 16px;font-weight:900;font-size:19px;transform:rotate(-3deg)}
+.carimbo.aberto{border-color:#ff9500;color:#c46a00}
+.comp-botoes{display:flex;gap:10px;max-width:640px;margin:14px auto 0}
+.comp-botoes button{flex:1;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800}
+.comp-botoes .imprimir{background:#ff5a8a;color:#fff}.comp-botoes .fechar{background:#fff;color:#444}
+@media print{body>*{display:none!important}#comprovanteWrap{display:block!important;position:static;background:#fff;padding:0;overflow:visible}.comp-botoes{display:none!important}#comprovante{box-shadow:none;border-radius:0;max-width:none}}
 </style></head><body>
 <header><h1>🎉 ALEGRIA FESTAS 🎈</h1><p>Fichas de clientes — entregar, retirar e receber</p></header>
 <section class="resumo">
@@ -71,6 +86,12 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #ccc;border-rad
 <button data-f="retirar">A retirar</button><button data-f="concluidos">Concluídos</button>
 </nav>
 <main id="lista"></main>
+<div id="comprovanteWrap" class="oculto">
+<div id="comprovante"></div>
+<div class="comp-botoes">
+<button class="imprimir" onclick="window.print()">🧾 Imprimir / Salvar PDF</button>
+<button class="fechar" onclick="document.getElementById('comprovanteWrap').classList.add('oculto')">Fechar</button>
+</div></div>
 <script>
 const CHAVE='alegria_festas_fichas_v2', CHAVE_ANTIGA='alegria_festas_fichas_v1';
 let dados=JSON.parse(localStorage.getItem(CHAVE)||'null');
@@ -124,6 +145,25 @@ function editar(id){
   (c.itensLista&&c.itensLista.length?c.itensLista:[{nome:'',valor:''}]).forEach(i=>addItem(i.nome,i.valor));
   calcTotal();form.scrollIntoView({behavior:'smooth'});
 }
+function comprovante(id){
+  const c=dados.clientes.find(x=>x.id===id);if(!c)return;
+  const hoje=new Date().toLocaleDateString('pt-BR');
+  document.getElementById('comprovante').innerHTML=`
+  <div class="cab"><h2>🎉 ALEGRIA FESTAS 🎈</h2><p>Locação de Brinquedos • Curitiba/PR</p><p>WhatsApp (41) 99917-5542</p></div>
+  <h3 style="text-align:center">COMPROVANTE DE LOCAÇÃO</h3>
+  <p><b>Cliente:</b> ${esc(c.cliente)}<br>
+  ⏩ <b>Entrega:</b> ${esc(c.entrega)}<br>
+  ⏪ <b>Retirada:</b> ${esc(c.retirada)}<br>
+  📍 <b>Endereço:</b> ${esc(c.endereco)}
+  ${c.obs?`<br>📝 <b>Obs:</b> ${esc(c.obs)}`:''}</p>
+  <table><tr><th>Item</th><th>Valor</th></tr>
+  ${(c.itensLista||[]).map(i=>`<tr><td>🎁 ${esc(i.nome)}</td><td>${dinheiro(i.valor)}</td></tr>`).join('')}
+  <tr class="total"><td>Total</td><td>${dinheiro(totalCliente(c))}</td></tr></table>
+  <p style="text-align:center"><span class="carimbo ${c.pago?'':'aberto'}">${c.pago?'✓ PAGO':'A PAGAR'}</span></p>
+  <p style="text-align:center;color:#666">Comprovante gerado em ${hoje}<br>Obrigado pela preferência! 🎈</p>`;
+  document.getElementById('comprovanteWrap').classList.remove('oculto');
+  window.scrollTo(0,0);
+}
 function alternar(id,campo){const c=dados.clientes.find(x=>x.id===id);c[campo]=!c[campo];salvar();render()}
 function excluir(id){if(confirm('Excluir esta ficha?')){dados.clientes=dados.clientes.filter(x=>x.id!==id);salvar();render()}}
 function render(){
@@ -155,7 +195,7 @@ function render(){
     <div class="acoes">
       ${c.telefone?`<a href="tel:${esc(c.telefone)}">📞 Ligar</a>`:''}
       ${c.endereco?`<a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.endereco+', Curitiba')}">🧭 Como chegar</a>`:''}
-      <button onclick="editar(${c.id})">✏️ Editar</button><button class="excluir" onclick="excluir(${c.id})">🗑️</button>
+      <button onclick="comprovante(${c.id})">🧾 Comprovante</button><button onclick="editar(${c.id})">✏️ Editar</button><button class="excluir" onclick="excluir(${c.id})">🗑️</button>
     </div>
   </article>`).join(''):'<div class="vazio">Nenhuma ficha nesta lista ainda.<br>Toque em ＋ Novo cliente e preencha os campos. 🎈</div>';
 }
