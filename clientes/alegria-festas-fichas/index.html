@@ -160,6 +160,17 @@ header h1{font-size:29px;letter-spacing:.5px}
 <div id="itensForm"></div>
 <button type="button" class="novo-item" onclick="addItem()">＋ Novo item</button>
 <div class="total-form">Total do cliente: <span id="totalForm">R$ 0,00</span></div>
+<label>💰 Tem sinal?</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button type="button" id="sinalNao" class="toggle on" onclick="setSinal(false)">Não</button>
+<button type="button" id="sinalSim" class="toggle" onclick="setSinal(true)">Sim, tem sinal</button>
+</div>
+<div id="sinalCampos" class="oculto">
+<label>Valor do sinal (R$)</label><input id="fSinal" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Ex.: 150" oninput="calcTotal()">
+<label>Forma de pagamento do sinal</label>
+<select id="fForma"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>Outro</option></select>
+<div class="total-form" style="background:#e3f9e8;color:#1d8a3e">Restante a receber: <span id="restanteForm">R$ 0,00</span></div>
+</div>
 <label>Endereço</label><input id="fEndereco" placeholder="Rua, número, bairro">
 <label>Observação</label><input id="fObs" placeholder="Ex.: vai ficar na frente">
 <label>Telefone / WhatsApp</label><input id="fTelefone" inputmode="tel" placeholder="41999999999">
@@ -187,7 +198,7 @@ const SUPABASE_KEY='sb_publishable_MnuO351R9Yuoi4_OXXd3OQ_vykl7L9b';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const locaisAntigos=(()=>{try{const v2=JSON.parse(localStorage.getItem('alegria_festas_fichas_v2')||'null');if(v2&&v2.clientes)return v2.clientes;return JSON.parse(localStorage.getItem('alegria_festas_fichas_v1')||'[]')}catch(e){return[]}})();
 let dados={listas:JSON.parse(localStorage.getItem('alegria_listas')||'["Geral"]'),clientes:[]};
-let filtro='todos', listaAtual='Todas', editandoId=null, comprovanteId=null;
+let filtro='todos', listaAtual='Todas', editandoId=null, comprovanteId=null, temSinal=false;
 const dinheiro=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function salvar(){localStorage.setItem('alegria_listas',JSON.stringify(dados.listas))}
@@ -277,7 +288,7 @@ function abrirForm(){
   editandoId=null;
   document.getElementById('formTitulo').textContent='Novo cliente';
   document.getElementById('form').reset();
-  document.getElementById('itensForm').innerHTML='';
+  document.getElementById('itensForm').innerHTML='';setSinal(false);
   document.getElementById('form').classList.toggle('oculto');
   const sel=document.getElementById('fLista');
   sel.innerHTML=dados.listas.map(l=>`<option ${l===listaAtual?'selected':''}>${esc(l)}</option>`).join('');
@@ -292,13 +303,23 @@ function addItem(nome='',valor='',qtd=1){
   document.getElementById('itensForm').appendChild(div);calcTotal();
   if(nome)div.querySelector('.item-valor').focus();
 }
+function setSinal(sim){
+  temSinal=sim;
+  document.getElementById('sinalSim').classList.toggle('on',sim);
+  document.getElementById('sinalNao').classList.toggle('on',!sim);
+  document.getElementById('sinalCampos').classList.toggle('oculto',!sim);
+  calcTotal();
+}
 function mudaQtd(btn,delta){
   const input=btn.parentElement.querySelector('.item-qtd');
   input.value=Math.max(1,Number(input.value||1)+delta);calcTotal();
 }
 function calcTotal(){
   const t=[...document.querySelectorAll('#itensForm .item-linha')].reduce((s,l)=>s+Number(l.querySelector('.item-qtd').value||1)*Number(l.querySelector('.item-valor').value||0),0);
-  document.getElementById('totalForm').textContent=dinheiro(t);return t;
+  document.getElementById('totalForm').textContent=dinheiro(t);
+  const sinal=temSinal?Number(document.getElementById('fSinal')?.value||0):0;
+  const r=document.getElementById('restanteForm');if(r)r.textContent=dinheiro(Math.max(0,t-sinal));
+  return t;
 }
 function editar(id){
   const c=dados.clientes.find(x=>x.id===id);if(!c)return;
@@ -308,6 +329,9 @@ function editar(id){
   document.getElementById('fLista').innerHTML=dados.listas.map(l=>`<option ${l===c.lista?'selected':''}>${esc(l)}</option>`).join('');
   fCliente.value=c.cliente||'';fEntrega.value=dataValida(c.entrega)?c.entrega.slice(0,16):'';fRetirada.value=dataValida(c.retirada)?c.retirada.slice(0,16):'';
   fEndereco.value=c.endereco||'';fObs.value=c.obs||'';fTelefone.value=c.telefone||'';
+  setSinal(Number(c.sinal||0)>0);
+  document.getElementById('fSinal').value=c.sinal||'';
+  if(c.forma_pagamento)document.getElementById('fForma').value=c.forma_pagamento;
   document.getElementById('itensForm').innerHTML='';
   (c.itensLista&&c.itensLista.length?c.itensLista:[{nome:'',valor:''}]).forEach(i=>addItem(i.nome,i.valorUnit??(i.qtd?i.valor/i.qtd:i.valor),i.qtd||1));
   calcTotal();form.scrollIntoView({behavior:'smooth'});
@@ -326,14 +350,15 @@ function comprovante(id){
   <table><tr><th>Item</th><th>Valor</th></tr>
   ${(c.itensLista||[]).map(i=>`<tr><td>🎁 ${i.qtd&&i.qtd>1?i.qtd+' × ':''}${esc(i.nome)}</td><td>${dinheiro(i.valor)}</td></tr>`).join('')}
   <tr class="total"><td>Total</td><td>${dinheiro(totalCliente(c))}</td></tr></table>
-  <p style="text-align:center"><span class="carimbo ${c.pago?'':'aberto'}">${c.pago?'✓ PAGO':'A PAGAR'}</span></p>
+  ${Number(c.sinal||0)>0?`<p style="text-align:center">💰 <b>Sinal pago:</b> ${dinheiro(c.sinal)}${c.forma_pagamento?' ('+esc(c.forma_pagamento)+')':''}<br><b>Restante a receber:</b> ${dinheiro(Math.max(0,totalCliente(c)-Number(c.sinal||0)))}</p>`:''}
+  <p style="text-align:center"><span class="carimbo ${c.pago?'':'aberto'}">${c.pago?'✓ PAGO':Number(c.sinal||0)>0?'SINAL PAGO':'A PAGAR'}</span></p>
   <p style="text-align:center;color:#666">Comprovante gerado em ${hoje}<br>Obrigado pela preferência! 🎈</p>`;
   document.getElementById('comprovanteWrap').classList.remove('oculto');
   window.scrollTo(0,0);
 }
 function textoComprovante(c){
   const hoje=new Date().toLocaleDateString('pt-BR');
-  return `🎉 *ALEGRIA FESTAS* 🎈\nLocação de Brinquedos • Curitiba/PR\nWhatsApp (41) 99917-5542\n\n*COMPROVANTE DE LOCAÇÃO*\n\n*Cliente:* ${c.cliente}\n⏩ *Entrega:* ${fmtData(c.entrega)}\n⏪ *Retirada:* ${fmtData(c.retirada)}\n📍 *Endereço:* ${c.endereco}${c.obs?`\n📝 *Obs:* ${c.obs}`:''}\n\n${(c.itensLista||[]).map(i=>`🎁 ${i.qtd&&i.qtd>1?i.qtd+' × ':''}${i.nome} — ${dinheiro(i.valor)}`).join('\n')}\n\n*Total: ${dinheiro(totalCliente(c))}*\n${c.pago?'✓ *PAGO*':'⏳ *A PAGAR*'}\n\nComprovante gerado em ${hoje}\nObrigado pela preferência! 🎈`;
+  return `🎉 *ALEGRIA FESTAS* 🎈\nLocação de Brinquedos • Curitiba/PR\nWhatsApp (41) 99917-5542\n\n*COMPROVANTE DE LOCAÇÃO*\n\n*Cliente:* ${c.cliente}\n⏩ *Entrega:* ${fmtData(c.entrega)}\n⏪ *Retirada:* ${fmtData(c.retirada)}\n📍 *Endereço:* ${c.endereco}${c.obs?`\n📝 *Obs:* ${c.obs}`:''}\n\n${(c.itensLista||[]).map(i=>`🎁 ${i.qtd&&i.qtd>1?i.qtd+' × ':''}${i.nome} — ${dinheiro(i.valor)}`).join('\n')}\n\n*Total: ${dinheiro(totalCliente(c))}*\n${Number(c.sinal||0)>0?`💰 *Sinal pago:* ${dinheiro(c.sinal)}${c.forma_pagamento?' ('+c.forma_pagamento+')':''}\n*Restante a receber:* ${dinheiro(Math.max(0,totalCliente(c)-Number(c.sinal||0)))}\n`:''}${c.pago?'✓ *PAGO*':Number(c.sinal||0)>0?'✓ *SINAL PAGO*':'⏳ *A PAGAR*'}\n\nComprovante gerado em ${hoje}\nObrigado pela preferência! 🎈`;
 }
 async function compartilharWhats(){
   const c=dados.clientes.find(x=>x.id===comprovanteId);if(!c)return;
@@ -350,7 +375,7 @@ function render(){
   const daLista=dados.clientes.filter(c=>listaAtual==='Todas'||c.lista===listaAtual);
   document.getElementById('rEntregar').textContent=daLista.filter(c=>!c.entregue).length;
   document.getElementById('rRetirar').textContent=daLista.filter(c=>c.entregue&&!c.retirado).length;
-  const rec=daLista.filter(c=>c.pago).reduce((s,c)=>s+totalCliente(c),0);
+  const rec=daLista.reduce((s,c)=>s+(c.pago?totalCliente(c):Math.min(Number(c.sinal||0),totalCliente(c))),0);
   const tot=daLista.reduce((s,c)=>s+totalCliente(c),0);
   document.getElementById('rRecebido').textContent=dinheiro(rec);
   document.getElementById('rFalta').textContent=dinheiro(tot-rec);
@@ -376,6 +401,7 @@ function render(){
       ${(c.itensLista||[]).map(i=>`<div><span>🎁 ${i.qtd&&i.qtd>1?i.qtd+' × ':''}${esc(i.nome)}</span><b>${dinheiro(i.valor)}</b></div>`).join('')}
       <div class="total"><span>Total</span><span>${dinheiro(totalCliente(c))}</span></div>
     </div>
+    ${Number(c.sinal||0)>0?`<p>💰 <b>Sinal:</b> ${dinheiro(c.sinal)}${c.forma_pagamento?' ('+esc(c.forma_pagamento)+')':''} • <b>Restante:</b> ${dinheiro(Math.max(0,totalCliente(c)-Number(c.sinal||0)))}</p>`:''}
     <p>📍 ${esc(c.endereco)}</p>
     ${c.obs?`<p class="obs">📝 ${esc(c.obs)}</p>`:''}
     <div class="botoes">
@@ -403,7 +429,7 @@ document.getElementById('form').onsubmit=async e=>{e.preventDefault();
     if(usados+i.qtd>estoque)conflitos.push(`${i.nome}: você tem ${estoque}, já estão reservados ${usados} nesse dia e está tentando alugar mais ${i.qtd}`);
   });
   if(conflitos.length&&!confirm('⚠️ Atenção ao estoque:\n\n'+conflitos.join('\n')+'\n\nSalvar mesmo assim?'))return;
-  const ficha={lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itens:itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:fEndereco.value,obs:fObs.value,telefone:fTelefone.value,updated_at:new Date().toISOString()};
+  const ficha={lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itens:itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:fEndereco.value,obs:fObs.value,telefone:fTelefone.value,sinal:temSinal?Number(fSinal.value||0):0,forma_pagamento:temSinal?fForma.value:null,updated_at:new Date().toISOString()};
   let error;
   if(editandoId){({error}=await sb.from('alegria_clientes').update(ficha).eq('id',editandoId));editandoId=null;}
   else{({error}=await sb.from('alegria_clientes').insert(ficha));}
