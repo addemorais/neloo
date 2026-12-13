@@ -107,6 +107,8 @@ header h1{font-size:29px;letter-spacing:.5px}
 .toggle.destaque{outline:3px solid #ffd166;outline-offset:2px;animation:pulsa 1.6s infinite}
 @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .proxima-acao{font-size:13px;font-weight:800;color:#b3004b;margin-top:10px}
+
+.foto-montagem{width:100%;border-radius:16px;margin:10px 0;display:block}
 </style></head><body>
 <div id="login"><div class="caixa">
 <div style="font-size:44px">🎉🎈</div><h2>ALEGRIA FESTAS</h2>
@@ -229,6 +231,10 @@ async function carregar(){
   const {data,error}=await sb.from('alegria_clientes').select('*').order('created_at',{ascending:true});
   if(error){alert('Erro ao carregar: '+error.message);return}
   dados.clientes=data.map(c=>({...c,itensLista:c.itens||[]}));
+  await Promise.all(dados.clientes.filter(c=>c.foto_path).map(async c=>{
+    const {data:assinada}=await sb.storage.from('alegria-fotos').createSignedUrl(c.foto_path,3600);
+    if(assinada)c.foto_url=assinada.signedUrl;
+  }));
   data.forEach(c=>{if(c.lista&&!dados.listas.includes(c.lista))dados.listas.push(c.lista)});
   salvar();render();
   document.getElementById('btnImportar').classList.toggle('oculto',!(locaisAntigos.length&&!localStorage.getItem('alegria_importado')));
@@ -360,6 +366,23 @@ async function enviarMsg(id,tipo){
   if(navigator.share){try{await navigator.share({title:'Alegria Festas',text:texto});return}catch(e){if(e.name==='AbortError')return}}
   await navigator.clipboard.writeText(texto);alert('Mensagem copiada! Cole no WhatsApp do cliente.');
 }
+async function enviarFoto(id,input){
+  const arquivo=input.files&&input.files[0];if(!arquivo)return;
+  try{
+    const bitmap=await createImageBitmap(arquivo);
+    const escala=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(bitmap.width*escala);canvas.height=Math.round(bitmap.height*escala);
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.82));
+    const caminho=id+'/'+Date.now()+'.jpg';
+    const {error:erroUpload}=await sb.storage.from('alegria-fotos').upload(caminho,blob,{contentType:'image/jpeg',upsert:true});
+    if(erroUpload)throw erroUpload;
+    const {error}=await sb.from('alegria_clientes').update({foto_path:caminho,updated_at:new Date().toISOString()}).eq('id',id);
+    if(error)throw error;
+    alert('Foto da montagem salva na ficha! 📸');carregar();
+  }catch(e){alert('Erro ao enviar a foto: '+e.message)}
+}
 function comprovante(id){
   const c=dados.clientes.find(x=>x.id===id);if(!c)return;comprovanteId=id;
   const hoje=new Date().toLocaleDateString('pt-BR');
@@ -426,6 +449,7 @@ function render(){
       <div class="total"><span>Total</span><span>${dinheiro(totalCliente(c))}</span></div>
     </div>
     ${Number(c.sinal||0)>0?`<p>💰 <b>Sinal:</b> ${dinheiro(c.sinal)}${c.forma_pagamento?' ('+esc(c.forma_pagamento)+')':''} • <b>Restante:</b> ${dinheiro(Math.max(0,totalCliente(c)-Number(c.sinal||0)))}</p>`:''}
+    ${c.foto_url?`<a href="${c.foto_url}" target="_blank"><img class="foto-montagem" src="${c.foto_url}" alt="Foto da montagem"></a>`:''}
     <p>📍 ${esc(c.endereco)}</p>
     ${c.obs?`<p class="obs">📝 ${esc(c.obs)}</p>`:''}
     <div class="botoes">
@@ -444,6 +468,7 @@ function render(){
       ${c.telefone?`<a href="tel:${esc(c.telefone)}">📞 Ligar</a>`:''}
       ${foneWhats(c.telefone)?`<a target="_blank" href="https://wa.me/${foneWhats(c.telefone)}?text=${encodeURIComponent(textoComprovante(c))}">💬 WhatsApp cliente</a>`:''}
       ${c.endereco?`<a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.endereco+', Curitiba')}">🧭 Como chegar</a>`:''}
+      <label style="flex:1;text-align:center;border-radius:12px;padding:11px 6px;font-weight:700;background:#fff3e0;color:#c46a00;font-size:14px;cursor:pointer">📸 ${c.foto_path?'Trocar foto':'Foto da montagem'}<input type="file" accept="image/*" capture="environment" style="display:none" onchange="enviarFoto('${c.id}',this)"></label>
       <button onclick="comprovante('${c.id}')">🧾 Comprovante</button><button onclick="editar('${c.id}')">✏️ Editar</button><button class="excluir" onclick="excluir('${c.id}')">🗑️</button>
     </div>
   </article>`).join(''):'<div class="vazio">Nenhuma ficha nesta lista ainda.<br>Toque em ＋ Novo cliente e preencha os campos. 🎈</div>';
