@@ -148,8 +148,8 @@ input.erro{border-color:#e53935!important;background:#fff5f5}
 <h2 id="formTitulo">Novo cliente</h2>
 <label>Lista</label><select id="fLista"></select>
 <label>Número / nome do cliente</label><input id="fCliente" placeholder="Ex.: 005 — Maria" required>
-<label>⏩ Entrega (data e hora)</label><input id="fEntrega" type="datetime-local" required>
-<label>⏪ Retirada (data e hora)</label><input id="fRetirada" type="datetime-local">
+<label>⏩ Entrega (dia/mês/ano e hora 24h)</label><input id="fEntrega" inputmode="numeric" placeholder="Ex.: 14/12/2026 14:00" oninput="mascaraDataHora(this)" required>
+<label>⏪ Retirada (dia/mês/ano e hora 24h)</label><input id="fRetirada" inputmode="numeric" placeholder="Ex.: 15/12/2026 09:00" oninput="mascaraDataHora(this)">
 <label>Itens</label>
 <div class="rapidos"><b>Toque pra adicionar o item:</b>
 <div>🛏️ <b style="display:inline">Cama elástica</b> — escolha a medida:</div>
@@ -222,6 +222,28 @@ function salvar(){localStorage.setItem('alegria_listas',JSON.stringify(dados.lis
 const ESTOQUE={'Cama elástica 2 m':2,'Cama elástica 2,5 m':2,'Cama elástica 3 m':6,'Cama elástica 3,5 m':8,'Cama elástica 4 m':3,'Piscina de bolinhas':5,'Jogos de mesas e cadeiras':60,'Mesa de pebolim':2,'Mesa de sinuca':1};
 function dataValida(v){const d=new Date(v);return v&&!isNaN(d)&&String(v).includes('T')?d:null}
 function fmtData(v){const d=dataValida(v);if(!d)return v||'—';return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function mascaraDataHora(input){
+  let d=input.value.replace(/\D/g,'').slice(0,12);
+  let v=d.slice(0,2);
+  if(d.length>2)v+='/'+d.slice(2,4);
+  if(d.length>4)v+='/'+d.slice(4,8);
+  if(d.length>8)v+=' '+d.slice(8,10);
+  if(d.length>10)v+=':'+d.slice(10,12);
+  input.value=v;
+}
+function dataHoraParaISO(v){
+  const m=String(v||'').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})$/);
+  if(!m)return '';
+  const dia=+m[1],mes=+m[2],ano=+m[3],hora=+m[4],min=+m[5];
+  const d=new Date(ano,mes-1,dia,hora,min);
+  if(d.getFullYear()!==ano||d.getMonth()!==mes-1||d.getDate()!==dia||hora>23||min>59)return '';
+  return ano+'-'+m[2]+'-'+m[1]+'T'+m[4]+':'+m[5];
+}
+function isoParaBR(v){
+  const d=dataValida(v);if(!d)return '';
+  const p=n=>String(n).padStart(2,'0');
+  return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
 function seloPrazo(c){
   const agora=new Date(),ent=dataValida(c.entrega),ret=dataValida(c.retirada);
   const mesmoDia=d=>d&&d.toDateString()===agora.toDateString();
@@ -400,7 +422,7 @@ function editar(id){
   document.getElementById('formTitulo').textContent='Editar cliente';
   const form=document.getElementById('form');form.classList.remove('oculto');
   document.getElementById('fLista').innerHTML=dados.listas.map(l=>`<option ${l===c.lista?'selected':''}>${esc(l)}</option>`).join('');
-  fCliente.value=c.cliente||'';fEntrega.value=dataValida(c.entrega)?c.entrega.slice(0,16):'';fRetirada.value=dataValida(c.retirada)?c.retirada.slice(0,16):'';
+  fCliente.value=c.cliente||'';fEntrega.value=isoParaBR(c.entrega);fRetirada.value=isoParaBR(c.retirada);
   const end=separarEndereco(c.endereco);fRua.value=end.rua;fNumero.value=end.numero;fComplemento.value='';fBairro.value=end.resto;
   fObs.value=c.obs||'';fTelefone.value=c.telefone||'';
   setSinal(Number(c.sinal||0)>0);
@@ -506,7 +528,7 @@ function render(){
       <div class="passo ${c.retirado?'feito':''}"><i>${c.retirado?'✓':'↩️'}</i>Retirada</div><div class="linha ${c.retirado?'feito':''}"></div>
       <div class="passo ${c.pago?'feito':''}"><i>${c.pago?'✓':'💰'}</i>Pagamento</div>
     </div>
-    <p>⏩ <b>Entrega:</b> ${esc(c.entrega)}<br>⏪ <b>Retirada:</b> ${esc(c.retirada)}</p>
+    <p>⏩ <b>Entrega:</b> ${esc(fmtData(c.entrega))}<br>⏪ <b>Retirada:</b> ${esc(fmtData(c.retirada))}</p>
     <div class="itens">
       ${(c.itensLista||[]).map(i=>`<div><span>🎁 ${i.qtd&&i.qtd>1?i.qtd+' × ':''}${esc(i.nome)}</span><b>${dinheiro(i.valor)}</b></div>`).join('')}
       <div class="total"><span>Total</span><span>${dinheiro(totalCliente(c))}</span></div>
@@ -540,8 +562,10 @@ document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{filtro=b.
 document.getElementById('form').onsubmit=async e=>{e.preventDefault();
   const itensLista=[...document.querySelectorAll('#itensForm .item-linha')].map(l=>{const qtd=Math.max(1,Number(l.querySelector('.item-qtd').value||1)),unit=Number(l.querySelector('.item-valor').value||0);return{nome:l.querySelector('.item-nome').value.trim(),qtd,valorUnit:unit,valor:qtd*unit}}).filter(i=>i.nome);
   if(!fCliente.value.trim()){marcaErro(fCliente,true);alert('Informe o número ou nome do cliente.');return}
-  if(!fEntrega.value){marcaErro(fEntrega,true);alert('Escolha a data e hora da entrega.');return}
-  if(fRetirada.value&&fRetirada.value<fEntrega.value){marcaErro(fRetirada,true);alert('A retirada não pode ser antes da entrega. Confira as datas.');return}
+  const entregaISO=dataHoraParaISO(fEntrega.value),retiradaISO=dataHoraParaISO(fRetirada.value);
+  if(!entregaISO){marcaErro(fEntrega,true);alert('Informe a entrega no formato brasileiro: dia/mês/ano e hora em 24 horas.\nExemplo: 14/12/2026 14:00');return}
+  if(fRetirada.value.trim()&&!retiradaISO){marcaErro(fRetirada,true);alert('Informe a retirada no formato brasileiro: dia/mês/ano e hora em 24 horas.\nExemplo: 15/12/2026 09:00');return}
+  if(retiradaISO&&retiradaISO<entregaISO){marcaErro(fRetirada,true);alert('A retirada não pode ser antes da entrega. Confira as datas.');return}
   if(fRua.value.trim().length<3){marcaErro(fRua,true);alert('Informe a rua do endereço.');return}
   if(!/^\d{1,6}[A-Za-z]?$/.test(fNumero.value.trim())){marcaErro(fNumero,true);alert('Informe o número da casa. Ele é obrigatório pra rota e pro mapa.');return}
   if(!foneValido(fTelefone.value)){marcaErro(fTelefone,true);alert('Telefone inválido: informe DDD + número válido.\nExemplo: (41) 99999-9999');return}
@@ -549,7 +573,7 @@ document.getElementById('form').onsubmit=async e=>{e.preventDefault();
   if(itensLista.some(i=>i.valor<=0)&&!confirm('Tem item com valor zero. É cortesia mesmo? Salvar assim?'))return;
   if(temSinal&&Number(fSinal.value||0)>itensLista.reduce((s,i)=>s+i.valor,0)){marcaErro(fSinal,true);alert('O sinal não pode ser maior que o total da ficha.');return}
   [fCliente,fEntrega,fRetirada,fRua,fNumero,fTelefone].forEach(i=>i.classList.remove('erro'));
-  const diaEntrega=(fEntrega.value||'').slice(0,10);
+  const diaEntrega=entregaISO.slice(0,10);
   const conflitos=[];
   itensLista.forEach(i=>{
     const estoque=ESTOQUE[i.nome];if(!estoque)return;
@@ -558,7 +582,7 @@ document.getElementById('form').onsubmit=async e=>{e.preventDefault();
     if(usados+i.qtd>estoque)conflitos.push(`${i.nome}: você tem ${estoque}, já estão reservados ${usados} nesse dia e está tentando alugar mais ${i.qtd}`);
   });
   if(conflitos.length&&!confirm('⚠️ Atenção ao estoque:\n\n'+conflitos.join('\n')+'\n\nSalvar mesmo assim?'))return;
-  const ficha={lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itens:itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:montarEndereco(),obs:fObs.value,telefone:fTelefone.value,sinal:temSinal?Number(fSinal.value||0):0,forma_pagamento:temSinal?fForma.value:null,updated_at:new Date().toISOString()};
+  const ficha={lista:fLista.value,cliente:fCliente.value,entrega:entregaISO,retirada:retiradaISO,itens:itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:montarEndereco(),obs:fObs.value,telefone:fTelefone.value,sinal:temSinal?Number(fSinal.value||0):0,forma_pagamento:temSinal?fForma.value:null,updated_at:new Date().toISOString()};
   let error;
   if(editandoId){({error}=await sb.from('alegria_clientes').update(ficha).eq('id',editandoId));editandoId=null;}
   else{({error}=await sb.from('alegria_clientes').insert(ficha));}
