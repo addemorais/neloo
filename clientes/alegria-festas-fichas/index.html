@@ -109,6 +109,9 @@ header h1{font-size:29px;letter-spacing:.5px}
 .proxima-acao{font-size:13px;font-weight:800;color:#b3004b;margin-top:10px}
 
 .foto-montagem{width:100%;border-radius:16px;margin:10px 0;display:block}
+
+input.erro{border-color:#e53935!important;background:#fff5f5}
+.dica{font-size:13px;color:#888;margin-top:4px}
 </style></head><body>
 <div id="login"><div class="caixa">
 <div style="font-size:44px">🎉🎈</div><h2>ALEGRIA FESTAS</h2>
@@ -178,9 +181,9 @@ header h1{font-size:29px;letter-spacing:.5px}
 <select id="fForma"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>Outro</option></select>
 <div class="total-form" style="background:#e3f9e8;color:#1d8a3e">Restante a receber: <span id="restanteForm">R$ 0,00</span></div>
 </div>
-<label>Endereço</label><input id="fEndereco" placeholder="Rua, número, bairro">
+<label>📍 Endereço (com número) *</label><input id="fEndereco" placeholder="Ex.: Rua das Flores, 123 - Sítio Cercado"><div class="dica">O número é obrigatório, pra rota e pro mapa funcionarem.</div>
 <label>Observação</label><input id="fObs" placeholder="Ex.: vai ficar na frente">
-<label>Telefone / WhatsApp</label><input id="fTelefone" inputmode="tel" placeholder="41999999999">
+<label>📲 Telefone / WhatsApp válido *</label><input id="fTelefone" inputmode="tel" placeholder="(41) 99999-9999" oninput="mascaraFone(this)"><div class="dica">Com DDD. É esse número que recebe as mensagens.</div>
 <button class="salvar" type="submit">Salvar ficha</button>
 </form>
 <div class="busca"><input id="busca" type="search" placeholder="🔎 Buscar cliente, endereço ou item..." oninput="render()"></div>
@@ -320,6 +323,29 @@ function setSinal(sim){
   document.getElementById('sinalNao').classList.toggle('on',!sim);
   document.getElementById('sinalCampos').classList.toggle('oculto',!sim);
   calcTotal();
+}
+function mascaraFone(input){
+  let d=input.value.replace(/\D/g,'').slice(0,11);
+  if(d.length>6)input.value='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);
+  else if(d.length>2)input.value='('+d.slice(0,2)+') '+d.slice(2);
+  else if(d.length)input.value='('+d;
+}
+function foneValido(t){
+  const d=String(t||'').replace(/\D/g,'');
+  if(d.length!==10&&d.length!==11)return false;
+  const ddd=Number(d.slice(0,2));if(ddd<11||ddd>99)return false;
+  if(d.length===11&&d[2]!=='9')return false;
+  if(d.length===10&&!'2345'.includes(d[2]))return false;
+  return true;
+}
+function enderecoValido(e){
+  const texto=String(e||'').trim();
+  return texto.length>=8&&/[A-Za-zÀ-ÿ]{3,}/.test(texto)&&/(^|\D)\d{1,6}[A-Za-z]?(\D|$)/.test(texto);
+}
+function marcaErro(input,erro){
+  input.classList.toggle('erro',erro);
+  if(erro){input.focus();input.scrollIntoView({behavior:'smooth',block:'center'})}
+  return !erro;
 }
 function mudaQtd(btn,delta){
   const input=btn.parentElement.querySelector('.item-qtd');
@@ -476,6 +502,15 @@ function render(){
 document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('.filtros button').forEach(x=>x.classList.toggle('ativo',x===b));render()});
 document.getElementById('form').onsubmit=async e=>{e.preventDefault();
   const itensLista=[...document.querySelectorAll('#itensForm .item-linha')].map(l=>{const qtd=Math.max(1,Number(l.querySelector('.item-qtd').value||1)),unit=Number(l.querySelector('.item-valor').value||0);return{nome:l.querySelector('.item-nome').value.trim(),qtd,valorUnit:unit,valor:qtd*unit}}).filter(i=>i.nome);
+  if(!fCliente.value.trim()){marcaErro(fCliente,true);alert('Informe o número ou nome do cliente.');return}
+  if(!fEntrega.value){marcaErro(fEntrega,true);alert('Escolha a data e hora da entrega.');return}
+  if(fRetirada.value&&fRetirada.value<fEntrega.value){marcaErro(fRetirada,true);alert('A retirada não pode ser antes da entrega. Confira as datas.');return}
+  if(!enderecoValido(fEndereco.value)){marcaErro(fEndereco,true);alert('Endereço incompleto: informe a rua e o número.\nExemplo: Rua das Flores, 123');return}
+  if(!foneValido(fTelefone.value)){marcaErro(fTelefone,true);alert('Telefone inválido: informe DDD + número válido.\nExemplo: (41) 99999-9999');return}
+  if(!itensLista.length){alert('Adicione pelo menos um item à ficha.');return}
+  if(itensLista.some(i=>i.valor<=0)&&!confirm('Tem item com valor zero. É cortesia mesmo? Salvar assim?'))return;
+  if(temSinal&&Number(fSinal.value||0)>itensLista.reduce((s,i)=>s+i.valor,0)){marcaErro(fSinal,true);alert('O sinal não pode ser maior que o total da ficha.');return}
+  [fCliente,fEntrega,fRetirada,fEndereco,fTelefone].forEach(i=>i.classList.remove('erro'));
   const diaEntrega=(fEntrega.value||'').slice(0,10);
   const conflitos=[];
   itensLista.forEach(i=>{
