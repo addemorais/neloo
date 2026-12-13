@@ -112,6 +112,18 @@ header h1{font-size:29px;letter-spacing:.5px}
 
 input.erro{border-color:#e53935!important;background:#fff5f5}
 .dica{font-size:13px;color:#888;margin-top:4px}
+
+#tourFundo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;display:none}
+#tourDestaque{position:fixed;z-index:91;border:4px solid #ffd54d;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.55);pointer-events:none;transition:all .35s;display:none}
+#tourCaixa{position:fixed;left:12px;right:12px;bottom:14px;z-index:92;background:#fff;border-radius:20px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;max-width:560px;margin:auto}
+#tourCaixa h3{margin:0 0 6px;font-size:20px}
+#tourCaixa p{margin:0;color:#444;line-height:1.45}
+#tourPontos{text-align:center;letter-spacing:4px;margin:12px 0 4px;color:#e91e63}
+.tour-botoes{display:flex;gap:8px;margin-top:12px}
+.tour-botoes button{flex:1;border:0;border-radius:12px;padding:13px 8px;font-weight:800;font-size:15px}
+#tourPular{background:#eee;color:#666}
+#tourAnterior{background:#ffe3ef;color:#c2185b}
+#tourProximo{background:#e91e63;color:#fff}
 </style></head><body>
 <div id="login" style="display:none"><div class="caixa">
 <div style="font-size:44px">🎉🎈</div><h2>ALEGRIA FESTAS</h2>
@@ -131,9 +143,13 @@ input.erro{border-color:#e53935!important;background:#fff5f5}
 <div id="senhaMsg"></div>
 <button onclick="salvarSenha()">Salvar senha e entrar</button>
 </div></div>
+
+<div id="tourFundo"></div><div id="tourDestaque"></div>
+<div id="tourCaixa"><h3 id="tourTitulo"></h3><p id="tourTexto"></p><div id="tourPontos"></div>
+<div class="tour-botoes"><button id="tourPular" onclick="fecharTour()">Pular</button><button id="tourAnterior" onclick="passoTour(-1)">← Voltar</button><button id="tourProximo" onclick="passoTour(1)">Próximo →</button></div></div>
 <header><h1>🎉 ALEGRIA FESTAS 🎈</h1><p>Fichas de clientes — entregar, retirar e receber</p></header>
 <div style="background:#fff3cd;color:#7a5b00;border:2px dashed #e3b505;border-radius:14px;padding:12px;margin:12px;text-align:center;font-weight:700">🧪 VERSÃO EXPERIMENTAL — acesso livre, sem senha<br><span style="font-weight:400;font-size:14px">Dados de exemplo. Pode testar à vontade: nada aqui altera o sistema de verdade.</span></div>
-<div class="topo-acoes"><button onclick="carregar()">🔄 Atualizar</button><button onclick="reiniciarDemo()">🧪 Reiniciar exemplos</button></div>
+<div class="topo-acoes"><button onclick="carregar()">🔄 Atualizar</button><button onclick="reiniciarDemo()">🧪 Reiniciar exemplos</button><button onclick="iniciarTour()">❓ Tutorial</button></div>
 <section class="resumo">
 <div><b id="rEntregar">0</b><span>🚚 a entregar</span></div>
 <div><b id="rRetirar">0</b><span>↩️ a retirar</span></div>
@@ -516,5 +532,52 @@ document.getElementById('form').onsubmit=async e=>{e.preventDefault();
   else{ficha.id='demo'+Date.now();ficha.entregue=false;ficha.retirado=false;ficha.pago=false;dados.clientes.push(ficha);}
   persistirDemo();
   listaAtual=fLista.value;e.target.reset();document.getElementById('itensForm').innerHTML='';e.target.classList.add('oculto');carregar()};
+
+// Tutorial interativo do primeiro acesso (versão experimental)
+const PASSOS_TOUR=[
+ {sel:'header',titulo:'🎉 Bem-vindo à versão experimental!',texto:'Você entrou sem senha, como convidado. Vou te mostrar o sistema em poucos passos, bem simples. Toque em Próximo.'},
+ {sel:'.resumo',titulo:'📊 O resumo do dia',texto:'Aqui você vê de relance: quantas entregas faltam, quantas retiradas, quanto já recebeu e quanto falta receber.'},
+ {sel:'.barra',titulo:'📋 Suas listas',texto:'Organize por lista: por exemplo, uma lista para cada dia ou fim de semana. Toque em Nova lista para criar outra.'},
+ {sel:'.novo',titulo:'＋ Novo cliente',texto:'Aperte aqui para cadastrar uma locação: cliente, data e hora, itens com medida e valor, endereço com número e telefone válido. O sistema confere tudo para você não esquecer nada.'},
+ {sel:'.card',titulo:'🎈 A ficha do cliente',texto:'Cada cliente vira uma ficha colorida. A cor e o selo mostram a etapa: a entregar, aguardando retirada ou concluído.'},
+ {sel:'.card .botoes',titulo:'☑️ Entregue, Retirado e Pago',texto:'Na rua, é só tocar nos botões conforme o serviço anda. O botão da próxima etapa fica pulsando, para você não se perder.'},
+ {sel:'.card .acoes',titulo:'💬 Mensagens prontas',texto:'O sistema monta as mensagens para o cliente na etapa certa: confirmar a reserva, lembrar a entrega ou a retirada e agradecer no final. Também tem foto da montagem e comprovante para o WhatsApp.'},
+ {sel:'.topo-acoes',titulo:'🧪 Pode testar à vontade',texto:'Esta é a versão experimental, com dados de exemplo. Nada aqui altera o sistema de verdade. Se quiser começar de novo, toque em Reiniciar exemplos. E o Tutorial fica aqui, quando quiser rever.'}
+];
+let tourAtual=0;
+function iniciarTour(){tourAtual=0;mostrarPassoTour()}
+function mostrarPassoTour(){
+  const passo=PASSOS_TOUR[tourAtual];
+  const alvo=document.querySelector(passo.sel);
+  document.getElementById('tourFundo').style.display='block';
+  document.getElementById('tourCaixa').style.display='block';
+  document.getElementById('tourTitulo').textContent=passo.titulo;
+  document.getElementById('tourTexto').textContent=passo.texto;
+  document.getElementById('tourPontos').textContent=PASSOS_TOUR.map((_,i)=>i===tourAtual?'●':'○').join('');
+  document.getElementById('tourAnterior').style.display=tourAtual===0?'none':'block';
+  document.getElementById('tourProximo').textContent=tourAtual===PASSOS_TOUR.length-1?'Começar a testar 🎉':'Próximo →';
+  if(alvo){
+    alvo.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(()=>{
+      const r=alvo.getBoundingClientRect(),d=document.getElementById('tourDestaque');
+      d.style.display='block';d.style.left=(r.left-6)+'px';d.style.top=(r.top-6)+'px';
+      d.style.width=(r.width+12)+'px';d.style.height=(r.height+12)+'px';
+    },380);
+  }
+}
+function passoTour(delta){
+  tourAtual+=delta;
+  if(tourAtual>=PASSOS_TOUR.length){fecharTour();return}
+  if(tourAtual<0)tourAtual=0;
+  mostrarPassoTour();
+}
+function fecharTour(){
+  document.getElementById('tourFundo').style.display='none';
+  document.getElementById('tourDestaque').style.display='none';
+  document.getElementById('tourCaixa').style.display='none';
+  localStorage.setItem('alegria_demo_tour_visto','1');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 carregar();
+if(!localStorage.getItem('alegria_demo_tour_visto'))setTimeout(iniciarTour,700);
 </script></body></html>
