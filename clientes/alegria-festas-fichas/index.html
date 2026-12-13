@@ -102,6 +102,11 @@ header h1{font-size:29px;letter-spacing:.5px}
 .qtd input{width:36px;text-align:center;padding:11px 2px}
 .atrasado{background:#ffe3e3!important;color:#b00020!important}
 .hoje{background:#fff3e0!important;color:#c46a00!important}
+
+.toggle:disabled{opacity:.45}
+.toggle.destaque{outline:3px solid #ffd166;outline-offset:2px;animation:pulsa 1.6s infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.proxima-acao{font-size:13px;font-weight:800;color:#b3004b;margin-top:10px}
 </style></head><body>
 <div id="login"><div class="caixa">
 <div style="font-size:44px">🎉🎈</div><h2>ALEGRIA FESTAS</h2>
@@ -344,6 +349,7 @@ function regraMontagem(c){
 function msgCliente(c,tipo){
   const restante=Math.max(0,totalCliente(c)-Number(c.sinal||0));
   if(tipo==='confirmar')return `🎉 *ALEGRIA FESTAS* 🎈\nOlá! Sua reserva está confirmada ✅\n\n⏩ *Entrega:* ${fmtData(c.entrega)}\n⏪ *Retirada:* ${fmtData(c.retirada)}\n📍 *Endereço:* ${c.endereco}\n\n${itensTexto(c)}\n\n*Total: ${dinheiro(totalCliente(c))}*${Number(c.sinal||0)>0?`\n💰 Sinal pago: ${dinheiro(c.sinal)}${c.forma_pagamento?' ('+c.forma_pagamento+')':''}\n*Restante na entrega: ${dinheiro(restante)}*`:''}\n\n${regraMontagem(c)}\nQualquer dúvida, é só chamar aqui mesmo. Obrigado pela preferência! 🎈\n\n*Alegria Festas*`;
+  if(tipo==='lembrar'&&c.entregue&&!c.retirado)return `🎉 *ALEGRIA FESTAS* 🎈\nOlá! Passando pra lembrar da retirada 😊\n\n⏪ *Retirada:* ${fmtData(c.retirada)}\n📍 *Endereço:* ${c.endereco}\n\n${itensTexto(c)}${restante>0&&!c.pago?`\n\n*Restante a receber: ${dinheiro(restante)}*`:''}\n\nPor favor, avise quem vai entregar os itens na retirada e deixe tudo acessível. 😊\nObrigado! 🎈\n\n*Alegria Festas*`;
   if(tipo==='lembrar')return `🎉 *ALEGRIA FESTAS* 🎈\nOlá! Passando pra lembrar da nossa entrega 😊\n\n⏩ *Entrega:* ${fmtData(c.entrega)}\n📍 *Endereço:* ${c.endereco}\n\n${itensTexto(c)}${restante>0&&!c.pago?`\n\n*Restante a receber: ${dinheiro(restante)}*`:''}\n\n${regraMontagem(c)}\nAté já! 🎈\n\n*Alegria Festas*`;
   return `🎉 *ALEGRIA FESTAS* 🎈\nOlá! Muito obrigado por alugar com a gente 🙏\n\nEsperamos que a festa tenha sido uma alegria só! Se puder, deixe uma avaliação pra gente no Google e indique a Alegria Festas pros amigos e pra família. Isso ajuda demais o nosso trabalho 😊\n\nQuando precisar de novo, é só chamar aqui. Até a próxima festa! 🎈\n\n*Alegria Festas*`;
 }
@@ -423,14 +429,16 @@ function render(){
     <p>📍 ${esc(c.endereco)}</p>
     ${c.obs?`<p class="obs">📝 ${esc(c.obs)}</p>`:''}
     <div class="botoes">
-      <button class="toggle ${c.entregue?'on':''}" onclick="alternar('${c.id}','entregue')">${c.entregue?'☑':'☐'} Entregue</button>
-      <button class="toggle ${c.retirado?'on':''}" onclick="alternar('${c.id}','retirado')">${c.retirado?'☑':'☐'} Retirado</button>
-      <button class="toggle ${c.pago?'on':''}" onclick="alternar('${c.id}','pago')">${c.pago?'☑':'☐'} Pago</button>
+      <button class="toggle ${c.entregue?'on':''} ${!c.entregue?'destaque':''}" onclick="alternar('${c.id}','entregue')">${c.entregue?'☑':'☐'} Entregue</button>
+      <button class="toggle ${c.retirado?'on':''} ${c.entregue&&!c.retirado?'destaque':''}" ${!c.entregue?'disabled title="Primeiro marque Entregue"':''} onclick="alternar('${c.id}','retirado')">${c.retirado?'☑':'☐'} Retirado</button>
+      <button class="toggle ${c.pago?'on':''} ${c.retirado&&!c.pago?'destaque':''}" onclick="alternar('${c.id}','pago')">${c.pago?'☑':'☐'} Pago</button>
     </div>
+    <div class="proxima-acao">${!c.entregue?'👉 Próxima ação: entregar e montar':!c.retirado?'👉 Próxima ação: retirar os itens':!c.pago?'👉 Próxima ação: receber o pagamento':'✅ Ficha finalizada'}</div>
     <div class="acoes">
-      <button onclick="enviarMsg('${c.id}','confirmar')" style="background:#e3f9e8;color:#1d8a3e">✅ Confirmar</button>
-      <button onclick="enviarMsg('${c.id}','lembrar')" style="background:#fff3e0;color:#c46a00">🔔 Lembrar</button>
-      <button onclick="enviarMsg('${c.id}','agradecer')" style="background:#f3e8ff;color:#6a2db5">🙏 Agradecer</button>
+      ${!c.entregue?`<button onclick="enviarMsg('${c.id}','confirmar')" style="background:#e3f9e8;color:#1d8a3e">✅ Confirmar</button>
+      <button onclick="enviarMsg('${c.id}','lembrar')" style="background:#fff3e0;color:#c46a00">🔔 Lembrar entrega</button>`:''}
+      ${c.entregue&&!c.retirado?`<button onclick="enviarMsg('${c.id}','lembrar')" style="background:#fff3e0;color:#c46a00">🔔 Lembrar retirada</button>`:''}
+      ${c.entregue&&c.retirado&&c.pago?`<button onclick="enviarMsg('${c.id}','agradecer')" style="background:#f3e8ff;color:#6a2db5">🙏 Agradecer</button>`:''}
     </div>
     <div class="acoes">
       ${c.telefone?`<a href="tel:${esc(c.telefone)}">📞 Ligar</a>`:''}
