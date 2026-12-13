@@ -96,6 +96,12 @@ header h1{font-size:29px;letter-spacing:.5px}
 .busca input{border:2px solid #ffc2d4;border-radius:999px;padding:13px 18px;font-size:16px;width:100%;background:#fff}
 .novo{position:sticky;bottom:14px;z-index:5;box-shadow:0 8px 22px #0003;padding:16px 28px;font-size:17px}
 .itens{border-radius:16px}
+
+.item-linha{grid-template-columns:1fr 92px 96px 40px}
+.qtd{display:flex;align-items:center;gap:2px}.qtd button{width:28px;height:44px;border:0;border-radius:10px;background:#e8f8f6;color:#087f73;font-weight:900;font-size:17px}
+.qtd input{width:36px;text-align:center;padding:11px 2px}
+.atrasado{background:#ffe3e3!important;color:#b00020!important}
+.hoje{background:#fff3e0!important;color:#c46a00!important}
 </style></head><body>
 <div id="login"><div class="caixa">
 <div style="font-size:44px">🎉🎈</div><h2>ALEGRIA FESTAS</h2>
@@ -132,8 +138,8 @@ header h1{font-size:29px;letter-spacing:.5px}
 <h2 id="formTitulo">Novo cliente</h2>
 <label>Lista</label><select id="fLista"></select>
 <label>Número / nome do cliente</label><input id="fCliente" placeholder="Ex.: 005 — Maria" required>
-<label>Entrega</label><input id="fEntrega" placeholder="Ex.: Domingo 13/12 às 9h" required>
-<label>Retirada</label><input id="fRetirada" placeholder="Ex.: Segunda de manhã">
+<label>⏩ Entrega (data e hora)</label><input id="fEntrega" type="datetime-local" required>
+<label>⏪ Retirada (data e hora)</label><input id="fRetirada" type="datetime-local">
 <label>Itens</label>
 <div class="rapidos"><b>Toque pra adicionar o item:</b>
 <div>🛏️ <b style="display:inline">Cama elástica</b> — escolha a medida:</div>
@@ -185,6 +191,23 @@ let filtro='todos', listaAtual='Todas', editandoId=null, comprovanteId=null;
 const dinheiro=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function salvar(){localStorage.setItem('alegria_listas',JSON.stringify(dados.listas))}
+const ESTOQUE={'Cama elástica 2 m':2,'Cama elástica 2,5 m':2,'Cama elástica 3 m':6,'Cama elástica 3,5 m':8,'Cama elástica 4 m':3,'Piscina de bolinhas':5,'Jogos de mesas e cadeiras':60,'Mesa de pebolim':2,'Mesa de sinuca':1};
+function dataValida(v){const d=new Date(v);return v&&!isNaN(d)&&String(v).includes('T')?d:null}
+function fmtData(v){const d=dataValida(v);if(!d)return v||'—';return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function seloPrazo(c){
+  const agora=new Date(),ent=dataValida(c.entrega),ret=dataValida(c.retirada);
+  const mesmoDia=d=>d&&d.toDateString()===agora.toDateString();
+  if(!c.entregue&&ent&&ent<agora)return '<span class="status atrasado">⚠️ Entrega atrasada</span>';
+  if(c.entregue&&!c.retirado&&ret&&ret<agora)return '<span class="status atrasado">⚠️ Retirada atrasada</span>';
+  if(!c.entregue&&mesmoDia(ent))return '<span class="status hoje">📅 Entrega hoje</span>';
+  if(c.entregue&&!c.retirado&&mesmoDia(ret))return '<span class="status hoje">📅 Retirada hoje</span>';
+  return '';
+}
+function foneWhats(t){
+  let d=String(t||'').replace(/\D/g,'');
+  if(d.length===8)d='55419'+d;else if(d.length===9)d='5541'+d;else if(d.length===10||d.length===11)d='55'+d;
+  return d.length>=12?d:'';
+}
 function totalCliente(c){return (c.itensLista||[]).reduce((s,i)=>s+Number(i.valor||0),0)||Number(c.valor||0)}
 async function carregar(){
   const {data,error}=await sb.from('alegria_clientes').select('*').order('created_at',{ascending:true});
@@ -260,15 +283,21 @@ function abrirForm(){
   sel.innerHTML=dados.listas.map(l=>`<option ${l===listaAtual?'selected':''}>${esc(l)}</option>`).join('');
   
 }
-function addItem(nome='',valor=''){
+function addItem(nome='',valor='',qtd=1){
   const div=document.createElement('div');div.className='item-linha';
   div.innerHTML=`<input class="item-nome" placeholder="Ex.: Cama elástica 3,5 m" value="${esc(nome)}">
-  <input class="item-valor" type="number" step="0.01" min="0" inputmode="decimal" placeholder="R$" value="${valor}" oninput="calcTotal()">
+  <div class="qtd"><button type="button" onclick="mudaQtd(this,-1)">−</button><input class="item-qtd" type="number" min="1" value="${qtd}" oninput="calcTotal()"><button type="button" onclick="mudaQtd(this,1)">+</button></div>
+  <input class="item-valor" type="number" step="0.01" min="0" inputmode="decimal" placeholder="R$ cada" value="${valor}" oninput="calcTotal()">
   <button type="button" onclick="this.parentElement.remove();calcTotal()">×</button>`;
-  document.getElementById('itensForm').appendChild(div);calcTotal();if(nome)div.querySelector('.item-valor').focus();
+  document.getElementById('itensForm').appendChild(div);calcTotal();
+  if(nome)div.querySelector('.item-valor').focus();
+}
+function mudaQtd(btn,delta){
+  const input=btn.parentElement.querySelector('.item-qtd');
+  input.value=Math.max(1,Number(input.value||1)+delta);calcTotal();
 }
 function calcTotal(){
-  const t=[...document.querySelectorAll('.item-valor')].reduce((s,i)=>s+Number(i.value||0),0);
+  const t=[...document.querySelectorAll('#itensForm .item-linha')].reduce((s,l)=>s+Number(l.querySelector('.item-qtd').value||1)*Number(l.querySelector('.item-valor').value||0),0);
   document.getElementById('totalForm').textContent=dinheiro(t);return t;
 }
 function editar(id){
@@ -277,10 +306,10 @@ function editar(id){
   document.getElementById('formTitulo').textContent='Editar cliente';
   const form=document.getElementById('form');form.classList.remove('oculto');
   document.getElementById('fLista').innerHTML=dados.listas.map(l=>`<option ${l===c.lista?'selected':''}>${esc(l)}</option>`).join('');
-  fCliente.value=c.cliente||'';fEntrega.value=c.entrega||'';fRetirada.value=c.retirada||'';
+  fCliente.value=c.cliente||'';fEntrega.value=dataValida(c.entrega)?c.entrega.slice(0,16):'';fRetirada.value=dataValida(c.retirada)?c.retirada.slice(0,16):'';
   fEndereco.value=c.endereco||'';fObs.value=c.obs||'';fTelefone.value=c.telefone||'';
   document.getElementById('itensForm').innerHTML='';
-  (c.itensLista&&c.itensLista.length?c.itensLista:[{nome:'',valor:''}]).forEach(i=>addItem(i.nome,i.valor));
+  (c.itensLista&&c.itensLista.length?c.itensLista:[{nome:'',valor:''}]).forEach(i=>addItem(i.nome,i.valorUnit??(i.qtd?i.valor/i.qtd:i.valor),i.qtd||1));
   calcTotal();form.scrollIntoView({behavior:'smooth'});
 }
 function comprovante(id){
@@ -290,12 +319,12 @@ function comprovante(id){
   <div class="cab"><h2>🎉 ALEGRIA FESTAS 🎈</h2><p>Locação de Brinquedos • Curitiba/PR</p><p>WhatsApp (41) 99917-5542</p></div>
   <h3 style="text-align:center">COMPROVANTE DE LOCAÇÃO</h3>
   <p><b>Cliente:</b> ${esc(c.cliente)}<br>
-  ⏩ <b>Entrega:</b> ${esc(c.entrega)}<br>
-  ⏪ <b>Retirada:</b> ${esc(c.retirada)}<br>
+  ⏩ <b>Entrega:</b> ${esc(fmtData(c.entrega))}<br>
+  ⏪ <b>Retirada:</b> ${esc(fmtData(c.retirada))}<br>
   📍 <b>Endereço:</b> ${esc(c.endereco)}
   ${c.obs?`<br>📝 <b>Obs:</b> ${esc(c.obs)}`:''}</p>
   <table><tr><th>Item</th><th>Valor</th></tr>
-  ${(c.itensLista||[]).map(i=>`<tr><td>🎁 ${esc(i.nome)}</td><td>${dinheiro(i.valor)}</td></tr>`).join('')}
+  ${(c.itensLista||[]).map(i=>`<tr><td>🎁 ${i.qtd&&i.qtd>1?i.qtd+' × ':''}${esc(i.nome)}</td><td>${dinheiro(i.valor)}</td></tr>`).join('')}
   <tr class="total"><td>Total</td><td>${dinheiro(totalCliente(c))}</td></tr></table>
   <p style="text-align:center"><span class="carimbo ${c.pago?'':'aberto'}">${c.pago?'✓ PAGO':'A PAGAR'}</span></p>
   <p style="text-align:center;color:#666">Comprovante gerado em ${hoje}<br>Obrigado pela preferência! 🎈</p>`;
@@ -304,7 +333,7 @@ function comprovante(id){
 }
 function textoComprovante(c){
   const hoje=new Date().toLocaleDateString('pt-BR');
-  return `🎉 *ALEGRIA FESTAS* 🎈\nLocação de Brinquedos • Curitiba/PR\nWhatsApp (41) 99917-5542\n\n*COMPROVANTE DE LOCAÇÃO*\n\n*Cliente:* ${c.cliente}\n⏩ *Entrega:* ${c.entrega}\n⏪ *Retirada:* ${c.retirada}\n📍 *Endereço:* ${c.endereco}${c.obs?`\n📝 *Obs:* ${c.obs}`:''}\n\n${(c.itensLista||[]).map(i=>`🎁 ${i.nome} — ${dinheiro(i.valor)}`).join('\n')}\n\n*Total: ${dinheiro(totalCliente(c))}*\n${c.pago?'✓ *PAGO*':'⏳ *A PAGAR*'}\n\nComprovante gerado em ${hoje}\nObrigado pela preferência! 🎈`;
+  return `🎉 *ALEGRIA FESTAS* 🎈\nLocação de Brinquedos • Curitiba/PR\nWhatsApp (41) 99917-5542\n\n*COMPROVANTE DE LOCAÇÃO*\n\n*Cliente:* ${c.cliente}\n⏩ *Entrega:* ${fmtData(c.entrega)}\n⏪ *Retirada:* ${fmtData(c.retirada)}\n📍 *Endereço:* ${c.endereco}${c.obs?`\n📝 *Obs:* ${c.obs}`:''}\n\n${(c.itensLista||[]).map(i=>`🎁 ${i.qtd&&i.qtd>1?i.qtd+' × ':''}${i.nome} — ${dinheiro(i.valor)}`).join('\n')}\n\n*Total: ${dinheiro(totalCliente(c))}*\n${c.pago?'✓ *PAGO*':'⏳ *A PAGAR*'}\n\nComprovante gerado em ${hoje}\nObrigado pela preferência! 🎈`;
 }
 async function compartilharWhats(){
   const c=dados.clientes.find(x=>x.id===comprovanteId);if(!c)return;
@@ -325,12 +354,18 @@ function render(){
   const tot=daLista.reduce((s,c)=>s+totalCliente(c),0);
   document.getElementById('rRecebido').textContent=dinheiro(rec);
   document.getElementById('rFalta').textContent=dinheiro(tot-rec);
+  dados.clientes.sort((a,b)=>{
+    const ca=a.entregue&&a.retirado&&a.pago,cb=b.entregue&&b.retirado&&b.pago;
+    if(ca!==cb)return ca?1:-1;
+    const da=dataValida(a.entrega),db=dataValida(b.entrega);
+    if(da&&db)return da-db;if(da)return -1;if(db)return 1;return 0;
+  });
   const termo=(document.getElementById('busca')?.value||'').toLowerCase();
   let lista=daLista.filter(c=>!termo||JSON.stringify(c).toLowerCase().includes(termo)).filter(c=>filtro==='todos'||(filtro==='entregar'&&!c.entregue)||(filtro==='retirar'&&c.entregue&&!c.retirado)||(filtro==='concluidos'&&c.entregue&&c.retirado&&c.pago));
   document.getElementById('lista').innerHTML=lista.length?lista.map(c=>`
   <article class="card ${c.entregue&&c.retirado&&c.pago?'concluido':c.entregue?'andamento':''}">
     <div class="topo"><h2>${esc(c.cliente)}</h2><div class="valor">${dinheiro(totalCliente(c))}</div></div>
-    <span class="lista-tag">📋 ${esc(c.lista||'Geral')}</span><span class="status ${c.entregue&&c.retirado&&c.pago?'ok':c.entregue?'retirar':'entregar'}">${c.entregue&&c.retirado&&c.pago?'✅ Concluído':c.entregue?'🔄 Aguardando retirada':'🚚 A entregar'}</span>
+    <span class="lista-tag">📋 ${esc(c.lista||'Geral')}</span><span class="status ${c.entregue&&c.retirado&&c.pago?'ok':c.entregue?'retirar':'entregar'}">${c.entregue&&c.retirado&&c.pago?'✅ Concluído':c.entregue?'🔄 Aguardando retirada':'🚚 A entregar'}</span>${seloPrazo(c)}
     <div class="passos">
       <div class="passo ${c.entregue?'feito':''}"><i>${c.entregue?'✓':'🚚'}</i>Entrega</div><div class="linha ${c.entregue?'feito':''}"></div>
       <div class="passo ${c.retirado?'feito':''}"><i>${c.retirado?'✓':'↩️'}</i>Retirada</div><div class="linha ${c.retirado?'feito':''}"></div>
@@ -338,7 +373,7 @@ function render(){
     </div>
     <p>⏩ <b>Entrega:</b> ${esc(c.entrega)}<br>⏪ <b>Retirada:</b> ${esc(c.retirada)}</p>
     <div class="itens">
-      ${(c.itensLista||[]).map(i=>`<div><span>🎁 ${esc(i.nome)}</span><b>${dinheiro(i.valor)}</b></div>`).join('')}
+      ${(c.itensLista||[]).map(i=>`<div><span>🎁 ${i.qtd&&i.qtd>1?i.qtd+' × ':''}${esc(i.nome)}</span><b>${dinheiro(i.valor)}</b></div>`).join('')}
       <div class="total"><span>Total</span><span>${dinheiro(totalCliente(c))}</span></div>
     </div>
     <p>📍 ${esc(c.endereco)}</p>
@@ -350,6 +385,7 @@ function render(){
     </div>
     <div class="acoes">
       ${c.telefone?`<a href="tel:${esc(c.telefone)}">📞 Ligar</a>`:''}
+      ${foneWhats(c.telefone)?`<a target="_blank" href="https://wa.me/${foneWhats(c.telefone)}?text=${encodeURIComponent(textoComprovante(c))}">💬 WhatsApp cliente</a>`:''}
       ${c.endereco?`<a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.endereco+', Curitiba')}">🧭 Como chegar</a>`:''}
       <button onclick="comprovante('${c.id}')">🧾 Comprovante</button><button onclick="editar('${c.id}')">✏️ Editar</button><button class="excluir" onclick="excluir('${c.id}')">🗑️</button>
     </div>
@@ -357,7 +393,16 @@ function render(){
 }
 document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('.filtros button').forEach(x=>x.classList.toggle('ativo',x===b));render()});
 document.getElementById('form').onsubmit=async e=>{e.preventDefault();
-  const itensLista=[...document.querySelectorAll('#itensForm .item-linha')].map(l=>({nome:l.querySelector('.item-nome').value.trim(),valor:Number(l.querySelector('.item-valor').value||0)})).filter(i=>i.nome);
+  const itensLista=[...document.querySelectorAll('#itensForm .item-linha')].map(l=>{const qtd=Math.max(1,Number(l.querySelector('.item-qtd').value||1)),unit=Number(l.querySelector('.item-valor').value||0);return{nome:l.querySelector('.item-nome').value.trim(),qtd,valorUnit:unit,valor:qtd*unit}}).filter(i=>i.nome);
+  const diaEntrega=(fEntrega.value||'').slice(0,10);
+  const conflitos=[];
+  itensLista.forEach(i=>{
+    const estoque=ESTOQUE[i.nome];if(!estoque)return;
+    const usados=dados.clientes.filter(c=>c.id!==editandoId&&!c.retirado&&(c.entrega||'').slice(0,10)===diaEntrega)
+      .reduce((s,c)=>s+(c.itensLista||[]).filter(x=>x.nome===i.nome).reduce((a,x)=>a+Number(x.qtd||1),0),0);
+    if(usados+i.qtd>estoque)conflitos.push(`${i.nome}: você tem ${estoque}, já estão reservados ${usados} nesse dia e está tentando alugar mais ${i.qtd}`);
+  });
+  if(conflitos.length&&!confirm('⚠️ Atenção ao estoque:\n\n'+conflitos.join('\n')+'\n\nSalvar mesmo assim?'))return;
   const ficha={lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itens:itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:fEndereco.value,obs:fObs.value,telefone:fTelefone.value,updated_at:new Date().toISOString()};
   let error;
   if(editandoId){({error}=await sb.from('alegria_clientes').update(ficha).eq('id',editandoId));editandoId=null;}
