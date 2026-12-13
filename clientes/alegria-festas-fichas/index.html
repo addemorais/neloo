@@ -181,8 +181,13 @@ input.erro{border-color:#e53935!important;background:#fff5f5}
 <select id="fForma"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>Outro</option></select>
 <div class="total-form" style="background:#e3f9e8;color:#1d8a3e">Restante a receber: <span id="restanteForm">R$ 0,00</span></div>
 </div>
-<label>CEP (opcional, preenche o endereço)</label><input id="fCep" inputmode="numeric" placeholder="Ex.: 81920-540" onblur="buscarCep(this)">
-<label>📍 Endereço (com número) *</label><input id="fEndereco" placeholder="Ex.: Rua das Flores, 123 - Sítio Cercado"><div class="dica">O número é obrigatório, pra rota e pro mapa funcionarem.</div>
+<label>CEP (opcional, preenche a rua e o bairro)</label><input id="fCep" inputmode="numeric" placeholder="Ex.: 81920-540" onblur="buscarCep(this)">
+<label>📍 Rua / Avenida *</label><input id="fRua" placeholder="Ex.: Rua das Flores">
+<div style="display:grid;grid-template-columns:130px 1fr;gap:8px">
+<div><label>Número *</label><input id="fNumero" inputmode="numeric" placeholder="123"></div>
+<div><label>Complemento</label><input id="fComplemento" placeholder="Casa, fundos, apto..."></div>
+</div>
+<label>Bairro / Cidade</label><input id="fBairro" placeholder="Ex.: Sítio Cercado, Curitiba/PR">
 <button type="button" class="novo-item" style="margin-top:8px" onclick="conferirMapa()">🧭 Conferir endereço no mapa</button>
 <label>Observação</label><input id="fObs" placeholder="Ex.: vai ficar na frente">
 <label>📲 Telefone / WhatsApp válido *</label><input id="fTelefone" inputmode="tel" placeholder="(41) 99999-9999" oninput="mascaraFone(this)"><div class="dica">Com DDD. É esse número que recebe as mensagens.</div>
@@ -326,6 +331,16 @@ function setSinal(sim){
   document.getElementById('sinalCampos').classList.toggle('oculto',!sim);
   calcTotal();
 }
+function montarEndereco(){
+  const rua=fRua.value.trim(),numero=fNumero.value.trim(),comp=fComplemento.value.trim(),bairro=fBairro.value.trim();
+  return rua+(numero?', '+numero:'')+(comp?' - '+comp:'')+(bairro?' - '+bairro:'');
+}
+function separarEndereco(e){
+  const texto=String(e||'');
+  const m=texto.match(/^(.*?),\s*(\d{1,6}[A-Za-z]?)\b\s*-?\s*(.*)$/);
+  if(m)return{rua:m[1].trim(),numero:m[2],resto:m[3].trim()};
+  return{rua:texto,numero:'',resto:''};
+}
 async function buscarCep(input){
   const cep=input.value.replace(/\D/g,'');
   if(cep.length!==8)return;
@@ -333,16 +348,16 @@ async function buscarCep(input){
     const r=await fetch('https://viacep.com.br/ws/'+cep+'/json/');
     const d=await r.json();
     if(d.erro){alert('CEP não encontrado. Confira os números ou digite o endereço na mão.');return}
-    const atual=fEndereco.value.trim();
-    const numero=(atual.match(/\d{1,6}[A-Za-z]?/)||[''])[0];
-    fEndereco.value=d.logradouro+(numero?', '+numero:'')+(d.bairro?' - '+d.bairro:'')+', '+d.localidade+'/'+d.uf;
-    fEndereco.focus();
-    if(!numero)alert('Endereço preenchido pelo CEP. Agora só falta o número da casa.');
+    fRua.value=d.logradouro||fRua.value;
+    fBairro.value=(d.bairro?d.bairro+', ':'')+d.localidade+'/'+d.uf;
+    fNumero.focus();
+    if(!fNumero.value)alert('Rua e bairro preenchidos pelo CEP. Agora informe o número da casa.');
   }catch(e){alert('Não consegui buscar o CEP agora. Digite o endereço na mão.')}
 }
 function conferirMapa(){
-  const e=fEndereco.value.trim();
-  if(!enderecoValido(e)){marcaErro(fEndereco,true);alert('Primeiro informe a rua e o número, aí eu abro o mapa pra conferir.');return}
+  if(!fRua.value.trim()){marcaErro(fRua,true);alert('Primeiro informe a rua.');return}
+  if(!/^\d{1,6}[A-Za-z]?$/.test(fNumero.value.trim())){marcaErro(fNumero,true);alert('Informe o número da casa, aí eu abro o mapa pra conferir.');return}
+  const e=montarEndereco();
   window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e),'_blank');
 }
 function mascaraFone(input){
@@ -386,7 +401,8 @@ function editar(id){
   const form=document.getElementById('form');form.classList.remove('oculto');
   document.getElementById('fLista').innerHTML=dados.listas.map(l=>`<option ${l===c.lista?'selected':''}>${esc(l)}</option>`).join('');
   fCliente.value=c.cliente||'';fEntrega.value=dataValida(c.entrega)?c.entrega.slice(0,16):'';fRetirada.value=dataValida(c.retirada)?c.retirada.slice(0,16):'';
-  fEndereco.value=c.endereco||'';fObs.value=c.obs||'';fTelefone.value=c.telefone||'';
+  const end=separarEndereco(c.endereco);fRua.value=end.rua;fNumero.value=end.numero;fComplemento.value='';fBairro.value=end.resto;
+  fObs.value=c.obs||'';fTelefone.value=c.telefone||'';
   setSinal(Number(c.sinal||0)>0);
   document.getElementById('fSinal').value=c.sinal||'';
   if(c.forma_pagamento)document.getElementById('fForma').value=c.forma_pagamento;
@@ -526,12 +542,13 @@ document.getElementById('form').onsubmit=async e=>{e.preventDefault();
   if(!fCliente.value.trim()){marcaErro(fCliente,true);alert('Informe o número ou nome do cliente.');return}
   if(!fEntrega.value){marcaErro(fEntrega,true);alert('Escolha a data e hora da entrega.');return}
   if(fRetirada.value&&fRetirada.value<fEntrega.value){marcaErro(fRetirada,true);alert('A retirada não pode ser antes da entrega. Confira as datas.');return}
-  if(!enderecoValido(fEndereco.value)){marcaErro(fEndereco,true);alert('Endereço incompleto: informe a rua e o número.\nExemplo: Rua das Flores, 123');return}
+  if(fRua.value.trim().length<3){marcaErro(fRua,true);alert('Informe a rua do endereço.');return}
+  if(!/^\d{1,6}[A-Za-z]?$/.test(fNumero.value.trim())){marcaErro(fNumero,true);alert('Informe o número da casa. Ele é obrigatório pra rota e pro mapa.');return}
   if(!foneValido(fTelefone.value)){marcaErro(fTelefone,true);alert('Telefone inválido: informe DDD + número válido.\nExemplo: (41) 99999-9999');return}
   if(!itensLista.length){alert('Adicione pelo menos um item à ficha.');return}
   if(itensLista.some(i=>i.valor<=0)&&!confirm('Tem item com valor zero. É cortesia mesmo? Salvar assim?'))return;
   if(temSinal&&Number(fSinal.value||0)>itensLista.reduce((s,i)=>s+i.valor,0)){marcaErro(fSinal,true);alert('O sinal não pode ser maior que o total da ficha.');return}
-  [fCliente,fEntrega,fRetirada,fEndereco,fTelefone].forEach(i=>i.classList.remove('erro'));
+  [fCliente,fEntrega,fRetirada,fRua,fNumero,fTelefone].forEach(i=>i.classList.remove('erro'));
   const diaEntrega=(fEntrega.value||'').slice(0,10);
   const conflitos=[];
   itensLista.forEach(i=>{
@@ -541,7 +558,7 @@ document.getElementById('form').onsubmit=async e=>{e.preventDefault();
     if(usados+i.qtd>estoque)conflitos.push(`${i.nome}: você tem ${estoque}, já estão reservados ${usados} nesse dia e está tentando alugar mais ${i.qtd}`);
   });
   if(conflitos.length&&!confirm('⚠️ Atenção ao estoque:\n\n'+conflitos.join('\n')+'\n\nSalvar mesmo assim?'))return;
-  const ficha={lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itens:itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:fEndereco.value,obs:fObs.value,telefone:fTelefone.value,sinal:temSinal?Number(fSinal.value||0):0,forma_pagamento:temSinal?fForma.value:null,updated_at:new Date().toISOString()};
+  const ficha={lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itens:itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:montarEndereco(),obs:fObs.value,telefone:fTelefone.value,sinal:temSinal?Number(fSinal.value||0):0,forma_pagamento:temSinal?fForma.value:null,updated_at:new Date().toISOString()};
   let error;
   if(editandoId){({error}=await sb.from('alegria_clientes').update(ficha).eq('id',editandoId));editandoId=null;}
   else{({error}=await sb.from('alegria_clientes').insert(ficha));}
