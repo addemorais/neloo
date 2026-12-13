@@ -60,8 +60,26 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #ccc;border-rad
 .rapidos button{border:2px solid #ff5a8a;background:#fff;color:#b3004b;border-radius:12px;padding:12px 6px;font-weight:800;font-size:15px}
 .rapidos .medidas{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .rapidos .medidas button{flex:1;border-color:#2ec4b6;color:#087f73;padding:10px 2px;font-size:14px;white-space:nowrap}
+
+#login{position:fixed;inset:0;background:#fff6f8;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+#login .caixa{background:#fff;border-radius:22px;padding:26px;max-width:420px;width:100%;box-shadow:0 8px 30px #0002;text-align:center}
+#login h2{color:#b3004b;margin:6px 0}#login input{margin:8px 0;text-align:left}
+#login button{width:100%;border:0;border-radius:14px;padding:15px;background:#ff5a8a;color:#fff;font-size:17px;font-weight:800;margin-top:10px}
+#loginMsg{color:#b00020;min-height:20px}
+.topo-acoes{display:flex;gap:8px;justify-content:center;padding:0 12px 12px;max-width:720px;margin:auto}
+.topo-acoes button{border:2px solid #ccc;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;color:#444}
 </style></head><body>
+<div id="login"><div class="caixa">
+<div style="font-size:44px">🎉🎈</div><h2>ALEGRIA FESTAS</h2>
+<p>Fichas de clientes<br>Entre com seu e-mail e senha</p>
+<input id="loginEmail" type="email" placeholder="Seu e-mail" autocomplete="email">
+<input id="loginSenha" type="password" placeholder="Sua senha" autocomplete="current-password">
+<div id="loginMsg"></div>
+<button onclick="entrar()">Entrar</button>
+<p style="color:#777;font-size:13px">Acesso só para convidados.<br>Recebeu o convite por e-mail? Crie sua senha pelo link do convite primeiro.</p>
+</div></div>
 <header><h1>🎉 ALEGRIA FESTAS 🎈</h1><p>Fichas de clientes — entregar, retirar e receber</p></header>
+<div class="topo-acoes"><button onclick="carregar()">🔄 Atualizar</button><button id="btnImportar" class="oculto" onclick="importarLocais()">⬆️ Importar fichas deste celular</button><button onclick="sair()">Sair</button></div>
 <section class="resumo">
 <div><b id="rEntregar">0</b><span>a entregar</span></div>
 <div><b id="rRetirar">0</b><span>a retirar</span></div>
@@ -118,18 +136,45 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #ccc;border-rad
 <button class="imprimir" onclick="window.print()">🧾 Imprimir / Salvar PDF</button>
 <button class="fechar" onclick="document.getElementById('comprovanteWrap').classList.add('oculto')">Fechar</button>
 </div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const CHAVE='alegria_festas_fichas_v2', CHAVE_ANTIGA='alegria_festas_fichas_v1';
-let dados=JSON.parse(localStorage.getItem(CHAVE)||'null');
-if(!dados){
-  const antigos=JSON.parse(localStorage.getItem(CHAVE_ANTIGA)||'[]');
-  dados={listas:['Geral'],clientes:antigos.map(c=>({...c,lista:'Geral',itensLista:c.itens?[{nome:c.itens,valor:Number(c.valor||0)}]:[]}))};
-}
+const SUPABASE_URL='https://wlyckkjauczfnibmeqat.supabase.co';
+const SUPABASE_KEY='sb_publishable_MnuO351R9Yuoi4_OXXd3OQ_vykl7L9b';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const locaisAntigos=(()=>{try{const v2=JSON.parse(localStorage.getItem('alegria_festas_fichas_v2')||'null');if(v2&&v2.clientes)return v2.clientes;return JSON.parse(localStorage.getItem('alegria_festas_fichas_v1')||'[]')}catch(e){return[]}})();
+let dados={listas:JSON.parse(localStorage.getItem('alegria_listas')||'["Geral"]'),clientes:[]};
 let filtro='todos', listaAtual='Todas', editandoId=null, comprovanteId=null;
 const dinheiro=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function salvar(){localStorage.setItem(CHAVE,JSON.stringify(dados))}
+function salvar(){localStorage.setItem('alegria_listas',JSON.stringify(dados.listas))}
 function totalCliente(c){return (c.itensLista||[]).reduce((s,i)=>s+Number(i.valor||0),0)||Number(c.valor||0)}
+async function carregar(){
+  const {data,error}=await sb.from('alegria_clientes').select('*').order('created_at',{ascending:true});
+  if(error){alert('Erro ao carregar: '+error.message);return}
+  dados.clientes=data.map(c=>({...c,itensLista:c.itens||[]}));
+  data.forEach(c=>{if(c.lista&&!dados.listas.includes(c.lista))dados.listas.push(c.lista)});
+  salvar();render();
+  document.getElementById('btnImportar').classList.toggle('oculto',!(locaisAntigos.length&&!localStorage.getItem('alegria_importado')));
+}
+async function importarLocais(){
+  if(!confirm('Importar '+locaisAntigos.length+' ficha(s) salvas neste celular para a nuvem?'))return;
+  const rows=locaisAntigos.map(c=>({lista:c.lista||'Geral',cliente:c.cliente,entrega:c.entrega,retirada:c.retirada,itens:c.itensLista||(c.itens?[{nome:c.itens,valor:Number(c.valor||0)}]:[]),valor:totalCliente(c),endereco:c.endereco,obs:c.obs,telefone:c.telefone,entregue:!!c.entregue,retirado:!!c.retirado,pago:!!c.pago}));
+  const {error}=await sb.from('alegria_clientes').insert(rows);
+  if(error){alert('Erro ao importar: '+error.message);return}
+  localStorage.setItem('alegria_importado','1');carregar();
+}
+async function entrar(){
+  const msg=document.getElementById('loginMsg');msg.textContent='Entrando...';
+  const {error}=await sb.auth.signInWithPassword({email:loginEmail.value.trim(),password:loginSenha.value});
+  if(error){msg.textContent='Não consegui entrar: '+error.message;return}
+  msg.textContent='';
+}
+async function sair(){await sb.auth.signOut()}
+sb.auth.onAuthStateChange(async(event,session)=>{
+  document.getElementById('login').style.display=session?'none':'flex';
+  if(session)carregar();
+});
+window.addEventListener('focus',()=>{sb.auth.getSession().then(({data})=>{if(data.session)carregar()})});
 function novaLista(){
   const nome=prompt('Nome da nova lista:','Ex.: Domingo 13/12');
   if(!nome||!nome.trim())return;
@@ -202,8 +247,8 @@ async function compartilharWhats(){
   }
   window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
 }
-function alternar(id,campo){const c=dados.clientes.find(x=>x.id===id);c[campo]=!c[campo];salvar();render()}
-function excluir(id){if(confirm('Excluir esta ficha?')){dados.clientes=dados.clientes.filter(x=>x.id!==id);salvar();render()}}
+async function alternar(id,campo){const c=dados.clientes.find(x=>x.id===id);c[campo]=!c[campo];render();const {error}=await sb.from('alegria_clientes').update({[campo]:c[campo],updated_at:new Date().toISOString()}).eq('id',id);if(error){alert('Erro ao salvar: '+error.message);carregar()}}
+async function excluir(id){if(!confirm('Excluir esta ficha?'))return;const {error}=await sb.from('alegria_clientes').delete().eq('id',id);if(error){alert('Erro ao excluir: '+error.message);return}carregar()}
 function render(){
   document.getElementById('selLista').innerHTML='<option>Todas</option>'+dados.listas.map(l=>`<option ${l===listaAtual?'selected':''}>${esc(l)}</option>`).join('');
   const daLista=dados.clientes.filter(c=>listaAtual==='Todas'||c.lista===listaAtual);
@@ -226,23 +271,25 @@ function render(){
     <p>📍 ${esc(c.endereco)}</p>
     ${c.obs?`<p class="obs">📝 ${esc(c.obs)}</p>`:''}
     <div class="botoes">
-      <button class="toggle ${c.entregue?'on':''}" onclick="alternar(${c.id},'entregue')">${c.entregue?'☑':'☐'} Entregue</button>
-      <button class="toggle ${c.retirado?'on':''}" onclick="alternar(${c.id},'retirado')">${c.retirado?'☑':'☐'} Retirado</button>
-      <button class="toggle ${c.pago?'on':''}" onclick="alternar(${c.id},'pago')">${c.pago?'☑':'☐'} Pago</button>
+      <button class="toggle ${c.entregue?'on':''}" onclick="alternar('${c.id}','entregue')">${c.entregue?'☑':'☐'} Entregue</button>
+      <button class="toggle ${c.retirado?'on':''}" onclick="alternar('${c.id}','retirado')">${c.retirado?'☑':'☐'} Retirado</button>
+      <button class="toggle ${c.pago?'on':''}" onclick="alternar('${c.id}','pago')">${c.pago?'☑':'☐'} Pago</button>
     </div>
     <div class="acoes">
       ${c.telefone?`<a href="tel:${esc(c.telefone)}">📞 Ligar</a>`:''}
       ${c.endereco?`<a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.endereco+', Curitiba')}">🧭 Como chegar</a>`:''}
-      <button onclick="comprovante(${c.id})">🧾 Comprovante</button><button onclick="editar(${c.id})">✏️ Editar</button><button class="excluir" onclick="excluir(${c.id})">🗑️</button>
+      <button onclick="comprovante('${c.id}')">🧾 Comprovante</button><button onclick="editar('${c.id}')">✏️ Editar</button><button class="excluir" onclick="excluir('${c.id}')">🗑️</button>
     </div>
   </article>`).join(''):'<div class="vazio">Nenhuma ficha nesta lista ainda.<br>Toque em ＋ Novo cliente e preencha os campos. 🎈</div>';
 }
 document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('.filtros button').forEach(x=>x.classList.toggle('ativo',x===b));render()});
-document.getElementById('form').onsubmit=e=>{e.preventDefault();
+document.getElementById('form').onsubmit=async e=>{e.preventDefault();
   const itensLista=[...document.querySelectorAll('#itensForm .item-linha')].map(l=>({nome:l.querySelector('.item-nome').value.trim(),valor:Number(l.querySelector('.item-valor').value||0)})).filter(i=>i.nome);
-  const ficha={lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:fEndereco.value,obs:fObs.value,telefone:fTelefone.value};
-  if(editandoId){Object.assign(dados.clientes.find(x=>x.id===editandoId),ficha);editandoId=null;}
-  else dados.clientes.push({id:Date.now(),...ficha,entregue:false,retirado:false,pago:false});
-  listaAtual=fLista.value;salvar();e.target.reset();document.getElementById('itensForm').innerHTML='';e.target.classList.add('oculto');render()};
+  const ficha={lista:fLista.value,cliente:fCliente.value,entrega:fEntrega.value,retirada:fRetirada.value,itens:itensLista,valor:itensLista.reduce((s,i)=>s+i.valor,0),endereco:fEndereco.value,obs:fObs.value,telefone:fTelefone.value,updated_at:new Date().toISOString()};
+  let error;
+  if(editandoId){({error}=await sb.from('alegria_clientes').update(ficha).eq('id',editandoId));editandoId=null;}
+  else{({error}=await sb.from('alegria_clientes').insert(ficha));}
+  if(error){alert('Erro ao salvar: '+error.message);return}
+  listaAtual=fLista.value;e.target.reset();document.getElementById('itensForm').innerHTML='';e.target.classList.add('oculto');carregar()};
 salvar();render();
 </script></body></html>
