@@ -75,6 +75,27 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #ccc;border-rad
 #novaSenha button{width:100%;border:0;border-radius:14px;padding:15px;background:#35c759;color:#fff;font-size:17px;font-weight:800;margin-top:10px}
 #senhaMsg{color:#b00020;min-height:20px}
 .esqueci{background:none!important;color:#087f73!important;font-size:14px!important;text-decoration:underline}
+
+/* visual v2 */
+body{background:linear-gradient(180deg,#fff0f5,#fffaf0 320px,#fff6f8)}
+header{background:linear-gradient(135deg,#ff5a8a,#ff8a5c);border-radius:0 0 28px 28px;box-shadow:0 8px 24px #ff5a8a44;padding:24px 12px 20px}
+header h1{font-size:29px;letter-spacing:.5px}
+.resumo div{border:0;box-shadow:0 4px 16px #0001;border-radius:18px}
+.card{border-top:0;border-left:10px solid #ff9500;border-radius:22px;box-shadow:0 6px 22px #0001;padding:18px}
+.card.andamento{border-left-color:#2ec4b6}.card.concluido{border-left-color:#35c759;opacity:.75}
+.status{display:inline-block;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;margin:6px 6px 0 0}
+.status.entregar{background:#fff3e0;color:#c46a00}.status.retirar{background:#e0f7f4;color:#087f73}.status.ok{background:#e3f9e8;color:#1d8a3e}
+.passos{display:flex;align-items:center;gap:0;margin:14px 2px 4px}
+.passo{flex:1;text-align:center;font-size:12px;font-weight:700;color:#999}
+.passo i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:#eee;font-style:normal;font-size:17px}
+.passo.feito{color:#1d8a3e}.passo.feito i{background:#35c759;color:#fff}
+.linha{flex:0 0 26px;height:4px;border-radius:4px;background:#eee;margin-bottom:20px}
+.linha.feito{background:#35c759}
+.toggle{padding:16px 4px;border-radius:16px;font-size:16px}
+.busca{max-width:720px;margin:auto;padding:0 12px 12px}
+.busca input{border:2px solid #ffc2d4;border-radius:999px;padding:13px 18px;font-size:16px;width:100%;background:#fff}
+.novo{position:sticky;bottom:14px;z-index:5;box-shadow:0 8px 22px #0003;padding:16px 28px;font-size:17px}
+.itens{border-radius:16px}
 </style></head><body>
 <div id="login"><div class="caixa">
 <div style="font-size:44px">🎉🎈</div><h2>ALEGRIA FESTAS</h2>
@@ -97,10 +118,10 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #ccc;border-rad
 <header><h1>🎉 ALEGRIA FESTAS 🎈</h1><p>Fichas de clientes — entregar, retirar e receber</p></header>
 <div class="topo-acoes"><button onclick="carregar()">🔄 Atualizar</button><button id="btnImportar" class="oculto" onclick="importarLocais()">⬆️ Importar fichas deste celular</button><button onclick="sair()">Sair</button></div>
 <section class="resumo">
-<div><b id="rEntregar">0</b><span>a entregar</span></div>
-<div><b id="rRetirar">0</b><span>a retirar</span></div>
-<div><b id="rRecebido">R$ 0</b><span>já recebido</span></div>
-<div><b id="rFalta">R$ 0</b><span>falta receber</span></div>
+<div><b id="rEntregar">0</b><span>🚚 a entregar</span></div>
+<div><b id="rRetirar">0</b><span>↩️ a retirar</span></div>
+<div><b id="rRecebido">R$ 0</b><span>💰 já recebido</span></div>
+<div><b id="rFalta">R$ 0</b><span>⏳ falta receber</span></div>
 </section>
 <div class="barra">
 <select id="selLista" onchange="trocarLista(this.value)"></select>
@@ -138,6 +159,7 @@ input,textarea,select{width:100%;padding:12px;border:1.5px solid #ccc;border-rad
 <label>Telefone / WhatsApp</label><input id="fTelefone" inputmode="tel" placeholder="41999999999">
 <button class="salvar" type="submit">Salvar ficha</button>
 </form>
+<div class="busca"><input id="busca" type="search" placeholder="🔎 Buscar cliente, endereço ou item..." oninput="render()"></div>
 <nav class="filtros">
 <button data-f="todos" class="ativo">Todos</button><button data-f="entregar">A entregar</button>
 <button data-f="retirar">A retirar</button><button data-f="concluidos">Concluídos</button>
@@ -303,11 +325,17 @@ function render(){
   const tot=daLista.reduce((s,c)=>s+totalCliente(c),0);
   document.getElementById('rRecebido').textContent=dinheiro(rec);
   document.getElementById('rFalta').textContent=dinheiro(tot-rec);
-  let lista=daLista.filter(c=>filtro==='todos'||(filtro==='entregar'&&!c.entregue)||(filtro==='retirar'&&c.entregue&&!c.retirado)||(filtro==='concluidos'&&c.entregue&&c.retirado&&c.pago));
+  const termo=(document.getElementById('busca')?.value||'').toLowerCase();
+  let lista=daLista.filter(c=>!termo||JSON.stringify(c).toLowerCase().includes(termo)).filter(c=>filtro==='todos'||(filtro==='entregar'&&!c.entregue)||(filtro==='retirar'&&c.entregue&&!c.retirado)||(filtro==='concluidos'&&c.entregue&&c.retirado&&c.pago));
   document.getElementById('lista').innerHTML=lista.length?lista.map(c=>`
-  <article class="card ${c.entregue&&c.retirado&&c.pago?'concluido':''}">
+  <article class="card ${c.entregue&&c.retirado&&c.pago?'concluido':c.entregue?'andamento':''}">
     <div class="topo"><h2>${esc(c.cliente)}</h2><div class="valor">${dinheiro(totalCliente(c))}</div></div>
-    <span class="lista-tag">📋 ${esc(c.lista||'Geral')}</span>
+    <span class="lista-tag">📋 ${esc(c.lista||'Geral')}</span><span class="status ${c.entregue&&c.retirado&&c.pago?'ok':c.entregue?'retirar':'entregar'}">${c.entregue&&c.retirado&&c.pago?'✅ Concluído':c.entregue?'🔄 Aguardando retirada':'🚚 A entregar'}</span>
+    <div class="passos">
+      <div class="passo ${c.entregue?'feito':''}"><i>${c.entregue?'✓':'🚚'}</i>Entrega</div><div class="linha ${c.entregue?'feito':''}"></div>
+      <div class="passo ${c.retirado?'feito':''}"><i>${c.retirado?'✓':'↩️'}</i>Retirada</div><div class="linha ${c.retirado?'feito':''}"></div>
+      <div class="passo ${c.pago?'feito':''}"><i>${c.pago?'✓':'💰'}</i>Pagamento</div>
+    </div>
     <p>⏩ <b>Entrega:</b> ${esc(c.entrega)}<br>⏪ <b>Retirada:</b> ${esc(c.retirada)}</p>
     <div class="itens">
       ${(c.itensLista||[]).map(i=>`<div><span>🎁 ${esc(i.nome)}</span><b>${dinheiro(i.valor)}</b></div>`).join('')}
