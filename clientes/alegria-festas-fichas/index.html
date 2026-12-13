@@ -336,6 +336,24 @@ function editar(id){
   (c.itensLista&&c.itensLista.length?c.itensLista:[{nome:'',valor:''}]).forEach(i=>addItem(i.nome,i.valorUnit??(i.qtd?i.valor/i.qtd:i.valor),i.qtd||1));
   calcTotal();form.scrollIntoView({behavior:'smooth'});
 }
+function itensTexto(c){return (c.itensLista||[]).map(i=>`🎁 ${i.qtd&&i.qtd>1?i.qtd+' × ':''}${i.nome}`).join('\n')}
+function regraMontagem(c){
+  const temCama=(c.itensLista||[]).some(i=>i.nome.toLowerCase().includes('cama'));
+  return `Por favor, avise quem vai receber a montagem e deixe o local livre${temCama?', principalmente onde vai ficar a cama elástica':''}. 😊`;
+}
+function msgCliente(c,tipo){
+  const restante=Math.max(0,totalCliente(c)-Number(c.sinal||0));
+  if(tipo==='confirmar')return `🎉 *ALEGRIA FESTAS* 🎈\nOlá! Sua reserva está confirmada ✅\n\n⏩ *Entrega:* ${fmtData(c.entrega)}\n⏪ *Retirada:* ${fmtData(c.retirada)}\n📍 *Endereço:* ${c.endereco}\n\n${itensTexto(c)}\n\n*Total: ${dinheiro(totalCliente(c))}*${Number(c.sinal||0)>0?`\n💰 Sinal pago: ${dinheiro(c.sinal)}${c.forma_pagamento?' ('+c.forma_pagamento+')':''}\n*Restante na entrega: ${dinheiro(restante)}*`:''}\n\n${regraMontagem(c)}\nQualquer dúvida, é só chamar aqui mesmo. Obrigado pela preferência! 🎈\n\n*Alegria Festas*`;
+  if(tipo==='lembrar')return `🎉 *ALEGRIA FESTAS* 🎈\nOlá! Passando pra lembrar da nossa entrega 😊\n\n⏩ *Entrega:* ${fmtData(c.entrega)}\n📍 *Endereço:* ${c.endereco}\n\n${itensTexto(c)}${restante>0&&!c.pago?`\n\n*Restante a receber: ${dinheiro(restante)}*`:''}\n\n${regraMontagem(c)}\nAté já! 🎈\n\n*Alegria Festas*`;
+  return `🎉 *ALEGRIA FESTAS* 🎈\nOlá! Muito obrigado por alugar com a gente 🙏\n\nEsperamos que a festa tenha sido uma alegria só! Se puder, deixe uma avaliação pra gente no Google e indique a Alegria Festas pros amigos e pra família. Isso ajuda demais o nosso trabalho 😊\n\nQuando precisar de novo, é só chamar aqui. Até a próxima festa! 🎈\n\n*Alegria Festas*`;
+}
+async function enviarMsg(id,tipo){
+  const c=dados.clientes.find(x=>x.id===id);if(!c)return;
+  const texto=msgCliente(c,tipo),fone=foneWhats(c.telefone);
+  if(fone){window.open('https://wa.me/'+fone+'?text='+encodeURIComponent(texto),'_blank');return}
+  if(navigator.share){try{await navigator.share({title:'Alegria Festas',text:texto});return}catch(e){if(e.name==='AbortError')return}}
+  await navigator.clipboard.writeText(texto);alert('Mensagem copiada! Cole no WhatsApp do cliente.');
+}
 function comprovante(id){
   const c=dados.clientes.find(x=>x.id===id);if(!c)return;comprovanteId=id;
   const hoje=new Date().toLocaleDateString('pt-BR');
@@ -408,6 +426,11 @@ function render(){
       <button class="toggle ${c.entregue?'on':''}" onclick="alternar('${c.id}','entregue')">${c.entregue?'☑':'☐'} Entregue</button>
       <button class="toggle ${c.retirado?'on':''}" onclick="alternar('${c.id}','retirado')">${c.retirado?'☑':'☐'} Retirado</button>
       <button class="toggle ${c.pago?'on':''}" onclick="alternar('${c.id}','pago')">${c.pago?'☑':'☐'} Pago</button>
+    </div>
+    <div class="acoes">
+      <button onclick="enviarMsg('${c.id}','confirmar')" style="background:#e3f9e8;color:#1d8a3e">✅ Confirmar</button>
+      <button onclick="enviarMsg('${c.id}','lembrar')" style="background:#fff3e0;color:#c46a00">🔔 Lembrar</button>
+      <button onclick="enviarMsg('${c.id}','agradecer')" style="background:#f3e8ff;color:#6a2db5">🙏 Agradecer</button>
     </div>
     <div class="acoes">
       ${c.telefone?`<a href="tel:${esc(c.telefone)}">📞 Ligar</a>`:''}
