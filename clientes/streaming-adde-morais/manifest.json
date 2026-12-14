@@ -1,0 +1,23 @@
+{
+  "name": "Streaming ADDE MORAIS",
+  "short_name": "ADDE Streaming",
+  "description": "Streaming oficial do compositor Ademir José de Morais",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=192&h=192&auto=format&fit=crop",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=512&h=512&auto=format&fit=crop",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
