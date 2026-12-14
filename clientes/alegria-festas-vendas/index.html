@@ -24,6 +24,7 @@ h2{color:#d6336c;font-size:1.35rem;margin:26px 0 12px}
 .info{background:#fff;border-radius:16px;padding:18px;border:2px solid #ffe3ec}
 .info p{margin-bottom:8px}
 .rodape{text-align:center;color:#888;font-size:.9rem;padding:10px 20px 30px}
+.pedido{background:#fff;border-radius:16px;padding:18px;border:2px solid #ffe3ec}.pedido label{display:block;font-weight:700;margin:12px 0 5px}.pedido input,.pedido select,.pedido textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:1rem;font-family:inherit}.pedido button{width:100%;margin-top:16px;background:#1faa55;color:#fff;border:none;border-radius:999px;padding:15px;font-size:1.05rem;font-weight:700;cursor:pointer}.pedido small{color:#666}
 #btnChat{position:fixed;right:16px;bottom:16px;z-index:80;background:#1faa55;color:#fff;border:none;font-size:1rem;font-weight:700;padding:15px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
 #chat{position:fixed;right:12px;bottom:12px;z-index:81;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 24px));background:#ece5dd;border-radius:20px;box-shadow:0 16px 44px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
 #chatTopo{background:#075e54;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
@@ -64,6 +65,20 @@ h2{color:#d6336c;font-size:1.35rem;margin:26px 0 12px}
     <li>No dia, levamos, montamos e deixamos tudo pronto.</li>
     <li>Depois da festa, buscamos no horário combinado.</li>
   </ol>
+
+  <h2>Pedir orçamento</h2>
+  <form class="pedido" onsubmit="enviarPedido(event)">
+    <p>Preencha rapidinho. Ao enviar, o resumo abre no WhatsApp da Alegria Festas, prontinho pra você confirmar.</p>
+    <label for="nome">Seu nome</label><input id="nome" required autocomplete="name" placeholder="Ex.: Maria">
+    <label for="telefone">Seu telefone</label><input id="telefone" required inputmode="tel" autocomplete="tel" placeholder="(41) 99999-9999">
+    <label for="data">Data da festa</label><input id="data" type="date" required>
+    <label for="item">O que você quer alugar?</label>
+    <select id="item" required><option value="">Escolha um item</option><option>Cama elástica 2 m</option><option>Cama elástica 2,5 m</option><option>Cama elástica 3 m</option><option>Cama elástica 3,5 m</option><option>Cama elástica 4 m</option><option>Cama elástica sextavada</option><option>Piscina de bolinhas</option><option>Mesa de pebolim</option><option>Mesa de sinuca</option><option>Jogos de mesas e cadeiras</option><option>Kit com vários itens</option></select>
+    <label for="bairro">Bairro da festa</label><input id="bairro" required placeholder="Ex.: Sítio Cercado">
+    <label for="obs">Algo mais? (opcional)</label><textarea id="obs" rows="3" placeholder="Horário da festa, outros itens, dúvidas..."></textarea>
+    <button type="submit">Enviar pedido pelo WhatsApp</button>
+    <small>Nada é enviado sem você tocar em enviar no WhatsApp.</small>
+  </form>
 
   <h2>Informações</h2>
   <div class="info">
@@ -150,6 +165,8 @@ function responder(pergunta){
     return 'Olá! 👋 Que bom falar com você.\n\nPosso ajudar com tamanhos de cama elástica, itens, preços e como funciona a reserva. O que você procura pra sua festa?';
   return 'Essa eu não sei responder por aqui. 🤔\n\nPosso ajudar com:\n\n🤸 Tamanhos de cama elástica e itens\n💵 Preços e orçamento\n💰 Sinal e pagamento\n📍 Área de atendimento\n🎈 Como funciona a reserva\n\nPara o restante, chame no WhatsApp '+WHATS+' que a gente responde pessoalmente.';
 }
+
+function enviarPedido(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const data=v('data').split('-').reverse().join('/');let texto='Olá, Alegria Festas! Quero um orçamento.\n\nNome: '+v('nome')+'\nTelefone: '+v('telefone')+'\nData da festa: '+data+'\nItem: '+v('item')+'\nBairro: '+v('bairro');if(v('obs'))texto+='\nObservação: '+v('obs');window.open('https://wa.me/5541999175542?text='+encodeURIComponent(texto),'_blank');}
 </script>
 </body>
 </html>
