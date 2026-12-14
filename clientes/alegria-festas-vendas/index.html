@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alegria Festas — Locação de Brinquedos em Curitiba</title>
+<meta name="description" content="Cama elástica, piscina de bolinhas, pebolim, sinuca e jogos de mesas para sua festa em Curitiba. Peça orçamento pelo WhatsApp.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff8ec;color:#333;line-height:1.5}
+.topo{background:linear-gradient(135deg,#ff5e8a,#ff9f43);color:#fff;text-align:center;padding:36px 20px 30px}
+.topo h1{font-size:2.1rem;line-height:1.15}
+.topo p{font-size:1.05rem;margin-top:8px;opacity:.95}
+.btn-whats{display:inline-block;background:#1faa55;color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;padding:14px 28px;border-radius:999px;margin-top:18px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+main{max-width:640px;margin:0 auto;padding:24px 18px 110px}
+h2{color:#d6336c;font-size:1.35rem;margin:26px 0 12px}
+.itens{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#fff;border:2px solid #ffe3ec;border-radius:16px;padding:16px;text-align:center}
+.item .emoji{font-size:2rem}
+.item b{display:block;margin-top:6px}
+.item span{font-size:.9rem;color:#666}
+.passos{background:#fff;border-radius:16px;padding:18px 18px 8px;border:2px solid #ffe3ec}
+.passos li{margin:0 0 10px 20px}
+.info{background:#fff;border-radius:16px;padding:18px;border:2px solid #ffe3ec}
+.info p{margin-bottom:8px}
+.rodape{text-align:center;color:#888;font-size:.9rem;padding:10px 20px 30px}
+#btnChat{position:fixed;right:16px;bottom:16px;z-index:80;background:#1faa55;color:#fff;border:none;font-size:1rem;font-weight:700;padding:15px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+#chat{position:fixed;right:12px;bottom:12px;z-index:81;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 24px));background:#ece5dd;border-radius:20px;box-shadow:0 16px 44px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+#chatTopo{background:#075e54;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+#chatTopo small{display:block;opacity:.85;font-size:.8rem}
+#chatTopo button{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer}
+#chatMsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;white-space:pre-line;font-size:.95rem}
+.msg.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.eu{background:#dcf8c6;align-self:flex-end;border-bottom-right-radius:4px}
+#rapidas{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#f0f0f0}
+#rapidas button{border:1px solid #1faa55;color:#127a3e;background:#fff;border-radius:999px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+#chatForm{display:flex;gap:8px;padding:10px;background:#f0f0f0}
+#chatInput{flex:1;border:none;border-radius:999px;padding:12px 16px;font-size:1rem;outline:none}
+#chatForm button{background:#1faa55;color:#fff;border:none;border-radius:999px;padding:0 20px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>🎉 Alegria Festas</h1>
+  <p>Locação de brinquedos para sua festa em Curitiba</p>
+  <a class="btn-whats" href="https://wa.me/5541999175542?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20loca%C3%A7%C3%A3o%20para%20minha%20festa." target="_blank" rel="noopener">💬 Pedir orçamento no WhatsApp</a>
+</header>
+<main>
+  <h2>Nossos itens</h2>
+  <div class="itens">
+    <div class="item"><div class="emoji">🤸</div><b>Cama elástica</b><span>2 m, 2,5 m, 3 m, 3,5 m, 4 m e sextavada</span></div>
+    <div class="item"><div class="emoji">🔴</div><b>Piscina de bolinhas</b><span>diversão garantida pros pequenos</span></div>
+    <div class="item"><div class="emoji">⚽</div><b>Mesa de pebolim</b><span>pra turma toda jogar</span></div>
+    <div class="item"><div class="emoji">🎱</div><b>Mesa de sinuca</b><span>pra festa dos adultos também</span></div>
+    <div class="item"><div class="emoji">🪑</div><b>Jogos de mesas e cadeiras</b><span>pra acomodar todo mundo</span></div>
+    <div class="item"><div class="emoji">🎈</div><b>Monte seu kit</b><span>combine os itens e peça orçamento</span></div>
+  </div>
+
+  <h2>Como funciona</h2>
+  <ol class="passos">
+    <li>Você chama no WhatsApp e passa a data e os itens que quer.</li>
+    <li>A gente confirma a disponibilidade e fecha o orçamento.</li>
+    <li>No dia, levamos, montamos e deixamos tudo pronto.</li>
+    <li>Depois da festa, buscamos no horário combinado.</li>
+  </ol>
+
+  <h2>Informações</h2>
+  <div class="info">
+    <p>📍 <b>Atendemos Curitiba</b>, principalmente Sítio Cercado e região. Para outros bairros, confirme pelo WhatsApp.</p>
+    <p>💵 Cama elástica <b>a partir de R$ 130 por dia</b>, conforme a medida. Os demais itens são sob consulta.</p>
+    <p>💰 O sinal é opcional. Quando há sinal, o restante fica para a entrega, salvo combinação diferente. Aceitamos Pix, dinheiro, cartão e transferência.</p>
+    <p>🎈 No dia da montagem, avise quem vai receber e deixe o local livre, principalmente onde vai ficar a cama elástica.</p>
+    <p>📲 WhatsApp: <b>(41) 99917-5542</b></p>
+  </div>
+</main>
+<footer class="rodape">Alegria Festas — R. Jussara, 3953, Curitiba/PR</footer>
+
+<button id="btnChat" onclick="abrirChat()">💬 Assistente</button>
+<div id="chat">
+  <div id="chatTopo"><div><b>🎉 Assistente Alegria Festas</b><small>Tira suas dúvidas na hora</small></div><button onclick="fecharChat()" aria-label="Fechar">✕</button></div>
+  <div id="chatMsgs"></div>
+  <div id="rapidas">
+    <button onclick="perguntaRapida('Quais tamanhos de cama elástica vocês têm?')">Tamanhos de cama</button>
+    <button onclick="perguntaRapida('Quanto custa?')">Preços</button>
+    <button onclick="perguntaRapida('Vocês atendem meu bairro?')">Área de atendimento</button>
+    <button onclick="perguntaRapida('Como funciona a reserva?')">Como reservar</button>
+  </div>
+  <form id="chatForm" onsubmit="enviarPergunta(event)">
+    <input id="chatInput" type="text" placeholder="Escreva sua dúvida..." autocomplete="off">
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+
+<script>
+// Assistente do cliente: responde só com as informações da Alegria Festas, sem IA externa e sem API.
+const WHATS='(41) 99917-5542';
+const TAMANHOS=[2,2.5,3,3.5,4];
+function semAcento(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function abrirChat(){
+  document.getElementById('chat').style.display='flex';
+  document.getElementById('btnChat').style.display='none';
+  if(!document.getElementById('chatMsgs').children.length)
+    addMsg('Olá! 👋 Sou o assistente da Alegria Festas. Posso te ajudar com itens, tamanhos, preços e como funciona a locação.\n\nPergunte, por exemplo: “Vocês têm cama elástica de 3,25 m?”','bot');
+  document.getElementById('chatInput').focus();
+}
+function fecharChat(){document.getElementById('chat').style.display='none';document.getElementById('btnChat').style.display='block'}
+function addMsg(texto,quem){
+  const div=document.createElement('div');div.className='msg '+quem;div.textContent=texto;
+  const box=document.getElementById('chatMsgs');box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+function perguntaRapida(t){document.getElementById('chatInput').value=t;enviarPergunta()}
+function enviarPergunta(e){
+  if(e)e.preventDefault();
+  const input=document.getElementById('chatInput'),pergunta=input.value.trim();
+  if(!pergunta)return;
+  addMsg(pergunta,'eu');input.value='';
+  setTimeout(()=>addMsg(responder(pergunta),'bot'),350);
+}
+function responder(pergunta){
+  const q=semAcento(pergunta);
+  const nome=t=>'cama elástica de '+String(t).replace('.',',')+' m';
+  const m=q.match(/(\d+(?:[,.]\d+)?)\s*(?:m|metros?)/);
+  if(q.includes('cama')&&m){
+    const medida=parseFloat(m[1].replace(',','.'));
+    if(TAMANHOS.includes(medida))
+      return 'Temos sim! ✅\n\nA '+nome(medida)+' faz parte do nosso estoque. Para confirmar a disponibilidade na data da sua festa e o valor, chame no WhatsApp '+WHATS+'.\n\nTambém temos 2 m, 2,5 m, 3 m, 3,5 m, 4 m e a cama sextavada.';
+    const abaixo=[...TAMANHOS].reverse().find(t=>t<medida),acima=TAMANHOS.find(t=>t>medida);
+    const sugestoes=[abaixo,acima].filter(Boolean).map(nome).join(' ou ');
+    return 'Cama elástica de '+String(medida).replace('.',',')+' m nós não temos. ❌\n\nOs tamanhos mais próximos são: '+sugestoes+'. Também temos a cama sextavada.\n\nQuer que a gente confira uma dessas opções pra sua data? Chame no WhatsApp '+WHATS+'.';
+  }
+  if(q.includes('cama')&&(q.includes('tamanho')||q.includes('medida')||q.includes('quais')||q.includes('tem')))
+    return 'Nossas camas elásticas:\n\n🤸 2 m\n🤸 2,5 m\n🤸 3 m\n🤸 3,5 m\n🤸 4 m\n🤸 Cama sextavada\n\nÉ só me dizer a medida que você procura, ou chamar no WhatsApp '+WHATS+' pra confirmar a data.';
+  const itens=[['piscina','Piscina de bolinhas 🔴'],['bolinha','Piscina de bolinhas 🔴'],['pebolim','Mesa de pebolim ⚽'],['sinuca','Mesa de sinuca 🎱'],['mesa','Jogos de mesas e cadeiras 🪑'],['cadeira','Jogos de mesas e cadeiras 🪑']];
+  for(const [termo,nomeItem] of itens)
+    if(q.includes(termo))return 'Temos sim! ✅\n\n'+nomeItem+' faz parte dos nossos itens de locação.\n\nPara valor e disponibilidade na sua data, chame no WhatsApp '+WHATS+'.';
+  if(q.includes('preco')||q.includes('valor')||q.includes('quanto custa')||q.includes('orcamento'))
+    return '💵 A cama elástica é a partir de R$ 130 por dia, conforme a medida.\n\nOs demais itens são sob consulta, porque o valor depende do item, da data e da combinação da locação.\n\nPara orçamento fechado, chame no WhatsApp '+WHATS+' com a data da festa.';
+  if(q.includes('sinal')||q.includes('pagamento')||q.includes('pagar')||q.includes('pix')||q.includes('cartao'))
+    return '💰 O sinal é opcional. Quando há sinal, o restante fica para a entrega, salvo combinação diferente.\n\nAceitamos Pix, dinheiro, cartão e transferência.';
+  if(q.includes('reserva')||q.includes('reservar')||q.includes('como funciona')||q.includes('alugar')||q.includes('locacao'))
+    return 'É simples! 🎈\n\n1️⃣ Chame no WhatsApp '+WHATS+' com a data e os itens que você quer.\n2️⃣ A gente confirma a disponibilidade e fecha o orçamento.\n3️⃣ No dia, levamos e montamos tudo.\n4️⃣ Depois da festa, buscamos no horário combinado.';
+  if(q.includes('area')||q.includes('atende')||q.includes('bairro')||q.includes('onde')||q.includes('endereco')||q.includes('entrega'))
+    return '📍 Atendemos Curitiba, principalmente Sítio Cercado e região. Para outros bairros, confirme pelo WhatsApp '+WHATS+'.\n\nNosso endereço: R. Jussara, 3953, Curitiba/PR. A entrega e a montagem são feitas no local da festa.';
+  if(q.includes('montagem')||q.includes('montar')||q.includes('local livre')||q.includes('espaco'))
+    return '🎈 No dia da montagem, por favor avise quem vai receber e deixe o local livre, principalmente onde vai ficar a cama elástica. Assim a montagem é rápida e segura.';
+  if(q.includes('whatsapp')||q.includes('telefone')||q.includes('contato')||q.includes('ligar'))
+    return '📲 Nosso WhatsApp é '+WHATS+'. É só chamar por lá que a gente responde.';
+  if(q.includes('oi')||q.includes('ola')||q.includes('bom dia')||q.includes('boa tarde')||q.includes('boa noite'))
+    return 'Olá! 👋 Que bom falar com você.\n\nPosso ajudar com tamanhos de cama elástica, itens, preços e como funciona a reserva. O que você procura pra sua festa?';
+  return 'Essa eu não sei responder por aqui. 🤔\n\nPosso ajudar com:\n\n🤸 Tamanhos de cama elástica e itens\n💵 Preços e orçamento\n💰 Sinal e pagamento\n📍 Área de atendimento\n🎈 Como funciona a reserva\n\nPara o restante, chame no WhatsApp '+WHATS+' que a gente responde pessoalmente.';
+}
+</script>
+</body>
+</html>
