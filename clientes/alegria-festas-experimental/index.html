@@ -143,6 +143,21 @@ input.erro{border-color:#e53935!important;background:#fff5f5}
 #calLimpar{background:#eee;color:#666}
 #calCancelar{background:#ffe3ef;color:#c2185b}
 #calConfirmar{background:#e91e63;color:#fff}
+
+#btnChat{position:fixed;right:16px;bottom:16px;z-index:80;border:0;border-radius:999px;background:#25d366;color:#fff;font-weight:800;font-size:16px;padding:15px 20px;box-shadow:0 10px 28px rgba(0,0,0,.3);cursor:pointer}
+#chatAssistente{position:fixed;right:12px;bottom:12px;z-index:81;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 24px));background:#ece5dd;border-radius:20px;box-shadow:0 16px 44px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+#chatTopo{background:#075e54;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+#chatTopo b{font-size:17px}#chatTopo small{display:block;opacity:.85}
+#chatTopo button{border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+#chatMsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:10px 12px;border-radius:14px;line-height:1.4;white-space:pre-line;font-size:15px}
+.msg.bot{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.msg.eu{background:#dcf8c6;align-self:flex-end;border-top-right-radius:4px}
+#chatRapidas{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#f0f0f0}
+#chatRapidas button{border:1px solid #25d366;background:#fff;color:#075e54;border-radius:999px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer}
+#chatForm{display:flex;gap:8px;padding:10px;background:#f0f0f0}
+#chatInput{flex:1;border:0;border-radius:999px;padding:13px 16px;font-size:15px}
+#chatEnviar{border:0;border-radius:50%;width:48px;height:48px;background:#25d366;color:#fff;font-size:20px;cursor:pointer}
 </style></head><body>
 <div id="login" style="display:none"><div class="caixa">
 <div style="font-size:44px">🎉🎈</div><h2>ALEGRIA FESTAS</h2>
@@ -173,6 +188,19 @@ input.erro{border-color:#e53935!important;background:#fff5f5}
 <div class="cal-hora"><span style="font-weight:700">🕐 Hora (24h)</span><select id="calHora"></select><b>:</b><select id="calMinuto"></select></div>
 <div class="cal-botoes"><button type="button" id="calLimpar" onclick="limparCal()">Limpar</button><button type="button" id="calCancelar" onclick="fecharCal()">Cancelar</button><button type="button" id="calConfirmar" onclick="confirmarCal()">Confirmar</button></div>
 </div></div>
+
+<button id="btnChat" onclick="abrirChat()">💬 Assistente</button>
+<div id="chatAssistente">
+<div id="chatTopo"><div><b>🎉 Assistente Alegria Festas</b><small>Responde pelos documentos e dados do sistema</small></div><button onclick="fecharChat()">✕</button></div>
+<div id="chatMsgs"></div>
+<div id="chatRapidas">
+<button onclick="perguntaRapida('Quais tamanhos de cama elástica vocês têm?')">Tamanhos de cama</button>
+<button onclick="perguntaRapida('Como funciona o sinal?')">Sinal</button>
+<button onclick="perguntaRapida('Quais entregas tem hoje?')">Entregas de hoje</button>
+<button onclick="perguntaRapida('Qual a área de atendimento?')">Área de atendimento</button>
+</div>
+<form id="chatForm" onsubmit="enviarPerguntaChat(event)"><input id="chatInput" placeholder="Pergunte sobre a Alegria Festas..." autocomplete="off"><button id="chatEnviar" type="submit">➤</button></form>
+</div>
 <header><h1>🎉 ALEGRIA FESTAS 🎈</h1><p>Fichas de clientes — entregar, retirar e receber</p></header>
 <div style="background:#fff3cd;color:#7a5b00;border:2px dashed #e3b505;border-radius:14px;padding:12px;margin:12px;text-align:center;font-weight:700">🧪 VERSÃO EXPERIMENTAL — acesso livre, sem senha<br><span style="font-weight:400;font-size:14px">Dados de exemplo. Pode testar à vontade: nada aqui altera o sistema de verdade.</span></div>
 <div class="topo-acoes"><button onclick="carregar()">🔄 Atualizar</button><button onclick="reiniciarDemo()">🧪 Reiniciar exemplos</button><button onclick="iniciarTour()">❓ Tutorial</button></div>
@@ -336,6 +364,84 @@ function confirmarCal(){
   const p=n=>String(n).padStart(2,'0');
   document.getElementById(calCampo).value=p(calDiaEscolhido)+'/'+p(calMesAtual+1)+'/'+calAno+' '+document.getElementById('calHora').value+':'+document.getElementById('calMinuto').value;
   fecharCal();
+}
+
+// Chat assistente SEM IA externa e SEM API: responde só pelos documentos/dados do sistema
+const CONHECIMENTO_EMPRESA={
+  empresa:'Alegria Festas — Locação de Brinquedos',
+  whatsapp:'(41) 99917-5542',
+  endereco:'R. Jussara, 3953, Curitiba/PR',
+  area:'Curitiba, principalmente Sítio Cercado e região. Para outros bairros, confirme pelo WhatsApp.',
+  pagamento:'O sinal é opcional. Quando há sinal, o sistema registra o valor, a forma de pagamento (Pix, dinheiro, cartão ou transferência) e o restante fica para a entrega, salvo combinação diferente.',
+  montagem:'Por favor, avise quem vai receber a montagem e deixe o local livre, principalmente onde vai ficar a cama elástica.',
+  precos:'A cama elástica é a partir de R$ 130 por dia, conforme a medida. Os demais itens são sob consulta, porque o valor depende do item, da data e da combinação da locação. Para orçamento fechado, chame no WhatsApp (41) 99917-5542.'
+};
+function semAcento(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function abrirChat(){
+  document.getElementById('chatAssistente').style.display='flex';
+  document.getElementById('btnChat').style.display='none';
+  if(!document.getElementById('chatMsgs').children.length)
+    addMsgChat('Olá! 👋 Sou o assistente da Alegria Festas. Respondo só com os documentos e os dados que estão dentro do sistema — sem IA externa.\n\nPergunte, por exemplo: “Vocês têm cama elástica de 3,25 m?”','bot');
+  document.getElementById('chatInput').focus();
+}
+function fecharChat(){document.getElementById('chatAssistente').style.display='none';document.getElementById('btnChat').style.display='block'}
+function addMsgChat(texto,quem){
+  const div=document.createElement('div');div.className='msg '+quem;div.textContent=texto;
+  const box=document.getElementById('chatMsgs');box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+function perguntaRapida(t){document.getElementById('chatInput').value=t;enviarPerguntaChat()}
+function enviarPerguntaChat(e){
+  if(e)e.preventDefault();
+  const input=document.getElementById('chatInput'),pergunta=input.value.trim();
+  if(!pergunta)return;
+  addMsgChat(pergunta,'eu');input.value='';
+  setTimeout(()=>addMsgChat(responderChat(pergunta),'bot'),350);
+}
+function responderChat(pergunta){
+  const q=semAcento(pergunta);
+  // Cama elástica por medida: busca no estoque do sistema
+  const m=q.match(/(\d+(?:[,.]\d+)?)\s*(?:m|metros?)/);
+  if(q.includes('cama')&&m){
+    const medida=parseFloat(m[1].replace(',','.'));
+    const tamanhos=[2,2.5,3,3.5,4];
+    const nome=t=>'Cama elástica '+String(t).replace('.',',')+' m';
+    if(tamanhos.includes(medida))
+      return 'Temos sim! ✅\n\nA '+nome(medida)+' está no nosso estoque: são '+ESTOQUE[nome(medida)]+' unidade(s).\n\nQuer que eu confira os outros tamanhos também? Temos 2 m, 2,5 m, 3 m, 3,5 m e 4 m, além da cama sextavada.';
+    const abaixo=[...tamanhos].reverse().find(t=>t<medida),acima=tamanhos.find(t=>t>medida);
+    const sugestoes=[abaixo,acima].filter(Boolean).map(t=>nome(t)+' ('+ESTOQUE[nome(t)]+' un.)').join(' ou ');
+    return 'Cama elástica de '+String(medida).replace('.',',')+' m nós não temos. ❌\n\nBusquei no estoque do sistema: os tamanhos mais próximos são '+sugestoes+'.\n\nTambém temos a cama sextavada. Quer uma dessas opções?';
+  }
+  if(q.includes('cama')&&(q.includes('tamanho')||q.includes('medida')||q.includes('quais')||q.includes('tem')))
+    return 'Nossas camas elásticas, pelo estoque do sistema:\n\n'+[2,2.5,3,3.5,4].map(t=>{const n='Cama elástica '+String(t).replace('.',',')+' m';return '🎁 '+n+' — '+ESTOQUE[n]+' unidade(s)'}).join('\n')+'\n🎁 Cama sextavada\n\nÉ só me dizer a medida que você procura.';
+  const itensBusca=[['piscina','Piscina de bolinhas'],['pebolim','Mesa de pebolim'],['sinuca','Mesa de sinuca'],['mesa','Jogos de mesas e cadeiras'],['cadeira','Jogos de mesas e cadeiras']];
+  for(const [termo,nome] of itensBusca)
+    if(q.includes(termo))return 'Temos sim! ✅\n\n'+nome+': são '+ESTOQUE[nome]+' unidade(s) no estoque do sistema.\n\nPara valor e disponibilidade na sua data, chame no WhatsApp '+CONHECIMENTO_EMPRESA.whatsapp+'.';
+  if(q.includes('sinal')||q.includes('pagamento')||q.includes('pagar')||q.includes('pix'))
+    return '💰 '+CONHECIMENTO_EMPRESA.pagamento;
+  if(q.includes('preco')||q.includes('valor')||q.includes('quanto custa')||q.includes('orcamento'))
+    return '💵 '+CONHECIMENTO_EMPRESA.precos;
+  if(q.includes('area')||q.includes('atende')||q.includes('bairro')||q.includes('onde')||q.includes('endereco'))
+    return '📍 '+CONHECIMENTO_EMPRESA.area+'\n\nNosso endereço: '+CONHECIMENTO_EMPRESA.endereco+'.';
+  if(q.includes('montagem')||q.includes('montar')||q.includes('local livre')||q.includes('espaco'))
+    return '🎈 '+CONHECIMENTO_EMPRESA.montagem;
+  if(q.includes('whatsapp')||q.includes('telefone')||q.includes('contato')||q.includes('ligar'))
+    return '📲 Nosso WhatsApp é '+CONHECIMENTO_EMPRESA.whatsapp+'. É só chamar por lá.';
+  if(q.includes('entrega')&&(q.includes('hoje')||q.includes('amanha'))){
+    const alvo=new Date();if(q.includes('amanha'))alvo.setDate(alvo.getDate()+1);
+    const doDia=dados.clientes.filter(c=>{const d=dataValida(c.entrega);return d&&d.toDateString()===alvo.toDateString()});
+    if(!doDia.length)return 'Busquei nas fichas do sistema: nenhuma entrega marcada para '+(q.includes('amanha')?'amanhã':'hoje')+'. 📅';
+    return 'Entregas de '+(q.includes('amanha')?'amanhã':'hoje')+', pelas fichas do sistema:\n\n'+doDia.map(c=>'🚚 '+c.cliente+' — '+fmtData(c.entrega)+(c.entregue?' (já entregue)':'')).join('\n');
+  }
+  if(q.includes('falta receber')||q.includes('a receber')||q.includes('recebido')){
+    const rec=dados.clientes.reduce((s,c)=>s+(c.pago?totalCliente(c):Math.min(Number(c.sinal||0),totalCliente(c))),0);
+    const tot=dados.clientes.reduce((s,c)=>s+totalCliente(c),0);
+    return 'Pelas fichas do sistema:\n\n💰 Já recebido: '+dinheiro(rec)+'\n⏳ Falta receber: '+dinheiro(tot-rec)+'\n🧾 Total das fichas: '+dinheiro(tot);
+  }
+  // Busca cliente pelo nome nas fichas
+  const achado=dados.clientes.find(c=>q.length>3&&semAcento(c.cliente).split(/\s+/).some(p=>p.length>3&&q.includes(p)));
+  if(achado)
+    return 'Achei esta ficha no sistema:\n\n🎈 '+achado.cliente+'\n🚚 Entrega: '+fmtData(achado.entrega)+'\n↩️ Retirada: '+fmtData(achado.retirada)+'\n📍 '+achado.endereco+'\n💰 Total: '+dinheiro(totalCliente(achado))+'\n📌 Etapa: '+(achado.entregue&&achado.retirado&&achado.pago?'concluído':achado.entregue?'aguardando retirada':'a entregar');
+  return 'Essa eu não encontrei nos documentos do sistema. 🤔\n\nEu só respondo com o que está cadastrado aqui, sem inventar. Posso ajudar com:\n\n🎁 Tamanhos e estoque dos itens\n💰 Sinal e pagamento\n💵 Preços e orçamento\n📍 Área de atendimento\n🚚 Entregas de hoje ou amanhã\n📲 Contato da Alegria Festas\n\nPara o restante, chame no WhatsApp '+CONHECIMENTO_EMPRESA.whatsapp+'.';
 }
 function seloPrazo(c){
   const agora=new Date(),ent=dataValida(c.entrega),ret=dataValida(c.retirada);
