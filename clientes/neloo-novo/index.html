@@ -49,10 +49,61 @@ summary{font-weight:800;cursor:pointer}details p{color:#41534a}
 .final{text-align:center}.final h2{font-size:clamp(2.4rem,10vw,4.5rem)}
 footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 .wafloat{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;background:#1faa55;color:#fff;font-weight:800;text-decoration:none;padding:.9rem 1.3rem;border-radius:999px;box-shadow:0 18px 36px -12px rgba(0,0,0,.6)}
+
+/* MAPA scroll zoom */
+.mapscene{height:300svh;position:relative;background:#e8f0e4}
+.map-pin-wrap{position:sticky;top:0;height:100svh;overflow:hidden}
+.mapzoom{position:absolute;inset:0;will-change:transform;transform-origin:62% 56%}
+.mapzoom svg{width:100%;height:100%;display:block}
+.mapsearch{position:absolute;top:calc(4.6rem + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(430px,88vw);background:#fff;color:#3c4043;border-radius:999px;padding:.85rem 1.2rem;font-weight:700;box-shadow:0 10px 28px rgba(60,64,67,.35);display:flex;gap:.6rem;align-items:center;z-index:5;will-change:opacity,transform}
+.mapsearch .dot{margin-left:auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#4285f4 0 50%,#34a853 50% 75%,#fbbc04 75%);flex:none}
+.mapctl{position:absolute;right:.9rem;top:38%;z-index:5;display:grid;gap:.55rem}
+.mapctl span{width:42px;height:42px;border-radius:50%;background:#fff;color:#5f6368;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 18px rgba(60,64,67,.3)}
+.bluedot{position:absolute;left:38%;top:66%;width:20px;height:20px;border-radius:50%;background:#4285f4;border:3.5px solid #fff;box-shadow:0 0 0 10px rgba(66,133,244,.25);z-index:4;will-change:opacity}
+.bigpin{position:absolute;left:62%;top:56%;z-index:6;width:64px;height:64px;margin:-58px 0 0 -32px;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.pinshadow{position:absolute;left:62%;top:56%;width:44px;height:13px;margin:-6px 0 0 -22px;border-radius:50%;background:rgba(0,0,0,.28);z-index:5;opacity:0}
+.maptext{position:absolute;left:50%;bottom:19svh;transform:translateX(-50%);width:min(560px,90vw);text-align:center;z-index:7;pointer-events:none}
+.maptext .stage{position:absolute;left:0;right:0;bottom:0;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(1.55rem,6.4vw,2.6rem);line-height:1.15;color:#123524;text-shadow:0 2px 0 rgba(255,255,255,.85),0 8px 30px rgba(255,255,255,.9);will-change:opacity,transform}
+.maptext .final{color:#0b3d26}.maptext .final b{color:#0d7a4e}
+.mapcard{position:absolute;left:50%;bottom:calc(1.1rem + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(460px,92vw);background:#fff;color:#12211a;border-radius:24px;padding:1rem 1.15rem;z-index:8;box-shadow:0 28px 60px -18px rgba(0,0,0,.5);will-change:transform,opacity;opacity:0}
+.mapcard h3{font-size:1.2rem}.mapcard p{margin:.25rem 0;color:#41534a;font-weight:700}
+.maphint{position:absolute;left:50%;bottom:2rem;transform:translateX(-50%);z-index:7;background:rgba(7,21,14,.78);color:#fff;font-weight:800;border-radius:999px;padding:.55rem 1rem;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;animation:bob 1.8s ease-in-out infinite;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.mapscene{height:100svh}.bigpin,.pinshadow,.mapcard{opacity:1}.mapcard{transform:translate(-50%,0)}.maphint,.maptext .s1,.maptext .s2{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero{height:auto}.hero-pin{position:static;height:auto;padding:7rem 0 4rem}}
 </style></head><body>
 <div id="prog"></div>
 <header id="hd"><div class="wrap hin"><div class="logo"><i></i>Neloo</div><a class="btn" href="https://wa.me/5541997251658?text=Oi%2C%20Ademir!%20Quero%20saber%20como%20deixar%20meu%20perfil%20do%20Google%20bem%20cuidado.">WhatsApp</a></div></header>
+
+
+<div class="mapscene" id="mapscene"><div class="map-pin-wrap">
+<div class="mapzoom" id="mapzoom"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-label="Mapa ilustrado de uma cidade">
+<rect width="800" height="800" fill="#e8f0e4"/><rect x="-97" y="-97" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="-97" y="8" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="-97" y="113" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="-97" y="218" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="-97" y="323" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="-97" y="428" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="-97" y="533" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="-97" y="638" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="-97" y="743" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="-97" y="848" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="8" y="-97" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="8" y="8" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="8" y="113" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="8" y="218" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="8" y="323" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="8" y="428" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="8" y="533" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="8" y="638" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="8" y="743" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="8" y="848" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="113" y="-97" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="113" y="8" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="113" y="113" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="113" y="218" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="113" y="323" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="113" y="428" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="113" y="533" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="113" y="638" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="113" y="743" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="113" y="848" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="218" y="-97" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="218" y="8" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="218" y="113" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="218" y="218" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="218" y="323" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="218" y="428" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="218" y="533" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="218" y="638" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="218" y="743" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="218" y="848" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="323" y="-97" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="323" y="8" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="323" y="113" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="323" y="218" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="323" y="323" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="323" y="428" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="323" y="533" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="323" y="638" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="323" y="743" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="323" y="848" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="428" y="-97" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="428" y="8" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="428" y="113" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="428" y="218" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="428" y="323" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="428" y="428" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="428" y="533" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="428" y="638" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="428" y="743" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="428" y="848" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="533" y="-97" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="533" y="8" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="533" y="113" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="533" y="218" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="533" y="323" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="533" y="428" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="533" y="533" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="533" y="638" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="533" y="743" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="533" y="848" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="638" y="-97" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="638" y="8" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="638" y="113" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="638" y="218" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="638" y="323" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="638" y="428" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="638" y="533" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="638" y="638" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="638" y="743" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="638" y="848" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="743" y="-97" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="743" y="8" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="743" y="113" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="743" y="218" width="88" height="88" rx="10" fill="#efe9d8"/><rect x="743" y="323" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="743" y="428" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="743" y="533" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="743" y="638" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="743" y="743" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="743" y="848" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="848" y="-97" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="848" y="8" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="848" y="113" width="88" height="88" rx="10" fill="#eef2e2"/><rect x="848" y="218" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="848" y="323" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="848" y="428" width="88" height="88" rx="10" fill="#e9efe0"/><rect x="848" y="533" width="88" height="88" rx="10" fill="#f5eedd"/><rect x="848" y="638" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="848" y="743" width="88" height="88" rx="10" fill="#f2efe4"/><rect x="848" y="848" width="88" height="88" rx="10" fill="#eef2e2"/>
+<path d="M-20 250 C180 300 260 210 470 260 C650 300 720 230 820 260 L820 330 C660 300 560 370 380 330 C210 292 90 350 -20 320Z" fill="#aad3df"/>
+<ellipse cx="185" cy="520" rx="125" ry="88" fill="#b9dfae"/><ellipse cx="690" cy="545" rx="105" ry="76" fill="#b9dfae"/>
+<g fill="#8fce7e"><circle cx="140" cy="500" r="22"/><circle cx="205" cy="545" r="27"/><circle cx="250" cy="495" r="18"/><circle cx="665" cy="530" r="22"/><circle cx="720" cy="570" r="18"/></g>
+<path d="M-105 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 -105 H820" stroke="#fff" stroke-width="17"/><path d="M0 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 0 H820" stroke="#fff" stroke-width="17"/><path d="M105 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 105 H820" stroke="#fff" stroke-width="17"/><path d="M210 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 210 H820" stroke="#fff" stroke-width="17"/><path d="M315 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 315 H820" stroke="#fff" stroke-width="17"/><path d="M420 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 420 H820" stroke="#fff" stroke-width="17"/><path d="M525 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 525 H820" stroke="#fff" stroke-width="17"/><path d="M630 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 630 H820" stroke="#fff" stroke-width="17"/><path d="M735 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 735 H820" stroke="#fff" stroke-width="17"/><path d="M840 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 840 H820" stroke="#fff" stroke-width="17"/><path d="M945 -20 V820" stroke="#fff" stroke-width="17"/><path d="M-20 945 H820" stroke="#fff" stroke-width="17"/><path d="M-20 640 C220 560 420 430 820 180" stroke="#fbd26a" stroke-width="26" fill="none"/><path d="M-20 640 C220 560 420 430 820 180" stroke="#fff" stroke-width="2.5" stroke-dasharray="18 14" fill="none"/><path d="M120 820 C260 560 430 470 560 300 L700 -20" stroke="#fff" stroke-width="22" fill="none"/><g font-family="Manrope,sans-serif" font-weight="800" fill="#7a8272">
+<text x="90" y="150" font-size="25">Centro</text><text x="585" y="120" font-size="23">Batel</text>
+<text x="105" y="720" font-size="23">Portão</text><text x="610" y="700" font-size="23">Boqueirão</text>
+<text x="330" y="90" font-size="21">Curitiba</text></g>
+<g class="streetlabels" font-family="Manrope,sans-serif" font-weight="700" fill="#9aa08f" opacity="0">
+<text x="430" y="452" font-size="15" transform="rotate(-24 430 452)">Av. das Torres</text>
+<text x="500" y="505" font-size="14">R. das Flores</text><text x="520" y="400" font-size="14" transform="rotate(90 520 400)">R. XV de Novembro</text>
+<text x="455" y="545" font-size="14">R. do Comércio</text></g>
+<g id="shopblock"><rect x="468" y="420" width="56" height="42" rx="7" fill="#ffd9a0" stroke="#e8a33d" stroke-width="3"/><path d="M462 422 L496 398 L530 422Z" fill="#d96f32"/><rect x="488" y="436" width="17" height="26" rx="3" fill="#7a4a21"/></g>
+</svg></div>
+<div class="mapsearch" id="mapsearch">🔍 <span>empresa perto de mim</span><span class="dot"></span></div>
+<div class="mapctl"><span>＋</span><span>－</span><span>◎</span></div>
+<div class="bluedot" id="bluedot"></div>
+<div class="pinshadow" id="pinshadow"></div>
+<svg class="bigpin" id="bigpin" viewBox="0 0 64 64"><path d="M32 62C32 62 6 38 6 22a26 26 0 1 1 52 0C58 38 32 62 32 62Z" fill="#ea4335"/><circle cx="32" cy="22" r="11" fill="#fff"/><circle cx="32" cy="22" r="6" fill="#f2a81d"/></svg>
+<div class="maptext">
+<div class="stage s1" id="stage1">Seu cliente está procurando<br>por perto…</div>
+<div class="stage s2" id="stage2" style="opacity:0">O mapa aproxima.<br>A rua aparece.</div>
+<div class="stage final" id="stage3" style="opacity:0">Aqui está a sua empresa.<br><b>Seu cliente te achou.</b></div>
+</div>
+<div class="mapcard" id="mapcard"><h3>📍 Sua empresa aqui</h3><p><span class="stars">★★★★★</span> · Aberto · informações atualizadas</p><div class="chips"><span class="chip">Rotas</span><span class="chip wa">WhatsApp</span><span class="chip">Ligar</span></div></div>
+<p class="maphint" id="maphint">Role pra aproximar ↓</p>
+</div></div>
 
 <div class="hero" id="hero"><div class="hero-pin">
 <div class="blob b1" data-px="0.25"></div><div class="blob b2" data-px="-0.18"></div>
@@ -133,9 +184,32 @@ document.querySelectorAll('.reveal,[data-count]').forEach(el=>io.observe(el));
 function count(el){const end=+el.dataset.count,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 const hero=document.getElementById('hero'),phone=document.getElementById('phone'),h1=document.getElementById('h1'),
 prog=document.getElementById('prog'),hd=document.getElementById('hd'),steps=document.getElementById('steps'),line=document.getElementById('line');
+
+const ms=document.getElementById('mapscene'),mz=document.getElementById('mapzoom');
+function clamp01(v){return Math.min(1,Math.max(0,v))}
+function seg(p,a,b){return clamp01((p-a)/(b-a))}
+function mapScene(){
+ const r=ms.getBoundingClientRect(),total=ms.offsetHeight-innerHeight;
+ const p=clamp01(-r.top/total),e=p*p*(3-2*p);
+ mz.style.transform=`scale(${1+e*2.6})`;
+ const sl=mz.querySelector('.streetlabels');if(sl)sl.setAttribute('opacity',seg(p,.35,.7));
+ const search=document.getElementById('mapsearch');search.style.opacity=1-seg(p,.45,.65);search.style.transform=`translate(-50%,${-seg(p,.45,.65)*30}px)`;
+ document.getElementById('bluedot').style.opacity=1-seg(p,.2,.45);
+ const drop=seg(p,.62,.8),bounce=drop<1?Math.abs(Math.sin(drop*Math.PI*2.2))*(1-drop)*46:0;
+ const pin=document.getElementById('bigpin');pin.style.opacity=seg(p,.6,.66);
+ pin.style.transform=`translateY(${-170*(1-drop)+bounce}px) scale(${.7+.3*drop})`;
+ document.getElementById('pinshadow').style.opacity=drop*.9;
+ const st=(id,v,y)=>{const el=document.getElementById(id);el.style.opacity=v;el.style.transform=`translateY(${y}px)`};
+ st('stage1',1-seg(p,.22,.36),-seg(p,.22,.36)*26);
+ st('stage2',seg(p,.34,.46)*(1-seg(p,.6,.72)),(1-seg(p,.34,.46))*26-seg(p,.6,.72)*26);
+ st('stage3',seg(p,.74,.86),(1-seg(p,.74,.86))*30);
+ const card=document.getElementById('mapcard'),cp=seg(p,.8,.94);
+ card.style.opacity=cp;card.style.transform=`translate(-50%,${(1-cp)*140}%)`;
+ document.getElementById('maphint').style.opacity=1-seg(p,.05,.18);
+}
 let tick=false;
 function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,h=document.documentElement;
-prog.style.transform='scaleX('+(y/(h.scrollHeight-innerHeight))+')';hd.classList.toggle('sc',y>40);
+mapScene();prog.style.transform='scaleX('+(y/(h.scrollHeight-innerHeight))+')';hd.classList.toggle('sc',y>40);
 const hp=Math.min(1,Math.max(0,y/(hero.offsetHeight-innerHeight)));
 phone.style.transform=`translateY(${60-hp*130}px) rotate(${-4+hp*4}deg) scale(${.92+hp*.14})`;
 h1.style.transform=`translateY(${-hp*46}px)`;h1.style.opacity=1-hp*.55;
