@@ -125,12 +125,11 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 <div class="stage final" id="stage3" style="opacity:0">Aqui está a sua empresa.<br><b>Seu cliente te achou.</b></div>
 </div>
 <div class="mapcard" id="mapcard"><h3>📍 Sua empresa aqui</h3><p><span class="stars">★★★★★</span> · Aberto · informações atualizadas</p><div class="chips"><span class="chip">Rotas</span><span class="chip wa">WhatsApp</span><span class="chip">Ligar</span></div></div>
-<p class="maphint" id="maphint">Role pra aproximar ↓</p>
 </div></div>
 
 
 <section class="shopscene"><div class="wrap">
-<div class="intro reveal"><p class="eyebrow">Ele achou. Mas achou de que jeito?</p><h2>Role e compare 👇</h2></div>
+<div class="intro reveal"><p class="eyebrow">Ele achou. Mas achou de que jeito?</p></div>
 
 <article class="stackcard ruin" aria-label="Empresa com perfil abandonado">
 <p class="q">Essa é a sua empresa?</p>
@@ -192,7 +191,6 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 <p style="color:#0d7a4e;font-weight:800;margin:.3rem 0">Aberto · informações atualizadas</p>
 <div class="chips"><span class="chip">Ligar</span><span class="chip wa">WhatsApp</span><span class="chip">Rotas</span><span class="chip">Site</span></div>
 <div class="post"><b>Publicação do mês</b><br>Novidade, oferta ou bastidor da sua empresa, postado no perfil.</div></div>
-<p class="scrollhint">Role pra ver ↓</p>
 </div></div></div>
 
 <div class="marquee"><div class="mtrack" id="mq"></div></div>
@@ -229,7 +227,7 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 
 <section class="light" id="planos"><div class="wrap">
 <p class="eyebrow reveal">Planos</p><h2 class="reveal">Escolha o ritmo da sua empresa</h2>
-<p class="lead reveal" style="margin-bottom:2rem">Todos têm alinhamento inicial de R$ 350 (no Presença Total, incluso nos R$ 970 com criação do site). Role e veja os planos empilharem 👇</p>
+<p class="lead reveal" style="margin-bottom:2rem">Todos têm alinhamento inicial de R$ 350 (no Presença Total, incluso nos R$ 970 com criação do site).</p>
 <article class="plan p1"><h3>Essencial</h3><p>Pra quem já tem perfil, mas não cuida direito.</p><div class="price">R$ 197<small>/mês</small></div><p>+ R$ 350 de alinhamento · mensalidade do 2º mês · permanência mínima de 6 meses</p><ul><li>Revisão e alinhamento completo</li><li>Link pro WhatsApp, site e redes</li><li>4 publicações no mês</li><li>Relatório simples</li></ul><a class="btn" href="https://wa.me/5541997251658?text=Quero%20o%20plano%20Essencial%20da%20Neloo">Quero o Essencial</a></article>
 <article class="plan p2"><span class="tag">O mais pedido</span><h3 style="margin-top:.5rem">Crescimento</h3><p>Gestão completa, pra ser encontrada e escolhida mais vezes.</p><div class="price">R$ 297<small>/mês</small></div><p>+ R$ 350 de alinhamento, uma vez no começo</p><ul><li>Tudo do Essencial</li><li>8 publicações no mês</li><li>Resposta às avaliações</li><li>Acompanhamento de buscas, ligações e rotas</li><li>1 arte por mês</li></ul><a class="btn" style="background:#f2a81d;color:#231600" href="https://wa.me/5541997251658?text=Quero%20o%20plano%20Crescimento%20da%20Neloo">Quero o Crescimento</a></article>
 <article class="plan p3"><h3>Presença Total</h3><p>Perfil, site e reputação trabalhando juntos.</p><div class="price">R$ 497<small>/mês</small></div><p>Valor inicial de R$ 970 com criação do site — alinhamento já incluso</p><ul><li>Tudo do Crescimento</li><li>Manutenção do site</li><li>2 artes por mês</li><li>Estratégia de avaliações</li><li>Relatório com próximo passo</li></ul><a class="btn" href="https://wa.me/5541997251658?text=Quero%20o%20plano%20Presen%C3%A7a%20Total%20da%20Neloo">Quero o Presença Total</a></article>
@@ -280,7 +278,6 @@ function mapScene(){
  st('stage3',seg(p,.74,.86),(1-seg(p,.74,.86))*30);
  const card=document.getElementById('mapcard'),cp=seg(p,.8,.94);
  card.style.opacity=cp;card.style.transform=`translate(-50%,${(1-cp)*140}%)`;
- document.getElementById('maphint').style.opacity=1-seg(p,.05,.18);
 }
 let tick=false;
 function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,h=document.documentElement;
