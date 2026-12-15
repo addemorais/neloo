@@ -91,6 +91,31 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 .photostrip{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-top:.9rem}
 .photostrip i{display:block;height:52px;border-radius:12px}
 
+
+/* BUSCA: sua empresa no topo x eu cuido */
+.searchscene{background:#07150e;padding:1rem 0 2.5rem;position:relative;overflow:hidden}
+.searchscene .blob{position:absolute}
+.stackcard.search{background:linear-gradient(180deg,#ffffff,#f2f7f4);color:#12211a;top:76px;border:1px solid #d8e3dc}
+.stackcard.care{background:linear-gradient(160deg,#0d7a4e,#07150e 78%);color:#eef7f1;top:92px;border:1px solid #1d5c3d}
+.stackcard.search .q{color:#0b3d26}.stackcard.search .q b{color:#0d7a4e}
+.stackcard.care .q{color:#fff}.stackcard.care .q b{color:#f2a81d}
+.searchbar{display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid #d8e3dc;border-radius:999px;padding:.8rem 1.1rem;font-weight:800;color:#3c4043;box-shadow:0 10px 26px -14px rgba(9,46,28,.45);margin-bottom:1rem}
+.searchbar .dot{margin-left:auto;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#4285f4 0 50%,#34a853 50% 75%,#fbbc04 75%);flex:none}
+.result{display:flex;gap:.9rem;align-items:center;border-radius:20px;padding:.95rem;margin-bottom:.7rem}
+.result.top{background:#eaf7ef;border:2px solid #2fbd7d;box-shadow:0 18px 38px -20px rgba(13,122,78,.65)}
+.result .photo{width:74px;height:74px;border-radius:16px;flex:none;background:linear-gradient(135deg,#f2a81d,#2fbd7d 60%,#0d7a4e);display:grid;place-items:center;font-size:1.9rem}
+.result h3{font-size:1.18rem}.result p{margin:.18rem 0;color:#41534a;font-weight:700;font-size:.93rem}
+.result .topbadge{display:inline-block;background:#0d7a4e;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.18rem .6rem;margin-bottom:.3rem}
+.result .wa-btn{display:inline-block;margin-top:.45rem;background:#1faa55;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:.5rem 1rem;font-size:.88rem}
+.result.rival{background:#eef1ee;opacity:.48;filter:grayscale(.9)}
+.result.rival .photo{width:54px;height:54px;font-size:1.3rem;background:#c9d2cb}
+.result.rival h3{font-size:1rem;color:#5a6a60}.result.rival p{color:#7c8a80;font-size:.86rem}
+.carelist{display:grid;gap:.65rem;margin:1.1rem 0 1.3rem}
+.carelist div{display:flex;gap:.75rem;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.8rem 1rem;font-weight:700}
+.carelist span{font-size:1.35rem;flex:none}
+.care .who{color:#b9d4c3;font-weight:700;margin-top:-.4rem}
+.care .meta{color:#8fb3a0}
+
 @media(prefers-reduced-motion:reduce){.mapscene{height:100svh}.bigpin,.pinshadow,.mapcard{opacity:1}.mapcard{transform:translate(-50%,0)}.maphint,.maptext .s1,.maptext .s2{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero{height:auto}.hero-pin{position:static;height:auto;padding:7rem 0 4rem}}
 </style></head><body>
@@ -179,19 +204,37 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 </article>
 </div></section>
 
-<div class="hero" id="hero"><div class="hero-pin">
-<div class="blob b1" data-px="0.25"></div><div class="blob b2" data-px="-0.18"></div>
-<div class="wrap">
-<p class="eyebrow reveal in">Gestão de Google Meu Negócio · Curitiba e região</p>
-<h1 id="h1">Sua empresa <span class="hl">aparecendo</span> quando o cliente procura por perto</h1>
-<p class="lead">Eu cuido do seu Google Meu Negócio pra sua empresa aparecer nas buscas e no mapa — e pra quem encontrar, confiar e chamar você no WhatsApp.</p>
-<div class="cta"><a class="btn" href="https://wa.me/5541997251658">Chamar no WhatsApp</a><a class="btn ghost" href="#planos">Ver os planos</a></div>
+<section class="searchscene"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap">
+
+<article class="stackcard search" aria-label="Sua empresa em destaque na busca">
+<p class="q">Sua empresa aparecendo <b>do jeito certo</b> quando o cliente procura</p>
+<div class="searchbar">🔍 <span>empresa perto de mim</span><span class="dot"></span></div>
+<div class="result top"><div class="photo">🏪</div><div>
+<span class="topbadge">Em destaque</span>
+<h3>Sua empresa aqui</h3>
+<p><span class="stars">★★★★★</span> avaliações respondidas</p>
+<p><span class="good">● Aberto agora</span> · fotos e horários atualizados</p>
+<a class="wa-btn" href="https://wa.me/5541997251658">💬 WhatsApp</a>
+</div></div>
+<div class="result rival"><div class="photo">🏬</div><div><h3>Concorrente sem foto</h3><p>⭐⭐ 2,8 · sem resposta · horário incerto</p></div></div>
+<div class="result rival"><div class="photo">🏭</div><div><h3>Perfil parado</h3><p>Sem publicação há meses · informações antigas</p></div></div>
+</article>
+
+<article class="stackcard care" aria-label="Eu cuido do seu negócio">
+<p class="eyebrow">Neloo · Negócio Local Online</p>
+<p class="q">Eu cuido<br>do <b>seu negócio</b></p>
+<p class="who">Sou o Ademir, da Neloo. Você toca a empresa — eu deixo seu perfil no Google trabalhando por você, todo mês:</p>
+<div class="carelist">
+<div><span>📍</span> Perfil completo e alinhado no mapa e nas buscas</div>
+<div><span>📷</span> Fotos atualizadas da fachada, dos produtos e da equipe</div>
+<div><span>⭐</span> Avaliações respondidas, uma por uma</div>
+<div><span>📣</span> Publicações todo mês com novidades e ofertas</div>
+<div><span>🕐</span> Horários certos, inclusive feriados</div>
+</div>
+<div class="cta" style="margin-top:0"><a class="btn" href="https://wa.me/5541997251658?text=Oi%2C%20Ademir!%20Quero%20minha%20empresa%20aparecendo%20do%20jeito%20certo%20no%20Google.">Chamar no WhatsApp</a><a class="btn ghost" href="#planos">Ver os planos</a></div>
 <p class="meta">Curitiba · PR · Atendimento das 8h às 17h · (41) 99725-1658</p>
-<div class="phone" id="phone"><div class="pin">📍</div><h3>Sua empresa aqui</h3><div class="stars">★★★★★ <span style="color:#41534a">avaliações respondidas</span></div>
-<p style="color:#0d7a4e;font-weight:800;margin:.3rem 0">Aberto · informações atualizadas</p>
-<div class="chips"><span class="chip">Ligar</span><span class="chip wa">WhatsApp</span><span class="chip">Rotas</span><span class="chip">Site</span></div>
-<div class="post"><b>Publicação do mês</b><br>Novidade, oferta ou bastidor da sua empresa, postado no perfil.</div></div>
-</div></div></div>
+</article>
+</div></section>
 
 <div class="marquee"><div class="mtrack" id="mq"></div></div>
 
@@ -255,8 +298,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
  e.target.querySelectorAll?.('[data-count]'); if(e.target.dataset.count)count(e.target);}}),{threshold:.18});
 document.querySelectorAll('.reveal,[data-count]').forEach(el=>io.observe(el));
 function count(el){const end=+el.dataset.count,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
-const hero=document.getElementById('hero'),phone=document.getElementById('phone'),h1=document.getElementById('h1'),
-prog=document.getElementById('prog'),hd=document.getElementById('hd'),steps=document.getElementById('steps'),line=document.getElementById('line');
+const prog=document.getElementById('prog'),hd=document.getElementById('hd'),steps=document.getElementById('steps'),line=document.getElementById('line');
 
 const ms=document.getElementById('mapscene'),mz=document.getElementById('mapzoom');
 function clamp01(v){return Math.min(1,Math.max(0,v))}
@@ -282,10 +324,6 @@ function mapScene(){
 let tick=false;
 function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,h=document.documentElement;
 mapScene();prog.style.transform='scaleX('+(y/(h.scrollHeight-innerHeight))+')';hd.classList.toggle('sc',y>40);
-const hp=Math.min(1,Math.max(0,y/(hero.offsetHeight-innerHeight)));
-phone.style.transform=`translateY(${60-hp*130}px) rotate(${-4+hp*4}deg) scale(${.92+hp*.14})`;
-h1.style.transform=`translateY(${-hp*46}px)`;h1.style.opacity=1-hp*.55;
-document.querySelectorAll('.blob').forEach(b=>b.style.transform=`translateY(${y*+b.dataset.px}px)`);
 const r=steps.getBoundingClientRect(),sp=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));
 line.style.height=(sp*100)+'%';
 document.querySelectorAll('.plan,.stackcard').forEach((p,i,arr)=>{const n=arr[i+1];if(n&&n.classList.contains('plan')!==p.classList.contains('plan'))return;if(!n)return;const nr=n.getBoundingClientRect();
