@@ -2,7 +2,7 @@
   "name": "Streaming ADDE MORAIS",
   "short_name": "ADDE Streaming",
   "description": "Streaming oficial do compositor Ademir José de Morais",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#3b82f6",
@@ -19,5 +19,7 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "scope": "./",
+  "id": "./"
 }
