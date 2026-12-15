@@ -159,12 +159,20 @@ function msAdd(text,who){const d=document.createElement('div');d.className='ms-m
 function msNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 let msCtx={};
 try{msCtx=JSON.parse(localStorage.getItem('ms_perfil')||'{}');}catch(e){msCtx={};}
-const msVoltou=!!(msCtx.nome||msCtx.imovel||msCtx.servico);
+const msVoltou=!!(msCtx.nome||msCtx.imovel||msCtx.servico); msCtx.perguntou=0; let msUltimaPergunta='';
 function msSalvar(){try{localStorage.setItem('ms_perfil',JSON.stringify(msCtx));}catch(e){}}
 function msLearn(q){
   const n=msNorm(q);
-  const area=n.match(/(\d+[\d.,]*)\s*(m2|m²|metros quadrados|metros de muro|metros de perimetro|metros)/);
+  const area=n.match(/(\d+[\d.,]*)\s*(m2|metros quadrados|metros de muro|metros de perimetro|metros)/);
   if(area)msCtx.tamanho=area[1]+' '+(area[2].includes('muro')||area[2].includes('perimetro')?'metros de perímetro':'m²');
+  if(!msCtx.tamanho&&msUltimaPergunta==='tamanho'){
+    const soNumero=n.match(/^(?:uns?|cerca de|aproximadamente)?\s*(\d+[\d.,]*)\s*$/);
+    if(soNumero)msCtx.tamanho=soNumero[1]+' m²';
+  }
+  if(!msCtx.tamanho){
+    const extenso={'cem':100,'cento':100,'duzentos':200,'trezentos':300,'quatrocentos':400,'quinhentos':500,'seiscentos':600,'setecentos':700,'oitocentos':800,'novecentos':900,'mil':1000};
+    for(const palavra in extenso){if(n.includes(palavra)&&(n.includes('metro')||msUltimaPergunta==='tamanho')){msCtx.tamanho=extenso[palavra]+' m²';break;}}
+  }
   for(const t of ['casa','apartamento','comércio','comercio','loja','empresa','condomínio','condominio','chácara','chacara','sítio','sitio'])
     if(n.includes(msNorm(t)))msCtx.imovel=t;
   for(const sv of ['câmera','camera','cerca elétrica','cerca eletrica','portão','portao','alarme','porteiro','videoporteiro','interfone','manutenção','manutencao'])
@@ -220,11 +228,11 @@ function msAnswer(q){
 }
 function msPergunta(){
   if(msCtx.perguntou>=3)return '';
-  if(!msCtx.imovel)return ' Pra eu te ajudar melhor: é casa, apartamento, comércio ou empresa?';
-  if(!msCtx.tamanho)return ' E me conta: qual o tamanho do imóvel, mais ou menos, em metros quadrados? Isso ajuda a pensar nos pontos certos.';
-  if(!msCtx.jaTem)return ' Você já tem algum sistema instalado aí, ou vai começar do zero?';
-  if(!msCtx.bairro)return ' Em qual bairro fica? Assim confirmo o atendimento na sua região.';
-  return '';
+  if(!msCtx.imovel){msUltimaPergunta='imovel';return ' Pra eu te ajudar melhor: é casa, apartamento, comércio ou empresa?';}
+  if(!msCtx.tamanho){msUltimaPergunta='tamanho';return ' E me conta: qual o tamanho do imóvel, mais ou menos, em metros quadrados? Isso ajuda a pensar nos pontos certos.';}
+  if(!msCtx.jaTem){msUltimaPergunta='jaTem';return ' Você já tem algum sistema instalado aí, ou vai começar do zero?';}
+  if(!msCtx.bairro){msUltimaPergunta='bairro';return ' Em qual bairro fica? Assim confirmo o atendimento na sua região.';}
+  msUltimaPergunta='';return '';
 }
 function msAsk(q){
   msAdd(q,'user');
