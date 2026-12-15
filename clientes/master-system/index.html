@@ -130,13 +130,13 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 <style>
 #ms-assist-btn{position:fixed;left:1rem;bottom:5.2rem;z-index:60;background:#22d3ee;color:#04222b;border:0;font-weight:900;padding:.85rem 1.2rem;border-radius:999px;box-shadow:0 12px 32px #000a;cursor:pointer;font-family:system-ui,sans-serif}
-#ms-assist{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:70;background:#0b1626;border:1px solid #22d3ee55;border-radius:1.6rem;box-shadow:0 24px 60px #000d;display:none;flex-direction:column;max-height:78svh;overflow:hidden;font-family:system-ui,sans-serif}
+#ms-assist{position:fixed;left:.5rem;right:.5rem;bottom:.5rem;top:.5rem;z-index:70;background:#0b1626;border:1px solid #22d3ee55;border-radius:1.6rem;box-shadow:0 24px 60px #000d;display:none;flex-direction:column;max-height:none;overflow:hidden;font-family:system-ui,sans-serif}
 #ms-assist.open{display:flex}
 #ms-assist header{background:#0e3a5c;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center}
 #ms-assist header b{color:#5eead4}#ms-assist header span{display:block;font-size:.75rem;color:#c7d5e4}
 #ms-assist-close{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
-#ms-msgs{padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.7rem}
-.ms-msg{max-width:86%;padding:.8rem 1rem;border-radius:1.1rem;line-height:1.55;font-size:.95rem}
+#ms-msgs{padding:1.2rem;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.7rem}
+.ms-msg{max-width:90%;padding:1rem 1.15rem;border-radius:1.2rem;line-height:1.65;font-size:1.05rem}
 .ms-bot{background:#13233a;color:#eef4fb;align-self:flex-start;border-bottom-left-radius:.3rem}
 .ms-user{background:#25d366;color:#062b16;align-self:flex-end;border-bottom-right-radius:.3rem;font-weight:600}
 #ms-chips{display:flex;gap:.5rem;flex-wrap:wrap;padding:0 1rem .6rem}
@@ -157,7 +157,10 @@ const MS_KB=[{"q": "Quanto custa instalar câmeras de segurança?", "a": "O valo
 const msBox=document.getElementById('ms-assist'),msMsgs=document.getElementById('ms-msgs'),msChips=document.getElementById('ms-chips');
 function msAdd(text,who){const d=document.createElement('div');d.className='ms-msg '+(who==='user'?'ms-user':'ms-bot');d.textContent=text;msMsgs.appendChild(d);msMsgs.scrollTop=msMsgs.scrollHeight;}
 function msNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-const msCtx={};
+let msCtx={};
+try{msCtx=JSON.parse(localStorage.getItem('ms_perfil')||'{}');}catch(e){msCtx={};}
+const msVoltou=!!(msCtx.nome||msCtx.imovel||msCtx.servico);
+function msSalvar(){try{localStorage.setItem('ms_perfil',JSON.stringify(msCtx));}catch(e){}}
 function msLearn(q){
   const n=msNorm(q);
   const area=n.match(/(\d+[\d.,]*)\s*(m2|m²|metros quadrados|metros de muro|metros de perimetro|metros)/);
@@ -169,10 +172,20 @@ function msLearn(q){
   if(/sem imagem|parou|quebrou|defeito|travando|disparando/.test(n))msCtx.problema=q;
   const nome=q.match(/(?:meu nome é|me chamo|sou o|sou a)\s+([A-ZÀ-Ú][a-zà-ú]+)/);
   if(nome)msCtx.nome=nome[1];
+  const idade=n.match(/(\d{1,3})\s*anos/); if(idade)msCtx.idade=idade[1]+' anos';
+  if(/moro sozinh/.test(n))msCtx.mora='mora sozinha(o)';
+  if(/moro com|moro junto/.test(n))msCtx.mora='mora acompanhada(o)';
+  const bairro=q.match(/(?:moro no|moro na|bairro)\s+([A-ZÀ-Ú][a-zà-ú]+(?:\s[A-ZÀ-Ú][a-zà-ú]+)?)/);
+  if(bairro)msCtx.bairro=bairro[1];
+  if(/ja tenho|já tenho|tenho instalado/.test(n))msCtx.jaTem=q;
+  msCtx.perguntas=(msCtx.perguntas||0)+1;
+  msSalvar();
 }
 function msContexto(){
   const partes=[];
+  if(msCtx.mora)partes.push(msCtx.mora);
   if(msCtx.imovel)partes.push(msCtx.imovel);
+  if(msCtx.bairro)partes.push('bairro '+msCtx.bairro);
   if(msCtx.tamanho)partes.push(msCtx.tamanho);
   if(msCtx.servico)partes.push(msCtx.servico);
   return partes.join(', ');
@@ -182,6 +195,7 @@ function msAnswer(q){
   const n=msNorm(q);let best=null,score=0;
   for(const item of MS_KB){let s=0;for(const k of item.k){if(n.includes(msNorm(k)))s+=k.length;}if(s>score){score=s;best=item;}}
   const nome=msCtx.nome?msCtx.nome+', ':'';
+  if(/esquece|apaga.*(dados|perfil|memoria|memória)|não lembre|nao lembre/.test(n)){msCtx={};try{localStorage.removeItem('ms_perfil');}catch(e){}return 'Pronto, apaguei tudo o que eu lembrava de você neste aparelho. 🙂 Podemos começar do zero: o que você quer proteger?';}
   if(/parcel|garantia|desconto|promoção|promocao/.test(n))
     return 'Sua dúvida é muito importante, vou passar para a nossa equipe, e assim que puder estaremos respondendo. Se quiser adiantar, chama a gente no WhatsApp (41) 99146-9215. 🙂';
   if(/invasão acontecendo|invadindo|assalto agora|emergência|emergencia/.test(n))
@@ -210,7 +224,10 @@ function msAsk(q){msAdd(q,'user');setTimeout(()=>msAdd(msAnswer(q),'bot'),350);}
 });
 document.getElementById('ms-assist-btn').onclick=()=>{
   msBox.classList.add('open');
-  if(!msMsgs.children.length)msAdd('Oi! Eu sou a assistente da Master System. 🛡️ Posso tirar suas dúvidas sobre câmeras, cerca elétrica, portão eletrônico, alarmes e porteiros — e ainda te dou umas dicas de proteção. Pergunta aí!','bot');
+  if(!msMsgs.children.length){
+    if(msVoltou)msAdd('Oi'+(msCtx.nome?', '+msCtx.nome:'')+'! Que bom te ver de novo. 🙂 Da última vez você estava vendo '+(msCtx.servico||'segurança eletrônica')+(msCtx.imovel?' pro seu '+msCtx.imovel:'')+(msCtx.tamanho?' de '+msCtx.tamanho:'')+'. Quer continuar daí ou tem uma dúvida nova?','bot');
+    else msAdd('Oi! Eu sou a assistente da Master System. 🛡️ Posso tirar suas dúvidas sobre câmeras, cerca elétrica, portão eletrônico, alarmes e porteiros — e ainda te dou umas dicas de proteção. Pergunta aí!','bot');
+  }
   document.getElementById('ms-input').focus();
 };
 document.getElementById('ms-assist-close').onclick=()=>msBox.classList.remove('open');
