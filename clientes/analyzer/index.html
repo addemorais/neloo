@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neloo · Auditor de Perfil do Google</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom scrollbar for better aesthetics */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+
+      /* Custom animations */
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out forwards;
+      }
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in-down {
+        animation: fadeInDown 0.3s ease-out forwards;
+      }
+
+      /* Enhanced Print Styles for Professional PDF Output */
+      @media print {
+        body {
+          background-color: #fff !important;
+          margin: 0;
+          padding: 0;
+          -webkit-print-color-adjust: exact; /* Ensures colors are printed */
+          print-color-adjust: exact;
+        }
+        header, footer, .no-print {
+          display: none !important;
+        }
+        .print-only {
+          display: block !important;
+        }
+        main {
+          padding: 1rem !important;
+          margin: 0 !important;
+          width: 100% !important;
+        }
+        #analysis-section {
+          margin-top: 0 !important;
+          animation: none !important;
+        }
+        /* Visual cleanup */
+        .shadow-lg, .shadow-2xl {
+          box-shadow: none !important;
+        }
+        .border {
+          border-width: 1px !important;
+          border-color: #e5e7eb !important; /* gray-200 */
+        }
+        .transform {
+           transform: none !important;
+        }
+        /* Reset colors for print legibility */
+        div, p, h1, h2, h3, h4, h5, span, li {
+          color: #000 !important;
+        }
+        .bg-white, .dark\\:bg-gray-800, .bg-gray-50, .dark\\:bg-gray-900 {
+          background-color: #fff !important;
+        }
+        /* Keep meaningful score colors */
+        .text-green-500 { color: #22c55e !important; }
+        .text-yellow-500 { color: #eab308 !important; }
+        .text-red-500 { color: #ef4444 !important; }
+        .stroke-green-500 { stroke: #22c55e !important; }
+        .stroke-yellow-500 { stroke: #eab308 !important; }
+        .stroke-red-500 { stroke: #ef4444 !important; }
+        .text-gray-200, .dark\\:text-gray-700 { color: #e5e7eb !important; }
+
+        /* Layout adjustments for better page flow */
+        .grid {
+          display: block !important; /* Force single column */
+        }
+        .grid > div, .max-w-3xl {
+          page-break-inside: avoid !important; /* Prevent cards from splitting across pages */
+          margin-bottom: 1.5rem;
+        }
+      }
+    </style>
+  
+
+  <script type="module" crossorigin src="./assets/index-CiR_qYw5.js"></script>
+</head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <div id="root"></div>
+  </body>
+</html>
