@@ -104,11 +104,11 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 .shopfx{margin-top:1.1rem;border-radius:20px;overflow:hidden;line-height:0;background:#dcebe2}
 .shopfx svg{width:100%;height:auto;display:block}
 .shopfx .piece,.shopfx .dust,.shopfx .rubble,.shopfx .smoke,.shopfx .flash,.shopfx .ruin{will-change:transform,opacity}
-.probcard .endnote{position:absolute;left:1.5rem;right:1.5rem;bottom:1.5rem;font-family:Sora,sans-serif;font-weight:800;font-size:1.45rem;line-height:1.2;opacity:0}
+.probcard .endnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,520px);text-align:center;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(1.9rem,8vw,3rem);line-height:1.12;opacity:0;color:#fff!important;background:rgba(20,12,8,.72);padding:1rem 1.2rem;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35);backdrop-filter:blur(3px);z-index:5;pointer-events:none}
 .probcard .biz{margin-top:1rem;background:linear-gradient(135deg,#eaf7ef,#fff);border:1px solid #cfe4d6;border-radius:18px;padding:1rem;will-change:transform,opacity,filter}
 .probcard .biz b{font-family:Sora,sans-serif}
 .probcard .biz .facade-mini{height:74px;border-radius:12px;background:linear-gradient(180deg,#0d7a4e 0 34%,#bfe3f2 34%);display:grid;place-items:end center;padding-bottom:.45rem;font-size:1.7rem;margin-bottom:.6rem}
-.probcard .ghost{position:absolute;inset:auto 1.5rem 1.4rem;font-family:Sora,sans-serif;font-weight:800;font-size:1.5rem;color:#9db8a6;opacity:0}
+.probcard .ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,520px);text-align:center;font-family:Sora,sans-serif;font-weight:800;color:#33523f;opacity:0;z-index:5;pointer-events:none}.probcard .ghost .ghosttitle{font-size:clamp(2rem,8.5vw,3.1rem);line-height:1.05}.probcard .ghost .ghostsub{font-size:1.25rem;color:#7d9a87;margin-top:.35rem}.probcard .ghost svg{width:150px;max-width:42vw;height:auto;filter:drop-shadow(0 14px 18px rgba(40,90,65,.25));animation:floaty 2.6s ease-in-out infinite}.probcard .ghost .cricket{font-size:1.6rem;display:inline-block;animation:floaty 1.8s ease-in-out infinite reverse}@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
 .crack{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;will-change:opacity,transform}
 .bomb{position:absolute;right:1.1rem;bottom:1rem;font-size:3.4rem;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
 .bomb small{display:block;font-family:Sora,sans-serif;font-size:.95rem;font-weight:800;color:#c0392b;text-align:center}
@@ -221,7 +221,7 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 <p class="eyebrow reveal">O problema</p><h2 class="reveal">Quem procura no Google quer comprar agora. Quem aparece, leva o cliente.</h2>
 <p class="lead reveal">Quando alguém busca “perto de mim”, o Google mostra primeiro as empresas com o perfil completo e bem cuidado. Se o seu está parado, o cliente chama o concorrente — mesmo você sendo melhor.</p>
 <div class="cards prob">
-<div class="probscene"><article class="card probcard" data-scene="invisible"><div class="vanish"><div class="ic">👻</div><h3>Perfil invisível</h3><p>Informações incompletas fazem o Google mostrar sua empresa bem abaixo de quem cuida do perfil.</p><div class="biz"><div class="facade-mini">🏪</div><b>Sua empresa aqui</b><br><span class="stars">★★★★★</span> <span class="good">● Aberto</span></div></div><div class="ghost">Sua empresa… sumiu da busca.</div></article></div>
+<div class="probscene"><article class="card probcard" data-scene="invisible"><div class="vanish"><div class="ic">👻</div><h3>Perfil invisível</h3><p>Informações incompletas fazem o Google mostrar sua empresa bem abaixo de quem cuida do perfil.</p><div class="biz"><div class="facade-mini">🏪</div><b>Sua empresa aqui</b><br><span class="stars">★★★★★</span> <span class="good">● Aberto</span></div></div><div class="ghost"><svg viewBox="0 0 200 210" role="img" aria-label="Fantasminha fofo"><path d="M100 12c42 0 70 34 70 82v86l-24-18-23 18-23-18-23 18-23-18-24 18V94c0-48 28-82 70-82z" fill="#f4fbff" stroke="#b9d9e8" stroke-width="5"/><circle cx="74" cy="92" r="10" fill="#23404f"/><circle cx="126" cy="92" r="10" fill="#23404f"/><circle cx="78" cy="88" r="3.5" fill="#fff"/><circle cx="130" cy="88" r="3.5" fill="#fff"/><ellipse cx="58" cy="116" rx="13" ry="8" fill="#ffc7d1"/><ellipse cx="142" cy="116" rx="13" ry="8" fill="#ffc7d1"/><path d="M88 118q12 10 24 0" fill="none" stroke="#23404f" stroke-width="5" stroke-linecap="round"/><path d="M32 112q-22 8-18 28M168 112q22 8 18 28" fill="none" stroke="#b9d9e8" stroke-width="9" stroke-linecap="round"/></svg><div class="ghosttitle">Perfil invisível</div><div class="ghostsub">Sua empresa… sumiu da busca. <span class="cricket">🦗</span></div></div></article></div>
 <div class="probscene"><article class="card probcard" data-scene="trust"><div class="ic">💔</div><h3>Confiança quebrada</h3><p>Avaliação sem resposta e foto desatualizada passam a impressão de empresa parada.</p><div class="shopfx"><svg viewBox="0 0 640 380" role="img" aria-label="Fachada de loja desmoronando">
 <rect width="640" height="380" fill="#cfe8d8"/><rect y="318" width="640" height="62" fill="#9db8a6"/>
 <g class="piece" data-fall="0"><rect x="80" y="58" width="480" height="262" fill="#ffffff"/></g>
@@ -364,7 +364,7 @@ function probScenes(){
    v.style.transform=`translateY(${q*34}px) scale(${1-q*.07})`;
    v.style.letterSpacing=(q*.14)+'em';
    const g=card.querySelector('.ghost');
-   g.style.opacity=seg(p,.68,.88)*(1-seg(p,.93,1)*.55);
+   const go=seg(p,.62,.85);g.style.opacity=go;g.style.transform=`translate(-50%,calc(-50% + ${(1-go)*36}px)) scale(${.92+go*.08})`;
   }
   if(card.dataset.scene==='trust'){
    const shake=(p>.18&&p<.9)?Math.sin(p*90)*1.6*seg(p,.18,.35):0;
