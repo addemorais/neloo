@@ -218,7 +218,25 @@ function msAnswer(q){
     return 'Entendi'+(msCtx.nome?', '+msCtx.nome:'')+' — anotei aqui: '+msContexto()+'. Com isso em mente, a avaliação gratuita fica bem mais certeira. Quer que eu te passe o WhatsApp da equipe pra montar a proposta sob medida? É o (41) 99146-9215. 🙂';
   return 'Sua dúvida é muito importante, vou passar para a nossa equipe, e assim que puder estaremos respondendo. Se quiser adiantar, chama a gente no WhatsApp (41) 99146-9215. 🙂';
 }
-function msAsk(q){msAdd(q,'user');setTimeout(()=>msAdd(msAnswer(q),'bot'),350);}
+function msPergunta(){
+  if(msCtx.perguntou>=3)return '';
+  if(!msCtx.imovel)return ' Pra eu te ajudar melhor: é casa, apartamento, comércio ou empresa?';
+  if(!msCtx.tamanho)return ' E me conta: qual o tamanho do imóvel, mais ou menos, em metros quadrados? Isso ajuda a pensar nos pontos certos.';
+  if(!msCtx.jaTem)return ' Você já tem algum sistema instalado aí, ou vai começar do zero?';
+  if(!msCtx.bairro)return ' Em qual bairro fica? Assim confirmo o atendimento na sua região.';
+  return '';
+}
+function msAsk(q){
+  msAdd(q,'user');
+  setTimeout(()=>{
+    let resp=msAnswer(q);
+    if(!/passar para a nossa equipe|190|prazer/.test(resp)){
+      const extra=msPergunta();
+      if(extra){resp+=extra;msCtx.perguntou=(msCtx.perguntou||0)+1;msSalvar();}
+    }
+    msAdd(resp,'bot');
+  },350);
+}
 ['Quanto custa instalar câmeras?','Consigo ver pelo celular?','Cerca elétrica é perigosa?','Vocês têm catálogo?'].forEach(q=>{
   const b=document.createElement('button');b.textContent=q;b.onclick=()=>msAsk(q);msChips.appendChild(b);
 });
