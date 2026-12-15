@@ -137,6 +137,15 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 .carelist span{font-size:1.35rem;flex:none}
 .care .who{color:#b9d4c3;font-weight:700;margin-top:-.4rem}
 .care .meta{color:#8fb3a0}
+.careintro{padding:1.6rem .2rem .4rem;color:#eef7f1}.careintro .q{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(2rem,8vw,3.2rem);line-height:1.08;margin:.2rem 0 .8rem}.careintro .q b{color:#f2a81d}.careintro .who{color:#b9d4c3;font-weight:700;max-width:34rem}
+.carecard{position:sticky;border-radius:24px;padding:1.15rem 1.25rem;margin-bottom:1rem;min-height:36svh;display:flex;gap:1rem;align-items:center;box-shadow:0 -16px 44px -18px rgba(0,0,0,.6);will-change:transform;overflow:hidden}
+.carecard .ic{font-size:3rem;flex:none;width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.carecard h3{font-family:Sora,sans-serif;font-size:clamp(1.35rem,5.6vw,2rem);line-height:1.12;margin:.15rem 0 .4rem}
+.carecard p{margin:0;font-weight:650;opacity:.88}
+.carecard .num{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.cc1{background:linear-gradient(145deg,#ffffff,#e9f6ee);color:#0b3d26;top:84px}.cc2{background:linear-gradient(145deg,#f7c948,#f2a81d);color:#2b1d00;top:98px}.cc3{background:linear-gradient(145deg,#2fbd7d,#0d7a4e);color:#fff;top:112px}.cc4{background:linear-gradient(145deg,#4a90d9,#2456a6);color:#fff;top:126px}.cc5{background:linear-gradient(145deg,#7b5ea7,#3d2b5c);color:#fff;top:140px}
+.carefinal{position:sticky;top:154px;border-radius:24px;padding:1.4rem;background:linear-gradient(160deg,#0d7a4e,#07150e 80%);color:#eef7f1;box-shadow:0 -16px 44px -18px rgba(0,0,0,.65);margin-bottom:1rem}.carefinal h3{font-family:Sora,sans-serif;font-size:1.6rem;margin:.1rem 0 .8rem}.carefinal .meta{color:#8fb3a0}
+
 
 @media(prefers-reduced-motion:reduce){.mapscene{height:100svh}.bigpin,.pinshadow,.mapcard{opacity:1}.mapcard{transform:translate(-50%,0)}.maphint,.maptext .s1,.maptext .s2{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero{height:auto}.hero-pin{position:static;height:auto;padding:7rem 0 4rem}}
@@ -261,20 +270,9 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 <div class="result rival"><div class="photo">🏭</div><div><h3>Perfil parado</h3><p>Sem publicação há meses · informações antigas</p></div></div>
 </article>
 
-<article class="stackcard care" aria-label="Eu cuido do seu negócio">
-<p class="eyebrow">Neloo · Negócio Local Online</p>
-<p class="q">Eu cuido<br>do <b>seu negócio</b></p>
-<p class="who">Sou o Ademir, da Neloo. Você toca a empresa — eu deixo seu perfil no Google trabalhando por você, todo mês:</p>
-<div class="carelist">
-<div><span>📍</span> Perfil completo e alinhado no mapa e nas buscas</div>
-<div><span>📷</span> Fotos atualizadas da fachada, dos produtos e da equipe</div>
-<div><span>⭐</span> Avaliações respondidas, uma por uma</div>
-<div><span>📣</span> Publicações todo mês com novidades e ofertas</div>
-<div><span>🕐</span> Horários certos, inclusive feriados</div>
-</div>
-<div class="cta" style="margin-top:0"><a class="btn" href="https://wa.me/5541997251658?text=Oi%2C%20Ademir!%20Quero%20minha%20empresa%20aparecendo%20do%20jeito%20certo%20no%20Google.">Chamar no WhatsApp</a><a class="btn ghost" href="#planos">Ver os planos</a></div>
-<p class="meta">Curitiba · PR · Atendimento das 8h às 17h · (41) 99725-1658</p>
-</article>
+<div class="careintro"><p class="eyebrow">Neloo · Negócio Local Online</p><p class="q">Eu cuido<br>do <b>seu negócio</b></p><p class="who">Sou o Ademir, da Neloo. Você toca a empresa — eu deixo seu perfil no Google trabalhando por você, todo mês:</p></div>
+<article class="carecard cc1"><div class="ic">📍</div><div><span class="num">1 de 5 · Perfil</span><h3>Perfil completo e alinhado</h3><p>No mapa e nas buscas, com categoria, descrição e serviços do jeito certo.</p></div></article><article class="carecard cc2"><div class="ic">📷</div><div><span class="num">2 de 5 · Fotos</span><h3>Fotos atualizadas</h3><p>Fachada, produtos e equipe — a cara real da sua empresa, sempre nova.</p></div></article><article class="carecard cc3"><div class="ic">⭐</div><div><span class="num">3 de 5 · Reputação</span><h3>Avaliações respondidas</h3><p>Uma por uma, com atenção. Cliente respondido vira confiança.</p></div></article><article class="carecard cc4"><div class="ic">📣</div><div><span class="num">4 de 5 · Novidades</span><h3>Publicações todo mês</h3><p>Novidades, ofertas e avisos pra sua empresa não ficar parada no Google.</p></div></article><article class="carecard cc5"><div class="ic">🕐</div><div><span class="num">5 de 5 · Horários</span><h3>Horários certos, inclusive feriados</h3><p>Ninguém bate na porta fechada achando que estava aberto.</p></div></article>
+<article class="carefinal"><h3>Pronto pra ser encontrado do jeito certo?</h3><div class="cta" style="margin-top:0"><a class="btn" href="https://wa.me/5541997251658?text=Oi%2C%20Ademir!%20Quero%20minha%20empresa%20aparecendo%20do%20jeito%20certo%20no%20Google.">Chamar no WhatsApp</a><a class="btn ghost" href="#planos">Ver os planos</a></div><p class="meta">Curitiba · PR · Atendimento das 8h às 17h · (41) 99725-1658</p></article>
 </div></section>
 
 <section><div class="wrap">
@@ -411,7 +409,7 @@ function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=fal
 mapScene();probScenes();prog.style.transform='scaleX('+(y/(h.scrollHeight-innerHeight))+')';hd.classList.toggle('sc',y>40);
 const r=steps.getBoundingClientRect(),sp=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));
 line.style.height=(sp*100)+'%';
-document.querySelectorAll('.plan,.stackcard').forEach((p,i,arr)=>{const n=arr[i+1];if(n&&n.classList.contains('plan')!==p.classList.contains('plan'))return;if(!n)return;const nr=n.getBoundingClientRect();
+document.querySelectorAll('.plan,.stackcard,.carecard,.carefinal').forEach((p,i,arr)=>{const n=arr[i+1];if(n&&((n.classList.contains('plan')!==p.classList.contains('plan'))||(n.classList.contains('carecard')!==p.classList.contains('carecard')&&!n.classList.contains('carefinal'))))return;if(!n)return;const nr=n.getBoundingClientRect();
 const cov=Math.min(1,Math.max(0,(innerHeight-nr.top)/innerHeight));p.style.transform=`scale(${1-cov*.05})`;p.style.filter=`brightness(${1-cov*.25})`});
 })}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
