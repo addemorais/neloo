@@ -92,6 +92,18 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 .photostrip i{display:block;height:52px;border-radius:12px}
 
 
+
+/* PROBLEMA: cenas scroll-driven */
+.probcard{position:relative;overflow:hidden;min-height:340px}
+.probcard .biz{margin-top:1rem;background:linear-gradient(135deg,#eaf7ef,#fff);border:1px solid #cfe4d6;border-radius:18px;padding:1rem;will-change:transform,opacity,filter}
+.probcard .biz b{font-family:Sora,sans-serif}
+.probcard .biz .facade-mini{height:74px;border-radius:12px;background:linear-gradient(180deg,#0d7a4e 0 34%,#bfe3f2 34%);display:grid;place-items:end center;padding-bottom:.45rem;font-size:1.7rem;margin-bottom:.6rem}
+.probcard .ghost{position:absolute;inset:auto 1.5rem 1.4rem;font-family:Sora,sans-serif;font-weight:800;font-size:1.5rem;color:#9db8a6;opacity:0}
+.crack{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;will-change:opacity,transform}
+.bomb{position:absolute;right:1.1rem;bottom:1rem;font-size:3.4rem;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.bomb small{display:block;font-family:Sora,sans-serif;font-size:.95rem;font-weight:800;color:#c0392b;text-align:center}
+.frag{position:absolute;left:50%;bottom:38%;width:14px;height:14px;border-radius:4px;opacity:0;pointer-events:none;will-change:transform,opacity}
+
 /* BUSCA: sua empresa no topo x eu cuido */
 .searchscene{background:#07150e;padding:1rem 0 2.5rem;position:relative;overflow:hidden}
 .searchscene .blob{position:absolute}
@@ -242,9 +254,10 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 <p class="eyebrow reveal">O problema</p><h2 class="reveal">Quem procura no Google quer comprar agora. Quem aparece, leva o cliente.</h2>
 <p class="lead reveal">Quando alguém busca “perto de mim”, o Google mostra primeiro as empresas com o perfil completo e bem cuidado. Se o seu está parado, o cliente chama o concorrente — mesmo você sendo melhor.</p>
 <div class="cards">
-<article class="card reveal l"><div class="ic">👻</div><h3>Perfil invisível</h3><p>Informações incompletas fazem o Google mostrar sua empresa bem abaixo de quem cuida do perfil.</p></article>
-<article class="card reveal"><div class="ic">💔</div><h3>Confiança quebrada</h3><p>Avaliação sem resposta e foto desatualizada passam a impressão de empresa parada.</p></article>
-<article class="card reveal r"><div class="ic">⏰</div><h3>Sem tempo pra cuidar</h3><p>Você toca o negócio o dia todo — o perfil fica pra depois, e o depois nunca chega.</p></article>
+<article class="card probcard" data-scene="invisible"><div class="ic">👻</div><h3>Perfil invisível</h3><p>Informações incompletas fazem o Google mostrar sua empresa bem abaixo de quem cuida do perfil.</p><div class="biz"><div class="facade-mini">🏪</div><b>Sua empresa aqui</b><br><span class="stars">★★★★★</span> <span class="good">● Aberto</span></div><div class="ghost">Sua empresa… sumiu da busca.</div></article>
+<article class="card probcard" data-scene="trust"><div class="ic">💔</div><h3>Confiança quebrada</h3><p>Avaliação sem resposta e foto desatualizada passam a impressão de empresa parada.</p><div class="biz"><div class="facade-mini">🏪</div><b>Sua empresa aqui</b><br><span class="stars">★★★★★</span> <span class="good">● Aberto</span></div>
+<svg class="crack" viewBox="0 0 400 340" preserveAspectRatio="none" aria-hidden="true"><g stroke="#2b3a32" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M200 170 L120 90 L60 105 M120 90 L105 30 M200 170 L285 80 L350 95 M285 80 L300 20 M200 170 L150 255 L80 300 M150 255 L170 330 M200 170 L275 250 L345 285 M275 250 L260 335 M200 170 L200 60 M200 170 L90 185 M200 170 L320 180"/></g><g stroke="#ffffff" stroke-width="1" fill="none" opacity=".8"><path d="M202 172 L122 92 M202 172 L287 82 M202 172 L152 257 M202 172 L277 252"/></g></svg></article>
+<article class="card probcard" data-scene="time"><div class="ic">⏰</div><h3>Sem tempo pra cuidar</h3><p>Você toca o negócio o dia todo — o perfil fica pra depois, e o depois nunca chega.</p><div class="biz"><div class="facade-mini">🏪</div><b>Sua empresa aqui</b><br><span class="stars">★★★★★</span> <span class="good">● Aberto</span></div><div class="bomb">💣<small>3… 2… 1…</small></div><i class="frag" style="background:#f2a81d"></i><i class="frag" style="background:#e86a5a"></i><i class="frag" style="background:#2fbd7d"></i><i class="frag" style="background:#4a90d9"></i><i class="frag" style="background:#f2c14e"></i><i class="frag" style="background:#0d7a4e"></i><i class="frag" style="background:#e86a5a"></i><i class="frag" style="background:#f2a81d"></i></article>
 </div></div></section>
 
 <section><div class="wrap">
@@ -321,9 +334,37 @@ function mapScene(){
  const card=document.getElementById('mapcard'),cp=seg(p,.8,.94);
  card.style.opacity=cp;card.style.transform=`translate(-50%,${(1-cp)*140}%)`;
 }
+
+function probScenes(){
+ document.querySelectorAll('.probcard').forEach(card=>{
+  const r=card.getBoundingClientRect();
+  const p=clamp01((innerHeight*.88-r.top)/(r.height+innerHeight*.45));
+  const biz=card.querySelector('.biz');
+  if(card.dataset.scene==='invisible'){
+   const q=seg(p,.25,.9);
+   biz.style.opacity=1-q;biz.style.filter=`blur(${q*7}px) grayscale(${q})`;biz.style.transform=`translateY(${q*26}px) scale(${1-q*.06})`;
+   card.querySelector('.ghost').style.opacity=seg(p,.7,.95);
+  }
+  if(card.dataset.scene==='trust'){
+   const q=seg(p,.3,.8),crack=card.querySelector('.crack');
+   crack.style.opacity=q;crack.style.transform=`scale(${.92+q*.08})`;
+   biz.style.filter=`grayscale(${q*.55})`;biz.style.transform=`rotate(${(q>0&&q<1)?Math.sin(p*70)*.7:0}deg)`;
+  }
+  if(card.dataset.scene==='time'){
+   const bomb=card.querySelector('.bomb'),show=seg(p,.28,.55),boom=seg(p,.72,.95);
+   bomb.style.opacity=show*(1-boom);bomb.style.transform=`scale(${.5+show*.65+Math.sin(p*46)*.05*show}) rotate(${Math.sin(p*30)*7}deg)`;
+   biz.style.opacity=1-boom;biz.style.transform=`scale(${1+boom*.16}) rotate(${boom*-3}deg)`;biz.style.filter=`blur(${boom*5}px)`;
+   card.querySelectorAll('.frag').forEach((f,i)=>{
+    const a=(i/8)*Math.PI*2,d=boom*(90+(i%3)*42);
+    f.style.opacity=boom*(1-boom*.35);
+    f.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-boom*36}px) rotate(${boom*(160+i*55)}deg) scale(${1-boom*.35})`;
+   });
+  }
+ });
+}
 let tick=false;
 function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,h=document.documentElement;
-mapScene();prog.style.transform='scaleX('+(y/(h.scrollHeight-innerHeight))+')';hd.classList.toggle('sc',y>40);
+mapScene();probScenes();prog.style.transform='scaleX('+(y/(h.scrollHeight-innerHeight))+')';hd.classList.toggle('sc',y>40);
 const r=steps.getBoundingClientRect(),sp=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));
 line.style.height=(sp*100)+'%';
 document.querySelectorAll('.plan,.stackcard').forEach((p,i,arr)=>{const n=arr[i+1];if(n&&n.classList.contains('plan')!==p.classList.contains('plan'))return;if(!n)return;const nr=n.getBoundingClientRect();
