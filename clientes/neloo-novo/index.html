@@ -115,7 +115,7 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 .frag{position:absolute;left:50%;bottom:38%;width:14px;height:14px;border-radius:4px;opacity:0;pointer-events:none;will-change:transform,opacity}
 
 /* BUSCA: sua empresa no topo x eu cuido */
-.searchscene{background:#07150e;padding:1rem 0 2.5rem;position:relative;overflow:hidden}
+.searchscene{background:#07150e;padding:1rem 0 2.5rem;position:relative;overflow:clip}
 .searchscene .blob{position:absolute}
 .stackcard.search{background:linear-gradient(180deg,#ffffff,#f2f7f4);color:#12211a;top:76px;border:1px solid #d8e3dc}
 .stackcard.care{background:linear-gradient(160deg,#0d7a4e,#07150e 78%);color:#eef7f1;top:92px;border:1px solid #1d5c3d}
@@ -138,13 +138,13 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 .care .who{color:#b9d4c3;font-weight:700;margin-top:-.4rem}
 .care .meta{color:#8fb3a0}
 .careintro{padding:1.6rem .2rem .4rem;color:#eef7f1}.careintro .q{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(2rem,8vw,3.2rem);line-height:1.08;margin:.2rem 0 .8rem}.careintro .q b{color:#f2a81d}.careintro .who{color:#b9d4c3;font-weight:700;max-width:34rem}
-.carecard{position:sticky;border-radius:24px;padding:1.15rem 1.25rem;margin-bottom:1rem;min-height:36svh;display:flex;gap:1rem;align-items:center;box-shadow:0 -16px 44px -18px rgba(0,0,0,.6);will-change:transform;overflow:hidden}
-.carecard .ic{font-size:3rem;flex:none;width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-items:center}
-.carecard h3{font-family:Sora,sans-serif;font-size:clamp(1.35rem,5.6vw,2rem);line-height:1.12;margin:.15rem 0 .4rem}
-.carecard p{margin:0;font-weight:650;opacity:.88}
-.carecard .num{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.cc1{background:linear-gradient(145deg,#ffffff,#e9f6ee);color:#0b3d26;top:84px}.cc2{background:linear-gradient(145deg,#f7c948,#f2a81d);color:#2b1d00;top:98px}.cc3{background:linear-gradient(145deg,#2fbd7d,#0d7a4e);color:#fff;top:112px}.cc4{background:linear-gradient(145deg,#4a90d9,#2456a6);color:#fff;top:126px}.cc5{background:linear-gradient(145deg,#7b5ea7,#3d2b5c);color:#fff;top:140px}
-.carefinal{position:sticky;top:154px;border-radius:24px;padding:1.4rem;background:linear-gradient(160deg,#0d7a4e,#07150e 80%);color:#eef7f1;box-shadow:0 -16px 44px -18px rgba(0,0,0,.65);margin-bottom:1rem}.carefinal h3{font-family:Sora,sans-serif;font-size:1.6rem;margin:.1rem 0 .8rem}.carefinal .meta{color:#8fb3a0}
+.carecard{position:sticky;border-radius:28px;padding:2rem 1.6rem;margin-bottom:16svh;min-height:min(62svh,560px);display:flex;gap:1rem;align-items:center;box-shadow:0 -16px 44px -18px rgba(0,0,0,.6);will-change:transform;overflow:hidden}
+.carecard .ic{font-size:3.6rem;flex:none;width:96px;height:96px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.carecard h3{font-family:Sora,sans-serif;font-size:clamp(1.9rem,7.5vw,3rem);line-height:1.08;margin:.3rem 0 .7rem}
+.carecard p{margin:0;font-weight:650;opacity:.92;font-size:clamp(1.05rem,4.2vw,1.3rem);line-height:1.45}
+.carecard .num{font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.cc1{background:linear-gradient(145deg,#ffffff,#e9f6ee);color:#0b3d26;top:84px;z-index:1}.cc2{background:linear-gradient(145deg,#f7c948,#f2a81d);color:#2b1d00;top:102px;z-index:2}.cc3{background:linear-gradient(145deg,#2fbd7d,#0d7a4e);color:#fff;top:120px;z-index:3}.cc4{background:linear-gradient(145deg,#4a90d9,#2456a6);color:#fff;top:138px;z-index:4}.cc5{background:linear-gradient(145deg,#7b5ea7,#3d2b5c);color:#fff;top:156px;z-index:5}
+.carefinal{position:sticky;top:174px;z-index:6;min-height:min(52svh,480px);display:flex;flex-direction:column;justify-content:center;border-radius:24px;padding:1.4rem;background:linear-gradient(160deg,#0d7a4e,#07150e 80%);color:#eef7f1;box-shadow:0 -16px 44px -18px rgba(0,0,0,.65);margin-bottom:1rem}.carefinal h3{font-family:Sora,sans-serif;font-size:1.6rem;margin:.1rem 0 .8rem}.carefinal .meta{color:#8fb3a0}
 
 
 @media(prefers-reduced-motion:reduce){.mapscene{height:100svh}.bigpin,.pinshadow,.mapcard{opacity:1}.mapcard{transform:translate(-50%,0)}.maphint,.maptext .s1,.maptext .s2{display:none}}
@@ -271,7 +271,7 @@ footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
 </article>
 
 <div class="careintro"><p class="eyebrow">Neloo · Negócio Local Online</p><p class="q">Eu cuido<br>do <b>seu negócio</b></p><p class="who">Sou o Ademir, da Neloo. Você toca a empresa — eu deixo seu perfil no Google trabalhando por você, todo mês:</p></div>
-<article class="carecard cc1"><div class="ic">📍</div><div><span class="num">1 de 5 · Perfil</span><h3>Perfil completo e alinhado</h3><p>No mapa e nas buscas, com categoria, descrição e serviços do jeito certo.</p></div></article><article class="carecard cc2"><div class="ic">📷</div><div><span class="num">2 de 5 · Fotos</span><h3>Fotos atualizadas</h3><p>Fachada, produtos e equipe — a cara real da sua empresa, sempre nova.</p></div></article><article class="carecard cc3"><div class="ic">⭐</div><div><span class="num">3 de 5 · Reputação</span><h3>Avaliações respondidas</h3><p>Uma por uma, com atenção. Cliente respondido vira confiança.</p></div></article><article class="carecard cc4"><div class="ic">📣</div><div><span class="num">4 de 5 · Novidades</span><h3>Publicações todo mês</h3><p>Novidades, ofertas e avisos pra sua empresa não ficar parada no Google.</p></div></article><article class="carecard cc5"><div class="ic">🕐</div><div><span class="num">5 de 5 · Horários</span><h3>Horários certos, inclusive feriados</h3><p>Ninguém bate na porta fechada achando que estava aberto.</p></div></article>
+<article class="carecard cc1"><div class="ic">📍</div><div><span class="num">1 de 5 · Perfil</span><h3>Perfil completo e alinhado</h3><p>Nome, categoria, descrição e serviços alinhados — do jeito que o Google entende e o cliente confia. Sua empresa aparece no mapa e nas buscas sem informação faltando.</p></div></article><article class="carecard cc2"><div class="ic">📷</div><div><span class="num">2 de 5 · Fotos</span><h3>Fotos atualizadas</h3><p>Fachada, produtos, equipe e bastidores. Foto nova todo mês mostra empresa viva — e cliente escolhe quem ele consegue ver antes de sair de casa.</p></div></article><article class="carecard cc3"><div class="ic">⭐</div><div><span class="num">3 de 5 · Reputação</span><h3>Avaliações respondidas</h3><p>Uma por uma, com atenção e no tom da sua empresa. Quem lê a resposta antes de chamar é o próximo cliente — confiança se constrói ali.</p></div></article><article class="carecard cc4"><div class="ic">📣</div><div><span class="num">4 de 5 · Novidades</span><h3>Publicações todo mês</h3><p>Novidades, ofertas e avisos todo mês. Perfil que publica é perfil vivo: o Google mostra, o cliente percebe e a concorrência parada fica pra trás.</p></div></article><article class="carecard cc5"><div class="ic">🕐</div><div><span class="num">5 de 5 · Horários</span><h3>Horários certos, inclusive feriados</h3><p>Horário normal, feriado e data especial sempre certos. Ninguém bate na porta fechada achando que estava aberto — nem desiste de você por engano.</p></div></article>
 <article class="carefinal"><h3>Pronto pra ser encontrado do jeito certo?</h3><div class="cta" style="margin-top:0"><a class="btn" href="https://wa.me/5541997251658?text=Oi%2C%20Ademir!%20Quero%20minha%20empresa%20aparecendo%20do%20jeito%20certo%20no%20Google.">Chamar no WhatsApp</a><a class="btn ghost" href="#planos">Ver os planos</a></div><p class="meta">Curitiba · PR · Atendimento das 8h às 17h · (41) 99725-1658</p></article>
 </div></section>
 
