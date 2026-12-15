@@ -1,0 +1,149 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neloo — Negócio Local Online | Google Meu Negócio em Curitiba</title>
+<meta name="description" content="Gestão de Google Meu Negócio para empresas locais de Curitiba aparecerem nas buscas, ganharem confiança e receberem mais chamadas no WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#07150e;color:#eef7f1;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.08;margin:0}.wrap{width:min(1100px,100% - 2.5rem);margin:auto}
+#prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#2fbd7d,#f2a81d);z-index:99}
+header{position:fixed;inset:0 0 auto;z-index:50;padding:.8rem 0;transition:.3s}header.sc{background:rgba(7,21,14,.85);backdrop-filter:blur(14px)}
+.hin{display:flex;align-items:center;justify-content:space-between}.logo{font-family:Sora;font-weight:800;font-size:1.35rem}.logo i{display:inline-block;width:11px;height:11px;background:#f2a81d;border-radius:3px;margin-right:.45rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:#1faa55;color:#fff;font-weight:800;text-decoration:none;padding:.85rem 1.4rem;border-radius:999px;min-height:50px;box-shadow:0 14px 30px -12px rgba(31,170,85,.8)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+/* HERO pinned scroll scene */
+.hero{height:230svh;position:relative}.hero-pin{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden;padding-top:4rem}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}.b1{width:340px;height:340px;background:#0d7a4e;top:-90px;right:-110px}.b2{width:260px;height:260px;background:#f2a81d;bottom:-60px;left:-110px;opacity:.32}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800;color:#7fe0ae}
+h1{font-size:clamp(2.5rem,11vw,5.2rem);margin:.7rem 0}h1 .hl{color:#f2a81d;display:inline-block}
+.lead{color:#b9d4c3;font-size:1.08rem;max-width:34rem}.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+.meta{margin-top:1rem;color:#8fb3a0;font-size:.9rem;font-weight:700}
+.phone{margin:2rem auto 0;width:min(340px,86vw);background:#fff;color:#12211a;border-radius:30px;padding:1.1rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);will-change:transform;transform-origin:50% 100%}
+.phone .pin{font-size:1.7rem}.phone h3{font-size:1.25rem;margin:.2rem 0}.stars{color:#f2a81d;font-weight:800}
+.chips{display:flex;gap:.45rem;margin-top:.8rem}.chip{flex:1;text-align:center;background:#eef4f0;border-radius:999px;padding:.5rem 0;font-weight:800;font-size:.82rem}.chip.wa{background:#dff2e6;color:#0d7a4e}
+.post{margin-top:.8rem;background:#fdf0d3;border-radius:16px;padding:.8rem;font-size:.9rem}
+.scrollhint{text-align:center;color:#7fe0ae;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-top:1.2rem;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.marquee{overflow:hidden;background:#f2a81d;color:#231600;padding:.8rem 0;transform:rotate(-1.2deg) scale(1.03)}
+.mtrack{display:flex;gap:2.2rem;white-space:nowrap;font-family:Sora;font-weight:800;width:max-content;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:5.5rem 0}.light{background:#f4f7f5;color:#12211a}.light .lead{color:#41534a}
+h2{font-size:clamp(2rem,8vw,3.4rem);margin:.6rem 0 1rem}.reveal{opacity:0;transform:translateY(44px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}.reveal.l{transform:translateX(-44px)}.reveal.r{transform:translateX(44px)}.reveal.in{transform:none}
+.cards{display:grid;gap:1rem;margin-top:2rem}@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid #d8e3dc;border-radius:24px;padding:1.5rem;box-shadow:0 18px 44px -24px rgba(9,46,28,.35)}
+.card .ic{font-size:1.9rem}.card h3{margin:.6rem 0 .4rem}.card p{color:#41534a}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center;margin-top:2.5rem}
+.num b{font-family:Sora;font-size:clamp(2.2rem,10vw,4rem);color:#2fbd7d;display:block}.num span{color:#b9d4c3;font-weight:700;font-size:.88rem}
+.steps{position:relative;margin-top:2.5rem;padding-left:2.2rem}.steps:before{content:"";position:absolute;left:13px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.14);border-radius:3px}
+#line{position:absolute;left:13px;top:0;width:3px;height:0;background:linear-gradient(#2fbd7d,#f2a81d);border-radius:3px}
+.step{position:relative;padding:1.2rem 0}.step i{position:absolute;left:-2.2rem;top:1.2rem;width:29px;height:29px;border-radius:50%;background:#0c1f16;border:2px solid #2fbd7d;display:grid;place-items:center;font-style:normal;font-weight:800}
+.step p{color:#b9d4c3;max-width:38rem}
+/* sticky stacking plans */
+.plan{position:sticky;top:84px;border-radius:28px;padding:1.8rem;margin-bottom:1.2rem;box-shadow:0 -18px 50px -20px rgba(0,0,0,.55);will-change:transform}
+.p1{background:#fff;color:#12211a}.p2{background:#0d7a4e;color:#fff;top:100px}.p3{background:#12211a;color:#eef7f1;top:116px;border:1px solid #24402f}
+.price{font-family:Sora;font-size:3rem;font-weight:800}.price small{font-size:1rem}
+.plan ul{padding-left:1.2rem;line-height:1.9}.tag{display:inline-block;background:#f2a81d;color:#231600;font-weight:800;border-radius:999px;padding:.2rem .8rem;font-size:.78rem}
+details{background:#fff;border:1px solid #d8e3dc;border-radius:18px;padding:1.1rem 1.3rem;margin-bottom:.8rem;color:#12211a}
+summary{font-weight:800;cursor:pointer}details p{color:#41534a}
+.final{text-align:center}.final h2{font-size:clamp(2.4rem,10vw,4.5rem)}
+footer{padding:2.5rem 0 6.5rem;color:#8fb3a0;text-align:center}
+.wafloat{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;background:#1faa55;color:#fff;font-weight:800;text-decoration:none;padding:.9rem 1.3rem;border-radius:999px;box-shadow:0 18px 36px -12px rgba(0,0,0,.6)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero{height:auto}.hero-pin{position:static;height:auto;padding:7rem 0 4rem}}
+</style></head><body>
+<div id="prog"></div>
+<header id="hd"><div class="wrap hin"><div class="logo"><i></i>Neloo</div><a class="btn" href="https://wa.me/5541997251658?text=Oi%2C%20Ademir!%20Quero%20saber%20como%20deixar%20meu%20perfil%20do%20Google%20bem%20cuidado.">WhatsApp</a></div></header>
+
+<div class="hero" id="hero"><div class="hero-pin">
+<div class="blob b1" data-px="0.25"></div><div class="blob b2" data-px="-0.18"></div>
+<div class="wrap">
+<p class="eyebrow reveal in">Gestão de Google Meu Negócio · Curitiba e região</p>
+<h1 id="h1">Sua empresa <span class="hl">aparecendo</span> quando o cliente procura por perto</h1>
+<p class="lead">Eu cuido do seu Google Meu Negócio pra sua empresa aparecer nas buscas e no mapa — e pra quem encontrar, confiar e chamar você no WhatsApp.</p>
+<div class="cta"><a class="btn" href="https://wa.me/5541997251658">Chamar no WhatsApp</a><a class="btn ghost" href="#planos">Ver os planos</a></div>
+<p class="meta">Curitiba · PR · Atendimento das 8h às 17h · (41) 99725-1658</p>
+<div class="phone" id="phone"><div class="pin">📍</div><h3>Sua empresa aqui</h3><div class="stars">★★★★★ <span style="color:#41534a">avaliações respondidas</span></div>
+<p style="color:#0d7a4e;font-weight:800;margin:.3rem 0">Aberto · informações atualizadas</p>
+<div class="chips"><span class="chip">Ligar</span><span class="chip wa">WhatsApp</span><span class="chip">Rotas</span><span class="chip">Site</span></div>
+<div class="post"><b>Publicação do mês</b><br>Novidade, oferta ou bastidor da sua empresa, postado no perfil.</div></div>
+<p class="scrollhint">Role pra ver ↓</p>
+</div></div></div>
+
+<div class="marquee"><div class="mtrack" id="mq"></div></div>
+
+<section class="light"><div class="wrap">
+<p class="eyebrow reveal">O problema</p><h2 class="reveal">Quem procura no Google quer comprar agora. Quem aparece, leva o cliente.</h2>
+<p class="lead reveal">Quando alguém busca “perto de mim”, o Google mostra primeiro as empresas com o perfil completo e bem cuidado. Se o seu está parado, o cliente chama o concorrente — mesmo você sendo melhor.</p>
+<div class="cards">
+<article class="card reveal l"><div class="ic">👻</div><h3>Perfil invisível</h3><p>Informações incompletas fazem o Google mostrar sua empresa bem abaixo de quem cuida do perfil.</p></article>
+<article class="card reveal"><div class="ic">💔</div><h3>Confiança quebrada</h3><p>Avaliação sem resposta e foto desatualizada passam a impressão de empresa parada.</p></article>
+<article class="card reveal r"><div class="ic">⏰</div><h3>Sem tempo pra cuidar</h3><p>Você toca o negócio o dia todo — o perfil fica pra depois, e o depois nunca chega.</p></article>
+</div></div></section>
+
+<section><div class="wrap">
+<p class="eyebrow reveal">O que eu faço</p><h2 class="reveal">Seu perfil trabalhando por você, todo mês</h2>
+<div class="cards">
+<article class="card reveal" style="background:#12241b;border-color:#24402f;color:#eef7f1"><div class="ic">✅</div><h3>Perfil completo e alinhado</h3><p style="color:#b9d4c3">Fotos, descrição, categorias, horários e serviços revisados e atualizados.</p></article>
+<article class="card reveal" style="background:#12241b;border-color:#24402f;color:#eef7f1"><div class="ic">🔗</div><h3>Links que convertem</h3><p style="color:#b9d4c3">Botão direto pro seu WhatsApp, site e redes sociais.</p></article>
+<article class="card reveal" style="background:#12241b;border-color:#24402f;color:#eef7f1"><div class="ic">⭐</div><h3>Avaliações cuidadas</h3><p style="color:#b9d4c3">Resposta às avaliações e estratégia pra conquistar novas.</p></article>
+</div>
+<div class="nums">
+<div class="num reveal"><b data-count="8">0</b><span>publicações/mês no Crescimento</span></div>
+<div class="num reveal"><b data-count="30">0</b><span>dias de teste, sem fidelidade longa</span></div>
+<div class="num reveal"><b data-count="17">0</b><span>h — atendimento até às 17h</span></div>
+</div></div></section>
+
+<section style="padding-top:1rem"><div class="wrap">
+<p class="eyebrow reveal">Como funciona</p><h2 class="reveal">Você cuida do negócio, eu cuido do Google</h2>
+<div class="steps" id="steps"><div id="line"></div>
+<div class="step reveal"><i>1</i><h3>Alinhamento inicial</h3><p>Revisão completa do perfil pra deixar tudo certo desde o primeiro dia. Custa R$ 350; no Presença Total, já incluso no valor inicial de R$ 970 com a criação do site.</p></div>
+<div class="step reveal"><i>2</i><h3>Gestão todo mês</h3><p>Publicações, respostas às avaliações e acompanhamento de buscas, ligações e rotas.</p></div>
+<div class="step reveal"><i>3</i><h3>Resultado junto</h3><p>Relatório no fim do mês. Testamos 30 dias e decidimos os próximos passos.</p></div>
+</div></div></section>
+
+<section class="light" id="planos"><div class="wrap">
+<p class="eyebrow reveal">Planos</p><h2 class="reveal">Escolha o ritmo da sua empresa</h2>
+<p class="lead reveal" style="margin-bottom:2rem">Todos têm alinhamento inicial de R$ 350 (no Presença Total, incluso nos R$ 970 com criação do site). Role e veja os planos empilharem 👇</p>
+<article class="plan p1"><h3>Essencial</h3><p>Pra quem já tem perfil, mas não cuida direito.</p><div class="price">R$ 197<small>/mês</small></div><p>+ R$ 350 de alinhamento · mensalidade do 2º mês · permanência mínima de 6 meses</p><ul><li>Revisão e alinhamento completo</li><li>Link pro WhatsApp, site e redes</li><li>4 publicações no mês</li><li>Relatório simples</li></ul><a class="btn" href="https://wa.me/5541997251658?text=Quero%20o%20plano%20Essencial%20da%20Neloo">Quero o Essencial</a></article>
+<article class="plan p2"><span class="tag">O mais pedido</span><h3 style="margin-top:.5rem">Crescimento</h3><p>Gestão completa, pra ser encontrada e escolhida mais vezes.</p><div class="price">R$ 297<small>/mês</small></div><p>+ R$ 350 de alinhamento, uma vez no começo</p><ul><li>Tudo do Essencial</li><li>8 publicações no mês</li><li>Resposta às avaliações</li><li>Acompanhamento de buscas, ligações e rotas</li><li>1 arte por mês</li></ul><a class="btn" style="background:#f2a81d;color:#231600" href="https://wa.me/5541997251658?text=Quero%20o%20plano%20Crescimento%20da%20Neloo">Quero o Crescimento</a></article>
+<article class="plan p3"><h3>Presença Total</h3><p>Perfil, site e reputação trabalhando juntos.</p><div class="price">R$ 497<small>/mês</small></div><p>Valor inicial de R$ 970 com criação do site — alinhamento já incluso</p><ul><li>Tudo do Crescimento</li><li>Manutenção do site</li><li>2 artes por mês</li><li>Estratégia de avaliações</li><li>Relatório com próximo passo</li></ul><a class="btn" href="https://wa.me/5541997251658?text=Quero%20o%20plano%20Presen%C3%A7a%20Total%20da%20Neloo">Quero o Presença Total</a></article>
+</div></section>
+
+<section class="light" style="padding-top:0"><div class="wrap">
+<p class="eyebrow reveal">Dúvidas frequentes</p><h2 class="reveal">Perguntas de quem está começando</h2>
+<details class="reveal"><summary>Ainda não tenho perfil no Google Maps. Você cria?</summary><p>Crio, sim. A criação faz parte do alinhamento inicial: monto o perfil do zero com fotos, descrição, categorias, horários, serviços e links.</p></details>
+<details class="reveal"><summary>Preciso ficar preso a um contrato longo?</summary><p>Não. Sem fidelidade longa no começo: testamos 30 dias. No Essencial, a permanência mínima é de 6 meses.</p></details>
+<details class="reveal"><summary>Minha empresa não tem site. Tem solução?</summary><p>Tem. No Presença Total, a criação do site entra no valor inicial de R$ 970, com o alinhamento incluso.</p></details>
+<details class="reveal"><summary>Como acompanho se está dando resultado?</summary><p>Todo mês você recebe um relatório com buscas, ligações e pedidos de rota.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+<h2 class="reveal">Quer aparecer<br>mais no Google?</h2>
+<p class="lead reveal" style="margin:1rem auto 1.6rem">Me chama no WhatsApp, conta como está o perfil da sua empresa hoje e eu te digo por onde começar. Atendimento das 8h às 17h.</p>
+<a class="btn reveal" href="https://wa.me/5541997251658">Falar com Ademir · (41) 99725-1658</a>
+</div></section>
+<footer>Neloo — Negócio Local Online · Curitiba · Paraná<br>Ademir Morais · WhatsApp Business (41) 99725-1658</footer>
+<a class="wafloat" href="https://wa.me/5541997251658">💬 WhatsApp</a>
+<script>
+const items=['Perfil otimizado no Google','Fotos e descrição completas','Publicações todo mês','Resposta às avaliações','Link direto pro WhatsApp','Relatório mensal'];
+document.getElementById('mq').innerHTML=(items.concat(items)).map(t=>'<span>✦ '+t+'</span>').join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+ e.target.querySelectorAll?.('[data-count]'); if(e.target.dataset.count)count(e.target);}}),{threshold:.18});
+document.querySelectorAll('.reveal,[data-count]').forEach(el=>io.observe(el));
+function count(el){const end=+el.dataset.count,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+const hero=document.getElementById('hero'),phone=document.getElementById('phone'),h1=document.getElementById('h1'),
+prog=document.getElementById('prog'),hd=document.getElementById('hd'),steps=document.getElementById('steps'),line=document.getElementById('line');
+let tick=false;
+function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,h=document.documentElement;
+prog.style.transform='scaleX('+(y/(h.scrollHeight-innerHeight))+')';hd.classList.toggle('sc',y>40);
+const hp=Math.min(1,Math.max(0,y/(hero.offsetHeight-innerHeight)));
+phone.style.transform=`translateY(${60-hp*130}px) rotate(${-4+hp*4}deg) scale(${.92+hp*.14})`;
+h1.style.transform=`translateY(${-hp*46}px)`;h1.style.opacity=1-hp*.55;
+document.querySelectorAll('.blob').forEach(b=>b.style.transform=`translateY(${y*+b.dataset.px}px)`);
+const r=steps.getBoundingClientRect(),sp=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));
+line.style.height=(sp*100)+'%';
+document.querySelectorAll('.plan').forEach((p,i,arr)=>{const n=arr[i+1];if(!n)return;const nr=n.getBoundingClientRect();
+const cov=Math.min(1,Math.max(0,(innerHeight-nr.top)/innerHeight));p.style.transform=`scale(${1-cov*.05})`;p.style.filter=`brightness(${1-cov*.25})`});
+})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script></body></html>
