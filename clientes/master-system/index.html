@@ -157,12 +157,51 @@ const MS_KB=[{"q": "Quanto custa instalar câmeras de segurança?", "a": "O valo
 const msBox=document.getElementById('ms-assist'),msMsgs=document.getElementById('ms-msgs'),msChips=document.getElementById('ms-chips');
 function msAdd(text,who){const d=document.createElement('div');d.className='ms-msg '+(who==='user'?'ms-user':'ms-bot');d.textContent=text;msMsgs.appendChild(d);msMsgs.scrollTop=msMsgs.scrollHeight;}
 function msNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+const msCtx={};
+function msLearn(q){
+  const n=msNorm(q);
+  const area=n.match(/(\d+[\d.,]*)\s*(m2|m²|metros quadrados|metros de muro|metros de perimetro|metros)/);
+  if(area)msCtx.tamanho=area[1]+' '+(area[2].includes('muro')||area[2].includes('perimetro')?'metros de perímetro':'m²');
+  for(const t of ['casa','apartamento','comércio','comercio','loja','empresa','condomínio','condominio','chácara','chacara','sítio','sitio'])
+    if(n.includes(msNorm(t)))msCtx.imovel=t;
+  for(const sv of ['câmera','camera','cerca elétrica','cerca eletrica','portão','portao','alarme','porteiro','videoporteiro','interfone','manutenção','manutencao'])
+    if(n.includes(msNorm(sv)))msCtx.servico=sv;
+  if(/sem imagem|parou|quebrou|defeito|travando|disparando/.test(n))msCtx.problema=q;
+  const nome=q.match(/(?:meu nome é|me chamo|sou o|sou a)\s+([A-ZÀ-Ú][a-zà-ú]+)/);
+  if(nome)msCtx.nome=nome[1];
+}
+function msContexto(){
+  const partes=[];
+  if(msCtx.imovel)partes.push(msCtx.imovel);
+  if(msCtx.tamanho)partes.push(msCtx.tamanho);
+  if(msCtx.servico)partes.push(msCtx.servico);
+  return partes.join(', ');
+}
 function msAnswer(q){
+  msLearn(q);
   const n=msNorm(q);let best=null,score=0;
   for(const item of MS_KB){let s=0;for(const k of item.k){if(n.includes(msNorm(k)))s+=k.length;}if(s>score){score=s;best=item;}}
-  if(best&&score>=4)return best.a;
-  if(/oi|ola|bom dia|boa tarde|boa noite/.test(n))return 'Oi! Que bom te ver por aqui. 🙂 Posso te ajudar com câmeras, cerca elétrica, portão eletrônico, alarmes e porteiros. O que você quer proteger?';
-  if(/obrigad|valeu/.test(n))return 'Imagina, foi um prazer! Se quiser um orçamento gratuito e sem compromisso, é só chamar no WhatsApp (41) 99146-9215. Fica seguro aí! 🛡️';
+  const nome=msCtx.nome?msCtx.nome+', ':'';
+  if(/parcel|garantia|desconto|promoção|promocao/.test(n))
+    return 'Sua dúvida é muito importante, vou passar para a nossa equipe, e assim que puder estaremos respondendo. Se quiser adiantar, chama a gente no WhatsApp (41) 99146-9215. 🙂';
+  if(/invasão acontecendo|invadindo|assalto agora|emergência|emergencia/.test(n))
+    return 'Se está acontecendo agora, ligue 190 primeiro, por favor. Depois que estiver seguro, chama a nossa equipe no WhatsApp (41) 99146-9215 que a gente te ajuda a reforçar a proteção.';
+  if(best&&score>=4){
+    let resp=best.a;
+    if(msCtx.tamanho&&/custa|preço|preco|valor|orçamento|orcamento|quantas/.test(n))
+      resp='Ah, é verdade, você comentou que são '+msCtx.tamanho+' — isso ajuda bastante na avaliação. '+resp;
+    else if(msCtx.imovel&&score<12)
+      resp='Como é '+msCtx.imovel+', vale olhar isso com carinho. '+resp;
+    return nome+resp;
+  }
+  if(/oi|ola|bom dia|boa tarde|boa noite/.test(n))
+    return 'Oi'+(msCtx.nome?', '+msCtx.nome:'')+'! Que bom te ver por aqui. 🙂 Posso te ajudar com câmeras, cerca elétrica, portão eletrônico, alarmes e porteiros. O que você quer proteger?';
+  if(/obrigad|valeu|tchau/.test(n)){
+    const ctx=msContexto();
+    return 'Imagina, foi um prazer'+(msCtx.nome?', '+msCtx.nome:'')+'! '+(ctx?'Você já me contou ('+ctx+'), então não precisa repetir tudo: é só chamar no WhatsApp (41) 99146-9215 que a equipe continua daí, com orçamento gratuito e sem compromisso. ':'Se quiser um orçamento gratuito e sem compromisso, é só chamar no WhatsApp (41) 99146-9215. ')+'Fica seguro aí! 🛡️';
+  }
+  if(msCtx.tamanho||msCtx.imovel)
+    return 'Entendi'+(msCtx.nome?', '+msCtx.nome:'')+' — anotei aqui: '+msContexto()+'. Com isso em mente, a avaliação gratuita fica bem mais certeira. Quer que eu te passe o WhatsApp da equipe pra montar a proposta sob medida? É o (41) 99146-9215. 🙂';
   return 'Sua dúvida é muito importante, vou passar para a nossa equipe, e assim que puder estaremos respondendo. Se quiser adiantar, chama a gente no WhatsApp (41) 99146-9215. 🙂';
 }
 function msAsk(q){msAdd(q,'user');setTimeout(()=>msAdd(msAnswer(q),'bot'),350);}
