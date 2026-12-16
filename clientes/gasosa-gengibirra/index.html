@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gasosa Gengibirra — Sabor único do Paraná</title>
+<meta name="description" content="Gasosa de gengibirra 2L, sabor único. R$ 7,00 a garrafa ou R$ 6,00 pelo aplicativo + R$ 2,00 de taxa. Entrega em Curitiba e região.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#101d4d;background:#eef6ff}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;background:rgba(238,246,255,.92);backdrop-filter:blur(10px)}
+.logo{font-weight:1000;font-style:italic;font-size:1.35rem;color:#1b1b7a}.logo span{color:#0097b8}
+nav a{color:#101d4d;text-decoration:none;font-weight:800;font-size:.85rem;padding:.45rem .6rem}
+.hero{padding:3rem 1.2rem;background:radial-gradient(ellipse 80% 70% at 85% 0%,rgba(0,199,230,.45),transparent 65%),linear-gradient(165deg,#12126e,#1b2a9e 60%,#0077b6);color:#fff;text-align:center}
+.badge{display:inline-block;background:#ffd23f;color:#101d4d;font-weight:1000;padding:.4rem .9rem;border-radius:999px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.6rem,12vw,4.5rem);font-style:italic;line-height:.95;margin:1rem 0 .3rem}
+.hero h1 span{color:#35d3f4}
+.hero p{max-width:32rem;margin:auto;line-height:1.65;color:#d8ecff;font-size:1.05rem}
+.preco{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin:1.7rem 0}
+.preco div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.4);border-radius:1.3rem;padding:1rem 1.4rem;min-width:150px}
+.preco strong{display:block;font-size:1.9rem}.preco small{color:#bfe6ff;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 1.7rem;border-radius:999px;font-weight:1000;text-decoration:none;border:0;cursor:pointer;font-size:1rem;background:#ffd23f;color:#101d4d;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.marquee{overflow:hidden;background:#0d0d4d;color:#35d3f4;padding:.65rem 0;font-weight:1000;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;white-space:nowrap}
+.marquee div{display:inline-block;animation:rola 20s linear infinite}
+@keyframes rola{to{transform:translateX(-50%)}}
+section{padding:2.6rem 1.2rem;max-width:64rem;margin:auto}
+h2{font-size:1.8rem;margin-bottom:.5rem}.sub{color:#43548f;line-height:1.65;margin-bottom:1.4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem}
+.card{background:#fff;border-radius:1.4rem;padding:1.3rem;box-shadow:0 10px 26px rgba(16,29,77,.1);transition:transform .25s}
+.card:hover{transform:translateY(-5px)}
+.card .ic{font-size:1.8rem}.card h3{margin:.6rem 0 .35rem}.card p{color:#43548f;line-height:1.55;font-size:.93rem}
+.pedido{background:#fff;border-radius:1.6rem;padding:1.5rem;box-shadow:0 14px 34px rgba(16,29,77,.12);display:grid;gap:1rem}
+.qtd{display:flex;align-items:center;gap:1rem;justify-content:center}
+.qtd button{width:52px;height:52px;border-radius:50%;border:0;background:#1b2a9e;color:#fff;font-size:1.5rem;font-weight:1000;cursor:pointer}
+.qtd strong{font-size:2rem;min-width:3rem;text-align:center}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.opcoes button{padding:1rem;border-radius:1.1rem;border:2px solid #c9dcff;background:#f4f9ff;font:inherit;font-weight:900;cursor:pointer;color:#101d4d}
+.opcoes button.on{border-color:#0097b8;background:#e0f6fd}
+.total{text-align:center;font-size:1.15rem}.total strong{font-size:2rem;color:#0077b6}
+.pedido .btn{justify-content:center;background:linear-gradient(90deg,#0077b6,#00b4d8);color:#fff}
+#resumo{display:none;background:#e0f6fd;border:1px dashed #0097b8;border-radius:1rem;padding:1rem;line-height:1.6;text-align:center}
+footer{background:#0d0d4d;color:#b9d9ff;padding:2rem 1.2rem;text-align:center;line-height:1.7}
+footer strong{color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Gasosa <span>Gengibirra</span></div>
+  <nav><a href="#sabor">Sabor</a><a href="#pedido">Pedir</a></nav>
+</header>
+
+<div class="hero">
+  <span class="badge">Tradição do Paraná · 2 litros</span>
+  <h1>Gasosa<br><span>Gengibirra</span></h1>
+  <p>Um sabor único, que não se compara a nenhum outro refrigerante. Refrescante, marcante e com aquele gostinho de tradição que atravessa gerações.</p>
+  <div class="preco">
+    <div><strong>R$ 7,00</strong><small>a garrafa de 2L</small></div>
+    <div><strong>R$ 6,00</strong><small>pelo aplicativo + R$ 2,00 de taxa</small></div>
+  </div>
+  <a class="btn" href="#pedido">🥤 Quero pedir</a>
+</div>
+
+<div class="marquee"><div>Sabor único ✦ Garrafa 2L ✦ Curitiba e região ✦ Geladinha ✦ Tradição do Paraná ✦ Sabor único ✦ Garrafa 2L ✦ Curitiba e região ✦ Geladinha ✦ Tradição do Paraná ✦&nbsp;</div></div>
+
+<section id="sabor">
+  <h2>Por que ela é tão querida?</h2>
+  <p class="sub">Quem prova, lembra. Quem lembra, volta.</p>
+  <div class="cards">
+    <div class="card"><div class="ic">✨</div><h3>Sabor único</h3><p>Não é cola, não é guaraná, não é limão. É gengibirra — e só ela tem esse gosto.</p></div>
+    <div class="card"><div class="ic">❄️</div><h3>Refrescância de verdade</h3><p>Geladinha, ela desce leve e mata a sede como nenhuma outra.</p></div>
+    <div class="card"><div class="ic">🍽️</div><h3>Companheira da mesa</h3><p>Combina com almoço de domingo, churrasco, lanche e aquela comida caseira.</p></div>
+    <div class="card"><div class="ic">🏠</div><h3>Tradição paranaense</h3><p>Presença garantida nas mesas do Paraná há gerações.</p></div>
+    <div class="card"><div class="ic">🧊</div><h3>Garrafa de 2 litros</h3><p>Tamanho família, pra todo mundo repetir o copo.</p></div>
+    <div class="card"><div class="ic">🚚</div><h3>Entrega na região</h3><p>Pedidos para Curitiba e região metropolitana.</p></div>
+  </div>
+</section>
+
+<section id="pedido">
+  <h2>Faça seu pedido</h2>
+  <p class="sub">Escolha a quantidade e como quer pedir. Entrega em Curitiba e região.</p>
+  <div class="pedido">
+    <div class="qtd">
+      <button type="button" id="menos" aria-label="Diminuir">−</button>
+      <strong id="qtd">1</strong>
+      <button type="button" id="mais" aria-label="Aumentar">+</button>
+    </div>
+    <div class="opcoes">
+      <button type="button" id="op-balcao">🏪 Balcão<br>R$ 7,00 / garrafa</button>
+      <button type="button" id="op-app" class="on">📱 Aplicativo<br>R$ 6,00 + R$ 2,00 de taxa</button>
+    </div>
+    <p class="total">Total: <strong id="total">R$ 8,00</strong><br><small id="detalhe"></small></p>
+    <button class="btn" type="button" id="enviar">Confirmar pedido</button>
+    <div id="resumo" role="status"></div>
+  </div>
+</section>
+
+<footer>
+  <strong>Gasosa Gengibirra</strong><br>
+  Garrafa de 2L · R$ 7,00 no balcão · R$ 6,00 pelo aplicativo + R$ 2,00 de taxa<br>
+  Entrega em Curitiba e região.
+</footer>
+
+<script>
+var qtd=1, app=true;
+function fmt(v){return 'R$ '+v.toFixed(2).replace('.',',');}
+function atualiza(){
+  document.getElementById('qtd').textContent=qtd;
+  var total=app?qtd*6+2:qtd*7;
+  document.getElementById('total').textContent=fmt(total);
+  document.getElementById('detalhe').textContent=app
+    ? qtd+' garrafa(s) × R$ 6,00 + R$ 2,00 de taxa do aplicativo'
+    : qtd+' garrafa(s) × R$ 7,00 no balcão';
+  document.getElementById('op-app').classList.toggle('on',app);
+  document.getElementById('op-balcao').classList.toggle('on',!app);
+}
+document.getElementById('mais').onclick=function(){qtd=Math.min(50,qtd+1);atualiza();};
+document.getElementById('menos').onclick=function(){qtd=Math.max(1,qtd-1);atualiza();};
+document.getElementById('op-app').onclick=function(){app=true;atualiza();};
+document.getElementById('op-balcao').onclick=function(){app=false;atualiza();};
+document.getElementById('enviar').onclick=function(){
+  var r=document.getElementById('resumo');r.style.display='block';
+  r.textContent='✅ Pedido registrado: '+qtd+' garrafa(s) de Gasosa Gengibirra 2L, '+(app?'pelo aplicativo':'no balcão')+', total '+document.getElementById('total').textContent+'. Entrega em Curitiba e região.';
+};
+atualiza();
+</script>
+</body>
+</html>
