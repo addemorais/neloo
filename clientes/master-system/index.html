@@ -242,6 +242,24 @@ function msPergunta(){
   msUltimaPergunta='';return '';
 }
 
+
+// CAMINHO ABERTO / DORMENTE: documentos internos sao a fonte principal.
+// Para religar o hibrido Gemini no futuro: trocar a flag para true E voltar
+// o aviso de privacidade sobre IA parceira. Edge Function e secret no
+// Supabase ficam preservados; com false, nenhuma chamada e feita.
+const MS_USAR_GEMINI=false;
+const MS_FN='https://wlyckkjauczfnibmeqat.supabase.co/functions/v1/assistente-master-system';
+const MS_KEY='sb_publishable_MnuO351R9Yuoi4_OXXd3OQ_vykl7L9b';
+let msSessao='';try{msSessao=sessionStorage.getItem('ms_sessao')||'';if(!msSessao){msSessao=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('ms_sessao',msSessao);}}catch(e){msSessao='sem-sessao';}
+function msMemoriaAnonima(){const m={};if(msCtx.imovel)m.imovel=msCtx.imovel;if(msCtx.tamanho)m.tamanho=msCtx.tamanho;if(msCtx.servico)m.servico=msCtx.servico;if(msCtx.jaTem)m.jaTem=true;return m;}
+function msHistoricoAnonimo(){const sensivel=/moro sozinh|meu nome|me chamo|\d{1,3}\s*anos|bairro|rua\s+[^,]+,?\s*\d+|casa vazia/i;return msHistorico.slice(-7,-1).filter(m=>!sensivel.test(m.texto)).slice(-6);}
+async function msGemini(q){
+  if(!MS_USAR_GEMINI)return null;
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
+  try{const r=await fetch(MS_FN,{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','apikey':MS_KEY},body:JSON.stringify({pergunta:q,historico:msHistoricoAnonimo(),memoria:msMemoriaAnonima(),sessao:msSessao})});
+  if(!r.ok)return null;const d=await r.json();return d&&d.fonte==='gemini'&&d.resposta?d.resposta:null;}
+  catch(e){return null;}finally{clearTimeout(timer);}
+}
 let msOcupada=false,msUltimaPerguntaNorm='',msUltimaPerguntaEm=0,msAvisouRepetida=false;
 function msTravar(v){
   msOcupada=v;
@@ -260,8 +278,13 @@ function msAsk(q){
   msUltimaPerguntaNorm=norm;msUltimaPerguntaEm=agora;msAvisouRepetida=false;
   msTravar(true);
   msAdd(q,'user');
-  setTimeout(()=>{
+  setTimeout(async ()=>{
     try{
+      if(MS_USAR_GEMINI){
+        const nq=msNorm(q);
+        const localDireto=/parcel|garantia|desconto|promoção|promocao|invasão acontecendo|invadindo|assalto agora|emergência|emergencia/.test(nq);
+        if(!localDireto){msLearn(q);const digitando=msAdd('Deixa eu conferir aqui pra você… 🛡️','bot');const via=await msGemini(q);if(digitando){digitando.remove();msHistorico.pop();msUltimaRespostaBot='';}if(via){msAdd(via,'bot');return;}}
+      }
       let resp=msAnswer(q);
       if(!/passar para a nossa equipe|190|prazer/.test(resp)){
         const extra=msPergunta();
