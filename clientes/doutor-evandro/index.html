@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Evandro — Clínico Geral em Carlópolis</title>
+<meta name="description" content="Dr. Evandro, médico generalista formado em 2013. Atendimento particular em Carlópolis, de segunda a sexta em horário comercial.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#12312e;background:#f4faf8}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;background:rgba(244,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid #d7e8e2}
+.logo{font-weight:900;letter-spacing:.02em}.logo span{color:#0e7c6b}
+nav{display:flex;gap:.4rem}nav a{color:#12312e;text-decoration:none;font-weight:700;font-size:.85rem;padding:.45rem .6rem;border-radius:999px}
+.hero{padding:3.2rem 1.2rem 2.6rem;background:radial-gradient(ellipse 90% 70% at 80% 0%,rgba(20,184,166,.28),transparent 65%),linear-gradient(165deg,#0b3d36,#0e7c6b 70%,#14b8a6);color:#fff}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:.35rem .8rem;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.05;margin:1rem 0 .6rem}
+.hero p{max-width:34rem;line-height:1.65;color:#d9f2ec;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:900;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn-main{background:#fff;color:#0b3d36;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45)}
+section{padding:2.6rem 1.2rem;max-width:64rem;margin:auto}
+h2{font-size:1.7rem;margin-bottom:.5rem}.sub{color:#4b6b66;line-height:1.65;margin-bottom:1.4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem}
+.card{background:#fff;border:1px solid #d7e8e2;border-radius:1.4rem;padding:1.3rem;box-shadow:0 10px 26px rgba(11,61,54,.07)}
+.card .ic{font-size:1.7rem}.card h3{margin:.6rem 0 .35rem;font-size:1.05rem}.card p{color:#4b6b66;line-height:1.55;font-size:.93rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem}
+.info .card strong{display:block;font-size:1.15rem;margin:.3rem 0}
+form{background:#fff;border:1px solid #d7e8e2;border-radius:1.6rem;padding:1.5rem;box-shadow:0 14px 34px rgba(11,61,54,.09);display:grid;gap:.9rem}
+label{font-weight:800;font-size:.88rem;display:grid;gap:.35rem}
+input,select,textarea{font:inherit;padding:.85rem 1rem;border:1.5px solid #cfe3dc;border-radius:.9rem;background:#f8fcfa;width:100%}
+.btn-agendar{background:linear-gradient(90deg,#0e7c6b,#14b8a6);color:#fff;justify-content:center;box-shadow:0 14px 30px rgba(14,124,107,.35)}
+#resumo{display:none;background:#e9f6f2;border:1px dashed #0e7c6b;border-radius:1rem;padding:1rem;line-height:1.6;white-space:pre-line}
+iframe{width:100%;height:320px;border:0;border-radius:1.4rem}
+footer{background:#0b3d36;color:#bfe3da;padding:2rem 1.2rem;text-align:center;line-height:1.7}
+footer strong{color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Dr. <span>Evandro</span></div>
+  <nav><a href="#sobre">Sobre</a><a href="#atendimento">Atendimento</a><a href="#agenda">Agenda</a></nav>
+</header>
+
+<div class="hero">
+  <span class="tag">Clínico Geral · Carlópolis</span>
+  <h1>Cuidado médico com atenção de verdade.</h1>
+  <p>Dr. Evandro, médico generalista formado em 2013, atende consultas particulares em Carlópolis, de segunda a sexta, em horário comercial.</p>
+  <div class="cta">
+    <a class="btn btn-main" href="#agenda">📅 Agendar consulta</a>
+    <a class="btn btn-ghost" href="#atendimento">Como funciona</a>
+  </div>
+</div>
+
+<section id="sobre">
+  <h2>Sobre o Dr. Evandro</h2>
+  <p class="sub">Médico generalista formado em 2013, com atendimento particular voltado para prevenção, diagnóstico e acompanhamento da saúde de adultos e da família.</p>
+  <div class="cards">
+    <div class="card"><div class="ic">🩺</div><h3>Clínica geral</h3><p>Consultas, avaliação de sintomas e acompanhamento contínuo.</p></div>
+    <div class="card"><div class="ic">🛡️</div><h3>Prevenção</h3><p>Check-up, controle de pressão, diabetes e hábitos saudáveis.</p></div>
+    <div class="card"><div class="ic">📋</div><h3>Exames e receitas</h3><p>Solicitação e análise de exames, receitas e atestados.</p></div>
+    <div class="card"><div class="ic">🤝</div><h3>Atendimento particular</h3><p>Tempo e atenção para ouvir você com calma.</p></div>
+  </div>
+</section>
+
+<section id="atendimento">
+  <h2>Atendimento</h2>
+  <p class="sub">Informações para você se programar.</p>
+  <div class="info">
+    <div class="card">📍 Local<strong>Carlópolis — PR</strong><p>Atendimento presencial no município.</p></div>
+    <div class="card">🕘 Horário<strong>Segunda a sexta</strong><p>Horário comercial, com agendamento.</p></div>
+    <div class="card">💳 Forma de atendimento<strong>Particular</strong><p>Consulte valores e formas de pagamento ao agendar.</p></div>
+  </div>
+</section>
+
+<section id="agenda">
+  <h2>Agenda</h2>
+  <p class="sub">Preencha seus dados e escolha o melhor dia e horário. Ao enviar, o resumo do pedido fica pronto para confirmar.</p>
+  <form id="form-agenda">
+    <label>Seu nome<input required name="nome" autocomplete="name" placeholder="Nome completo"></label>
+    <label>Telefone / WhatsApp<input required name="telefone" inputmode="tel" autocomplete="tel" placeholder="(43) 90000-0000"></label>
+    <label>Dia preferido<input required type="date" name="dia"></label>
+    <label>Horário preferido
+      <select name="hora" required>
+        <option value="">Escolha…</option>
+        <option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option>
+        <option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+      </select>
+    </label>
+    <label>Motivo da consulta<textarea name="motivo" rows="3" placeholder="Ex.: check-up, dor de cabeça, renovar receita…"></textarea></label>
+    <button class="btn btn-agendar" type="submit">Solicitar agendamento</button>
+    <div id="resumo" role="status"></div>
+  </form>
+</section>
+
+<section>
+  <h2>Onde fica</h2>
+  <p class="sub">Carlópolis, Paraná.</p>
+  <iframe title="Mapa de Carlópolis" loading="lazy" src="https://www.google.com/maps?q=Carl%C3%B3polis,+PR&output=embed"></iframe>
+</section>
+
+<footer>
+  <strong>Dr. Evandro — Clínico Geral</strong><br>
+  Carlópolis · PR · Segunda a sexta, horário comercial<br>
+  Atendimento particular com agendamento.
+</footer>
+
+<script>
+document.getElementById('form-agenda').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=new FormData(this);
+  var dia=new Date(f.get('dia')+'T12:00:00');
+  var diaTxt=dia.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+  var r=document.getElementById('resumo');
+  r.style.display='block';
+  r.textContent='✅ Pedido de agendamento pronto!\n'+f.get('nome')+' · '+f.get('telefone')+'\n'+diaTxt+' às '+f.get('hora')+(f.get('motivo')?'\nMotivo: '+f.get('motivo'):'')+'\nA confirmação será feita pela equipe do Dr. Evandro.';
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
