@@ -143,11 +143,13 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 #ms-chips button{background:#13233a;color:#5eead4;border:1px solid #22d3ee44;border-radius:999px;padding:.45rem .8rem;font-size:.78rem;cursor:pointer}
 #ms-form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid #ffffff1a}
 #ms-input{flex:1;background:#13233a;border:1px solid #ffffff2a;color:#fff;border-radius:999px;padding:.8rem 1rem;font-size:1rem;outline:none}
+#ms-privacidade{background:#0e3a5c;color:#c7d5e4;font-size:.78rem;line-height:1.5;padding:.65rem 1.2rem;border-top:1px solid #ffffff14}
 #ms-send{background:#25d366;border:0;border-radius:999px;padding:.8rem 1.1rem;font-weight:900;color:#062b16;cursor:pointer}
 </style>
 <button id="ms-assist-btn">🛡️ Tirar dúvida</button>
 <div id="ms-assist" role="dialog" aria-label="Assistente Master System">
 <header><div><b>Assistente Master System</b><span>Segurança eletrônica · responde na hora</span></div><button id="ms-assist-close" aria-label="Fechar">✕</button></header>
+<div id="ms-privacidade">🔒 Suas informações ficam neste aparelho. Perguntas que a assistente não souber responder podem ser processadas por uma IA parceira, sem seu nome ou endereço — por isso, não envie endereço, senha ou rotina da casa aqui.</div>
 <div id="ms-msgs"></div>
 <div id="ms-chips"></div>
 <form id="ms-form"><input id="ms-input" placeholder="Pergunte sobre câmeras, cerca, portão..." autocomplete="off"><button id="ms-send">Enviar</button></form>
@@ -155,7 +157,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 <script>
 const MS_KB=[{"q": "Quanto custa instalar câmeras de segurança?", "a": "O valor depende da quantidade de câmeras, dos pontos de instalação e da estrutura do imóvel. Por isso a Master System faz orçamento gratuito e sem compromisso pelo WhatsApp (41) 99146-9215: a gente avalia os pontos vulneráveis e indica só o que você realmente precisa, sem empurrar equipamento.", "k": ["custa", "custo", "preço", "preco", "valor", "orçamento", "orcamento"]}, {"q": "Consigo ver as câmeras pelo celular?", "a": "Consegue sim! Os sistemas de CFTV da Master System são configurados pra você acompanhar as imagens ao vivo pelo celular, de onde estiver, dia e noite. Dica: deixe o aplicativo sempre atualizado e use uma senha forte.", "k": ["celular", "ao vivo", "remoto", "aplicativo", "app", "ver as câmeras"]}, {"q": "Quantas câmeras minha casa precisa?", "a": "Depende do tamanho do imóvel e dos pontos vulneráveis: entradas, garagem, quintal e interior costumam ser os primeiros. Na avaliação gratuita a equipe indica a quantidade certa pra cobrir bem sem gastar à toa.", "k": ["quantas câmeras", "quantidade", "quantas preciso"]}, {"q": "As câmeras gravam à noite?", "a": "Gravam sim. As câmeras HD instaladas pela Master System têm visão noturna, então a proteção continua mesmo no escuro. Dica: uma boa iluminação externa ajuda ainda mais a imagem e inibe invasores.", "k": ["noite", "escuro", "visão noturna", "infravermelho"]}, {"q": "Por quanto tempo as imagens ficam gravadas?", "a": "Isso depende do tamanho do HD do gravador e da quantidade de câmeras. Na instalação a equipe configura o tempo de gravação ideal pro seu caso e te mostra como acessar as imagens antigas pelo celular.", "k": ["gravação", "gravadas", "quanto tempo", "hd", "armazenamento", "dias"]}, {"q": "Cerca elétrica é perigosa pra crianças e animais?", "a": "A cerca elétrica instalada dentro das normas emite pulsos de alta tensão e baixa corrente, feitos pra repelir, não pra ferir gravemente. Ela fica sobre o muro, fora do alcance, com placa de aviso. Mesmo assim, oriente as crianças a nunca encostar e mantenha galhos longe dos fios.", "k": ["cerca", "criança", "animal", "perigosa", "choque", "cachorro", "gato"]}, {"q": "A cerca elétrica funciona quando falta energia?", "a": "As centrais modernas têm bateria de reserva, então a cerca continua protegendo por um tempo mesmo sem energia da rede. Na avaliação, a equipe indica a central certa pro seu imóvel.", "k": ["falta energia", "sem energia", "bateria", "apagão", "caiu a luz"]}, {"q": "Portão eletrônico funciona sem energia?", "a": "Motores com bateria ou nobreak continuam abrindo e fechando por um tempo sem energia. E todo portão automatizado tem destravamento manual pra emergência. A Master System instala e faz manutenção de portões deslizantes, basculantes e pivotantes.", "k": ["portão sem energia", "portao", "motor", "controle remoto", "destravamento"]}, {"q": "Qual a diferença entre porteiro eletrônico e videoporteiro?", "a": "O porteiro eletrônico é só áudio: você fala com quem está na porta. O videoporteiro mostra a imagem também, então você vê e fala antes de abrir. Pra segurança, ver quem é faz toda a diferença.", "k": ["porteiro", "videoporteiro", "interfone", "interfonia"]}, {"q": "Alarme dispara sozinho, com gato ou chuva?", "a": "Pode acontecer se o sensor estiver mal posicionado ou muito sensível. Sensores modernos e bem instalados reduzem muito o alarme falso. Se o seu dispara à toa, a Master System faz diagnóstico e ajuste de sistemas já instalados.", "k": ["alarme dispara", "falso", "gato", "chuva", "sensor", "disparando"]}, {"q": "Vocês fazem manutenção de sistema instalado por outra empresa?", "a": "Fazemos sim! Câmera sem imagem, cerca disparando, portão travando ou alarme com defeito: a Master System faz diagnóstico e reparo de sistemas já instalados, mesmo que não tenha sido ela quem instalou.", "k": ["manutenção", "conserto", "outra empresa", "defeito", "quebrou", "parou"]}, {"q": "Vocês atendem fora do Sítio Cercado?", "a": "Atendemos sim. A loja fica na R. Jussara, 3154, no Sítio Cercado, mas instalação e manutenção cobrem Curitiba e a região metropolitana. Confirme sua cidade pelo WhatsApp (41) 99146-9215.", "k": ["atende", "bairro", "cidade", "região", "fora", "endereço", "onde fica"]}, {"q": "Qual o horário de atendimento?", "a": "De segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 12h. Domingo a loja fecha, mas você pode deixar sua mensagem no WhatsApp que a equipe responde no próximo horário.", "k": ["horário", "horario", "abre", "fecha", "sábado", "domingo"]}, {"q": "O orçamento é realmente gratuito?", "a": "É sim, sem compromisso. Você chama no WhatsApp, conta o que quer proteger — casa, comércio, empresa ou condomínio — e recebe a avaliação dos pontos vulneráveis e a proposta sob medida.", "k": ["gratuito", "grátis", "sem compromisso", "avaliação"]}, {"q": "Vocês vendem só o equipamento ou instalam também?", "a": "Os dois: venda, instalação e manutenção num lugar só, com instalação limpa e organizada, cabos bem passados e acabamento caprichado. A Master System trabalha com marcas reconhecidas, como Intelbras.", "k": ["vende", "instalação", "instala", "equipamento", "intelbras", "marca"]}, {"q": "Como protejo melhor minha casa além dos equipamentos?", "a": "Algumas dicas que ajudam muito: mantenha a área externa iluminada, não deixe escadas ou objetos encostados no muro, apare galhos que facilitem a subida, tranque portões laterais e evite mostrar a rotina da casa nas redes sociais. Equipamento bom + hábito bom é a combinação ideal.", "k": ["dica", "proteger", "proteção", "como me proteger", "segurança da casa"]}, {"q": "Câmera sozinha resolve ou preciso de alarme também?", "a": "Câmera registra e inibe, alarme avisa na hora. Juntos, eles se completam: o alarme detecta a invasão e a câmera mostra o que aconteceu. Na avaliação gratuita a equipe monta o conjunto certo pro seu imóvel e pro seu bolso.", "k": ["só câmera", "alarme também", "conjunto", "preciso dos dois"]}, {"q": "O que acontece se cortarem o fio da cerca ou da câmera?", "a": "Centrais de cerca e alarmes detectam corte ou curto e disparam a sirene e o aviso. Por isso a instalação bem feita, com cabos protegidos e bem passados, faz diferença — é o jeito Master System de trabalhar.", "k": ["cortarem", "fio", "cortar", "sabotagem", "romper"]}, {"q": "Vocês têm catálogo de produtos?", "a": "Temos sim! Você pode abrir o catálogo da Master System direto no WhatsApp, pelo botão 📦 Catálogo aqui da página, e já pedir o orçamento do que te interessar.", "k": ["catálogo", "catalogo", "produtos", "ver produtos"]}, {"q": "Como falo com a Master System agora?", "a": "Pelo WhatsApp (41) 99146-9215, no botão verde aqui da página. Conte o que você quer proteger e a equipe te responde no horário de atendimento: segunda a sexta, 8h–18h, sábado, 8h–12h.", "k": ["contato", "falar", "telefone", "whatsapp", "número"]}];
 const msBox=document.getElementById('ms-assist'),msMsgs=document.getElementById('ms-msgs'),msChips=document.getElementById('ms-chips');
-function msAdd(text,who){const d=document.createElement('div');d.className='ms-msg '+(who==='user'?'ms-user':'ms-bot');d.textContent=text;msMsgs.appendChild(d);msMsgs.scrollTop=msMsgs.scrollHeight;}
+const msHistorico=[];
+function msAdd(text,who){const d=document.createElement('div');d.className='ms-msg '+(who==='user'?'ms-user':'ms-bot');d.textContent=text;msMsgs.appendChild(d);msMsgs.scrollTop=msMsgs.scrollHeight;msHistorico.push({de:who==='user'?'cliente':'assistente',texto:text});return d;}
 function msNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 let msCtx={};
 try{msCtx=JSON.parse(localStorage.getItem('ms_perfil')||'{}');}catch(e){msCtx={};}
@@ -234,10 +237,47 @@ function msPergunta(){
   if(!msCtx.bairro){msUltimaPergunta='bairro';return ' Em qual bairro fica? Assim confirmo o atendimento na sua região.';}
   msUltimaPergunta='';return '';
 }
+
+// Hibrido Gemini: so quando a assistente local nao sabe. Cliente ja manda
+// anonimizado (sem nome/idade/bairro/mora/rotina); a Edge Function confere
+// de novo no servidor. Qualquer falha volta pra frase oficial local.
+const MS_FN='https://wlyckkjauczfnibmeqat.supabase.co/functions/v1/assistente-master-system';
+const MS_KEY='sb_publishable_MnuO351R9Yuoi4_OXXd3OQ_vykl7L9b';
+let msSessao='';try{msSessao=sessionStorage.getItem('ms_sessao')||'';if(!msSessao){msSessao=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('ms_sessao',msSessao);}}catch(e){msSessao='sem-sessao';}
+function msMemoriaAnonima(){
+  const m={};
+  if(msCtx.imovel)m.imovel=msCtx.imovel;
+  if(msCtx.tamanho)m.tamanho=msCtx.tamanho;
+  if(msCtx.servico)m.servico=msCtx.servico;
+  if(msCtx.jaTem)m.jaTem=true;
+  if(msCtx.problema&&/sem imagem|parou|quebrou|defeito|travando|disparando/.test(msNorm(msCtx.problema)))m.problema='equipamento com defeito';
+  return m;
+}
+function msHistoricoAnonimo(){
+  const sensivel=/moro sozinh|meu nome|me chamo|\d{1,3}\s*anos|bairro|rua\s+[^,]+,?\s*\d+|casa vazia|ninguém em casa|ninguem em casa/i;
+  return msHistorico.slice(-7,-1).filter(m=>!sensivel.test(m.texto)&&!(msCtx.nome&&m.texto.includes(msCtx.nome))&&!(msCtx.bairro&&m.texto.includes(msCtx.bairro))).slice(-6);
+}
+async function msGemini(q){
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
+  try{
+    const r=await fetch(MS_FN,{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','apikey':MS_KEY},body:JSON.stringify({pergunta:q,historico:msHistoricoAnonimo(),memoria:msMemoriaAnonima(),sessao:msSessao})});
+    if(!r.ok)return null;
+    const d=await r.json();
+    return d&&d.fonte==='gemini'&&d.resposta?d.resposta:null;
+  }catch(e){return null;}finally{clearTimeout(timer);}
+}
 function msAsk(q){
   msAdd(q,'user');
-  setTimeout(()=>{
+  setTimeout(async ()=>{
     let resp=msAnswer(q);
+    const naoSoube=/passar para a nossa equipe/.test(resp)&&!/parcel|garantia|desconto|promoção|promocao/.test(msNorm(q));
+    if(naoSoube){
+      const digitando=msAdd('Deixa eu conferir aqui pra você… 🛡️','bot');
+      const viaGemini=await msGemini(q);
+      digitando.remove();msHistorico.pop();
+      msAdd(viaGemini||resp,'bot');
+      return;
+    }
     if(!/passar para a nossa equipe|190|prazer/.test(resp)){
       const extra=msPergunta();
       if(extra){resp+=extra;msCtx.perguntou=(msCtx.perguntou||0)+1;msSalvar();}
