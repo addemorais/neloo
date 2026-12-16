@@ -149,7 +149,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 <button id="ms-assist-btn">🛡️ Tirar dúvida</button>
 <div id="ms-assist" role="dialog" aria-label="Assistente Master System">
 <header><div><b>Assistente Master System</b><span>Segurança eletrônica · responde na hora</span></div><button id="ms-assist-close" aria-label="Fechar">✕</button></header>
-<div id="ms-privacidade">🔒 Suas informações ficam neste aparelho. Perguntas que a assistente não souber responder podem ser processadas por uma IA parceira, sem seu nome ou endereço — por isso, não envie endereço, senha ou rotina da casa aqui.</div>
+<div id="ms-privacidade">🔒 Suas informações ficam neste aparelho. Mesmo assim, não envie endereço, senha ou rotina da casa aqui.</div>
 <div id="ms-msgs"></div>
 <div id="ms-chips"></div>
 <form id="ms-form"><input id="ms-input" placeholder="Pergunte sobre câmeras, cerca, portão..." autocomplete="off"><button id="ms-send">Enviar</button></form>
@@ -242,34 +242,6 @@ function msPergunta(){
   msUltimaPergunta='';return '';
 }
 
-// Hibrido Gemini: so quando a assistente local nao sabe. Cliente ja manda
-// anonimizado (sem nome/idade/bairro/mora/rotina); a Edge Function confere
-// de novo no servidor. Qualquer falha volta pra frase oficial local.
-const MS_FN='https://wlyckkjauczfnibmeqat.supabase.co/functions/v1/assistente-master-system';
-const MS_KEY='sb_publishable_MnuO351R9Yuoi4_OXXd3OQ_vykl7L9b';
-let msSessao='';try{msSessao=sessionStorage.getItem('ms_sessao')||'';if(!msSessao){msSessao=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('ms_sessao',msSessao);}}catch(e){msSessao='sem-sessao';}
-function msMemoriaAnonima(){
-  const m={};
-  if(msCtx.imovel)m.imovel=msCtx.imovel;
-  if(msCtx.tamanho)m.tamanho=msCtx.tamanho;
-  if(msCtx.servico)m.servico=msCtx.servico;
-  if(msCtx.jaTem)m.jaTem=true;
-  if(msCtx.problema&&/sem imagem|parou|quebrou|defeito|travando|disparando/.test(msNorm(msCtx.problema)))m.problema='equipamento com defeito';
-  return m;
-}
-function msHistoricoAnonimo(){
-  const sensivel=/moro sozinh|meu nome|me chamo|\d{1,3}\s*anos|bairro|rua\s+[^,]+,?\s*\d+|casa vazia|ninguém em casa|ninguem em casa/i;
-  return msHistorico.slice(-7,-1).filter(m=>!sensivel.test(m.texto)&&!(msCtx.nome&&m.texto.includes(msCtx.nome))&&!(msCtx.bairro&&m.texto.includes(msCtx.bairro))).slice(-6);
-}
-async function msGemini(q){
-  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
-  try{
-    const r=await fetch(MS_FN,{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','apikey':MS_KEY},body:JSON.stringify({pergunta:q,historico:msHistoricoAnonimo(),memoria:msMemoriaAnonima(),sessao:msSessao})});
-    if(!r.ok)return null;
-    const d=await r.json();
-    return d&&d.fonte==='gemini'&&d.resposta?d.resposta:null;
-  }catch(e){return null;}finally{clearTimeout(timer);}
-}
 let msOcupada=false,msUltimaPerguntaNorm='',msUltimaPerguntaEm=0,msAvisouRepetida=false;
 function msTravar(v){
   msOcupada=v;
@@ -288,18 +260,9 @@ function msAsk(q){
   msUltimaPerguntaNorm=norm;msUltimaPerguntaEm=agora;msAvisouRepetida=false;
   msTravar(true);
   msAdd(q,'user');
-  setTimeout(async ()=>{
+  setTimeout(()=>{
     try{
-      const nq=msNorm(q);
-      const localDireto=/parcel|garantia|desconto|promoção|promocao|invasão acontecendo|invadindo|assalto agora|emergência|emergencia|esquece|apaga.*(dados|perfil|memoria|memória)|^(oi|ola|bom dia|boa tarde|boa noite|obrigad|valeu|tchau)\b/.test(nq);
-      msLearn(q);
-      if(!localDireto){
-        const digitando=msAdd('Deixa eu conferir aqui pra você… 🛡️','bot');
-        const viaGemini=await msGemini(q);
-        if(digitando){digitando.remove();msHistorico.pop();msUltimaRespostaBot='';}
-        if(viaGemini){msAdd(viaGemini,'bot');return;}
-      }
-      let resp=msAnswer(q,true);
+      let resp=msAnswer(q);
       if(!/passar para a nossa equipe|190|prazer/.test(resp)){
         const extra=msPergunta();
         if(extra){resp+=extra;msCtx.perguntou=(msCtx.perguntou||0)+1;msSalvar();}
