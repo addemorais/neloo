@@ -202,8 +202,10 @@ function msContexto(){
   if(msCtx.servico)partes.push(msCtx.servico);
   return partes.join(', ');
 }
-function msAnswer(q){
-  msLearn(q);
+let msNaoSoube=false;
+function msAnswer(q,skipLearn){
+  msNaoSoube=false;
+  if(!skipLearn)msLearn(q);
   const n=msNorm(q);let best=null,score=0;
   for(const item of MS_KB){let s=0;for(const k of item.k){if(n.includes(msNorm(k)))s+=k.length;}if(s>score){score=s;best=item;}}
   const nome=msCtx.nome?msCtx.nome+', ':'';
@@ -226,6 +228,7 @@ function msAnswer(q){
     const ctx=msContexto();
     return 'Imagina, foi um prazer'+(msCtx.nome?', '+msCtx.nome:'')+'! '+(ctx?'Você já me contou ('+ctx+'), então não precisa repetir tudo: é só chamar no WhatsApp (41) 99146-9215 que a equipe continua daí, com orçamento gratuito e sem compromisso. ':'Se quiser um orçamento gratuito e sem compromisso, é só chamar no WhatsApp (41) 99146-9215. ')+'Fica seguro aí! 🛡️';
   }
+  msNaoSoube=true;
   if(msCtx.tamanho||msCtx.imovel)
     return 'Entendi'+(msCtx.nome?', '+msCtx.nome:'')+' — anotei aqui: '+msContexto()+'. Com isso em mente, a avaliação gratuita fica bem mais certeira. Quer que eu te passe o WhatsApp da equipe pra montar a proposta sob medida? É o (41) 99146-9215. 🙂';
   return 'Sua dúvida é muito importante, vou passar para a nossa equipe, e assim que puder estaremos respondendo. Se quiser adiantar, chama a gente no WhatsApp (41) 99146-9215. 🙂';
@@ -287,15 +290,16 @@ function msAsk(q){
   msAdd(q,'user');
   setTimeout(async ()=>{
     try{
-      let resp=msAnswer(q);
-      const naoSoube=/passar para a nossa equipe/.test(resp)&&!/parcel|garantia|desconto|promoção|promocao/.test(msNorm(q));
-      if(naoSoube){
+      const nq=msNorm(q);
+      const localDireto=/parcel|garantia|desconto|promoção|promocao|invasão acontecendo|invadindo|assalto agora|emergência|emergencia|esquece|apaga.*(dados|perfil|memoria|memória)|^(oi|ola|bom dia|boa tarde|boa noite|obrigad|valeu|tchau)\b/.test(nq);
+      msLearn(q);
+      if(!localDireto){
         const digitando=msAdd('Deixa eu conferir aqui pra você… 🛡️','bot');
         const viaGemini=await msGemini(q);
         if(digitando){digitando.remove();msHistorico.pop();msUltimaRespostaBot='';}
-        msAdd(viaGemini||resp,'bot');
-        return;
+        if(viaGemini){msAdd(viaGemini,'bot');return;}
       }
+      let resp=msAnswer(q,true);
       if(!/passar para a nossa equipe|190|prazer/.test(resp)){
         const extra=msPergunta();
         if(extra){resp+=extra;msCtx.perguntou=(msCtx.perguntou||0)+1;msSalvar();}
