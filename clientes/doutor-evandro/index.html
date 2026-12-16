@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dr. Evandro — Clínico Geral em Carlópolis</title>
-<meta name="description" content="Dr. Evandro, médico generalista formado em 2013. Atendimento particular em Carlópolis, de segunda a sexta em horário comercial.">
+<meta name="description" content="Dr. Evandro, médico generalista formado em 2013 pela Universidade Federal do Paraná (UFPR). Atendimento particular em Carlópolis e região, de segunda a sexta em horário comercial.">
 <style>
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#12312e;background:#f4faf8}
@@ -34,6 +34,15 @@ input,select,textarea{font:inherit;padding:.85rem 1rem;border:1.5px solid #cfe3d
 iframe{width:100%;height:320px;border:0;border-radius:1.4rem}
 footer{background:#0b3d36;color:#bfe3da;padding:2rem 1.2rem;text-align:center;line-height:1.7}
 footer strong{color:#fff}
+
+.marquee{overflow:hidden;background:#0b3d36;color:#7ef0d4;padding:.65rem 0;font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;white-space:nowrap}
+.marquee div{display:inline-block;animation:rola 22s linear infinite}
+@keyframes rola{to{transform:translateX(-50%)}}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(11,61,54,.16)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+.hero h1{animation:sobe .8s ease both}.hero p{animation:sobe .8s .15s ease both}.cta{animation:sobe .8s .3s ease both}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -45,16 +54,17 @@ footer strong{color:#fff}
 <div class="hero">
   <span class="tag">Clínico Geral · Carlópolis</span>
   <h1>Cuidado médico com atenção de verdade.</h1>
-  <p>Dr. Evandro, médico generalista formado em 2013, atende consultas particulares em Carlópolis, de segunda a sexta, em horário comercial.</p>
+  <p>Dr. Evandro, médico generalista formado em 2013 pela Universidade Federal do Paraná (UFPR), atende consultas particulares em Carlópolis e região, de segunda a sexta, em horário comercial.</p>
   <div class="cta">
     <a class="btn btn-main" href="#agenda">📅 Agendar consulta</a>
     <a class="btn btn-ghost" href="#atendimento">Como funciona</a>
   </div>
 </div>
+<div class="marquee"><div>Clínica geral ✦ Prevenção ✦ Check-up ✦ Carlópolis e região ✦ UFPR 2013 ✦ Atendimento particular ✦ Clínica geral ✦ Prevenção ✦ Check-up ✦ Carlópolis e região ✦ UFPR 2013 ✦ Atendimento particular ✦&nbsp;</div></div>
 
-<section id="sobre">
+<section id="sobre" class="reveal">
   <h2>Sobre o Dr. Evandro</h2>
-  <p class="sub">Médico generalista formado em 2013, com atendimento particular voltado para prevenção, diagnóstico e acompanhamento da saúde de adultos e da família.</p>
+  <p class="sub">Médico generalista formado em 2013 pela Universidade Federal do Paraná (UFPR), com atendimento particular voltado para prevenção, diagnóstico e acompanhamento da saúde de adultos e da família.</p>
   <div class="cards">
     <div class="card"><div class="ic">🩺</div><h3>Clínica geral</h3><p>Consultas, avaliação de sintomas e acompanhamento contínuo.</p></div>
     <div class="card"><div class="ic">🛡️</div><h3>Prevenção</h3><p>Check-up, controle de pressão, diabetes e hábitos saudáveis.</p></div>
@@ -63,17 +73,17 @@ footer strong{color:#fff}
   </div>
 </section>
 
-<section id="atendimento">
+<section id="atendimento" class="reveal">
   <h2>Atendimento</h2>
   <p class="sub">Informações para você se programar.</p>
   <div class="info">
-    <div class="card">📍 Local<strong>Carlópolis — PR</strong><p>Atendimento presencial no município.</p></div>
+    <div class="card">📍 Local<strong>Carlópolis e região</strong><p>Atendimento presencial em Carlópolis e cidades vizinhas.</p></div>
     <div class="card">🕘 Horário<strong>Segunda a sexta</strong><p>Horário comercial, com agendamento.</p></div>
     <div class="card">💳 Forma de atendimento<strong>Particular</strong><p>Consulte valores e formas de pagamento ao agendar.</p></div>
   </div>
 </section>
 
-<section id="agenda">
+<section id="agenda" class="reveal">
   <h2>Agenda</h2>
   <p class="sub">Preencha seus dados e escolha o melhor dia e horário. Ao enviar, o resumo do pedido fica pronto para confirmar.</p>
   <form id="form-agenda">
@@ -101,7 +111,7 @@ footer strong{color:#fff}
 
 <footer>
   <strong>Dr. Evandro — Clínico Geral</strong><br>
-  Carlópolis · PR · Segunda a sexta, horário comercial<br>
+  Carlópolis e região · PR · Segunda a sexta, horário comercial<br>
   Atendimento particular com agendamento.
 </footer>
 
@@ -116,6 +126,9 @@ document.getElementById('form-agenda').addEventListener('submit',function(e){
   r.textContent='✅ Pedido de agendamento pronto!\n'+f.get('nome')+' · '+f.get('telefone')+'\n'+diaTxt+' às '+f.get('hora')+(f.get('motivo')?'\nMotivo: '+f.get('motivo'):'')+'\nA confirmação será feita pela equipe do Dr. Evandro.';
   r.scrollIntoView({behavior:'smooth',block:'center'});
 });
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
 </body>
 </html>
