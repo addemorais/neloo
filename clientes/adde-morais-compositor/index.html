@@ -229,7 +229,9 @@
   .ouca-sec .kicker{color:var(--gold-2)}
   .ouca-sec h2 em{color:var(--gold-2)}
   .ouca-sec .lead{color:#cfc6b2}
-  .feat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:30px}
+  .feat-day{margin:28px 0 0; color:var(--gold-2); font-weight:700; font-size:.98rem}
+  .feat-day span{color:#cfc6b2; font-weight:500}
+  .feat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:14px}
   .feat-card{position:relative; border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#2e2a25; cursor:pointer; text-align:left; padding:0; color:#faf7f0; font:inherit}
   .feat-card img{width:100%; aspect-ratio:1/1; object-fit:cover}
   .feat-info{padding:14px 16px 16px}
@@ -471,7 +473,8 @@
         <h2>Ouça <em>agora</em></h2>
         <p class="lead">O catálogo inteiro mora aqui: <strong style="color:#fff"><span data-track-count>150</span> faixas</strong> pra tocar sem sair da página — quase todas com a letra completa pra ler, e a frase certa acendendo na hora em que é cantada. A música continua tocando enquanto você rola o site.</p>
       </div>
-      <div class="feat-grid" id="featGrid" aria-label="Músicas em destaque"></div>
+      <p class="feat-day" id="featDay">Destaques de hoje</p>
+      <div class="feat-grid" id="featGrid" aria-label="Músicas em destaque hoje"></div>
       <div class="toolbar">
         <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Buscar música, faceta ou gênero…" aria-label="Buscar música, faceta ou gênero"></label>
         <span class="count-label" id="countLabel"></span>
@@ -880,21 +883,131 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }).join('');
   }
 
+  /* ---------- giro diário dos destaques ----------
+     Os 4 da vitrine trocam à meia-noite de Brasília (America/Sao_Paulo),
+     girando pelo catálogo inteiro: a escolha depende só da data, então todo
+     visitante vê os mesmos 4 no mesmo dia — sem servidor e sem sorteio por
+     visita. A ordem do giro espalha o gênero dominante (hoje "Autoral", mais
+     da metade do catálogo) e mistura facetas/gêneros nos demais lugares, pra
+     vitrine nunca ficar de um gênero só. Cada faixa entra na vitrine uma vez
+     a cada volta completa (catálogo ÷ 4 dias). */
+  function spParts(date){
+    try{
+      var parts = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
+      var o = {};
+      parts.forEach(function(p){ o[p.type] = +p.value; });
+      if(o.year && o.month && o.day) return o;
+    }catch(e){}
+    return {year:date.getFullYear(), month:date.getMonth()+1, day:date.getDate(), hour:date.getHours(), minute:date.getMinutes(), second:date.getSeconds()};
+  }
+  function spDayNumber(date){
+    var p = spParts(date || new Date());
+    return Math.round(Date.UTC(p.year, p.month-1, p.day)/86400000);
+  }
+  function featHash(str){
+    var h = 0, s = String(str||'');
+    for(var i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 1000003;
+    return h/1000003;
+  }
+  var featOrderCache = {key:'', order:[]};
+  function featuredOrder(){
+    var key = TRACKS.map(function(t){ return t.id; }).join('|');
+    if(featOrderCache.key === key) return featOrderCache.order;
+    var n = TRACKS.length, order = new Array(n), i, pos;
+    if(!n){ featOrderCache = {key:key, order:order}; return order; }
+    /* gênero dominante: posições espalhadas por igual (Bresenham) */
+    var genreCount = {};
+    TRACKS.forEach(function(t){ genreCount[t.g] = (genreCount[t.g]||0)+1; });
+    var dom = Object.keys(genreCount).sort(function(a,b){
+      return genreCount[b]-genreCount[a] || (a<b?-1:1);
+    })[0];
+    var domCount = genreCount[dom], shift = Math.floor(n/2), domPos = [];
+    for(pos=0; pos<n; pos++){
+      if(Math.floor((pos+1)*domCount/n) > Math.floor(pos*domCount/n)) domPos.push((pos+shift)%n);
+    }
+    domPos.sort(function(a,b){ return a-b; });
+    /* fila do gênero dominante: facetas minoritárias espalhadas entre as demais */
+    var domByArtist = {};
+    TRACKS.forEach(function(t,i){ if(t.g===dom){ (domByArtist[t.a] = domByArtist[t.a]||[]).push(i); } });
+    var domQueue = [], domKeys = {};
+    Object.keys(domByArtist).sort(function(a,b){
+      return domByArtist[b].length-domByArtist[a].length || (a<b?-1:1);
+    }).forEach(function(artist, rank){
+      var idxs = domByArtist[artist].slice().sort(function(a,b){
+        return featHash(TRACKS[a].id)-featHash(TRACKS[b].id) || (TRACKS[a].id<TRACKS[b].id?-1:1);
+      });
+      var phase = (rank*0.6180339887)%1;
+      idxs.forEach(function(idx,j){ domKeys[idx] = (j+phase)*domCount/idxs.length; domQueue.push(idx); });
+    });
+    domQueue.sort(function(a,b){ return domKeys[a]-domKeys[b] || (TRACKS[a].id<TRACKS[b].id?-1:1); });
+    domPos.forEach(function(p,j){ order[p] = domQueue[j]; });
+    /* demais lugares: preenche misturando gênero e faceta, sem repetir título perto */
+    var rest = [], restPos = [], restGenre = {}, restArtist = {};
+    TRACKS.forEach(function(t,i){
+      if(t.g!==dom){ rest.push(i); restGenre[t.g]=(restGenre[t.g]||0)+1; restArtist[t.a]=(restArtist[t.a]||0)+1; }
+    });
+    for(pos=0; pos<n; pos++) if(order[pos]===undefined) restPos.push(pos);
+    var placedGenre = {}, placedArtist = {}, remaining = rest.slice();
+    restPos.forEach(function(p,k){
+      var prev = order[(p-1+n)%n], next = order[(p+1)%n], prev2 = order[(p-2+n)%n];
+      var recentTitles = {};
+      for(var q=Math.max(0,p-6); q<p; q++) if(order[q]!==undefined) recentTitles[norm(TRACKS[order[q]].t)] = 1;
+      var best = -1, bestScore = -Infinity;
+      remaining.forEach(function(idx){
+        var t = TRACKS[idx];
+        var score = 3*((k+1)*restGenre[t.g]/rest.length - (placedGenre[t.g]||0))
+                  + 1.5*((k+1)*restArtist[t.a]/rest.length - (placedArtist[t.a]||0))
+                  + featHash(t.id)*0.01;
+        if(prev2!==undefined && TRACKS[prev2].g===t.g) score -= 2;
+        if(prev!==undefined && TRACKS[prev].a===t.a) score -= 1.2;
+        if(next!==undefined && TRACKS[next].a===t.a) score -= 1.2;
+        if(recentTitles[norm(t.t)]) score -= 4;
+        if(next!==undefined && norm(TRACKS[next].t)===norm(t.t)) score -= 4;
+        if(score>bestScore || (score===bestScore && best>=0 && t.id<TRACKS[best].id)){ bestScore = score; best = idx; }
+      });
+      order[p] = best;
+      remaining.splice(remaining.indexOf(best),1);
+      placedGenre[TRACKS[best].g] = (placedGenre[TRACKS[best].g]||0)+1;
+      placedArtist[TRACKS[best].a] = (placedArtist[TRACKS[best].a]||0)+1;
+    });
+    featOrderCache = {key:key, order:order};
+    return order;
+  }
+  var featDayShown = null, featTimer = null;
   function renderFeatured(){
-    var picks = ['distancia certa','alianca e travesseiro','aprendi a chorar','romance da maldade'];
+    var n = TRACKS.length;
+    if(!n){ $('featGrid').innerHTML = ''; return; }
+    var day = spDayNumber();
+    featDayShown = day;
+    var order = featuredOrder();
+    var start = ((day*4)%n + n)%n;
     var html = '';
-    picks.forEach(function(p){
-      var i = TRACKS.findIndex(function(t){ return norm(t.t).indexOf(p)>=0; });
-      if(i<0) return;
-      var t = TRACKS[i];
+    for(var k=0; k<Math.min(4,n); k++){
+      var i = order[(start+k)%n], t = TRACKS[i];
       html += '<button type="button" class="feat-card" data-play="'+i+'" aria-label="Tocar '+esc(cleanTitle(t.t))+'">'
         + '<img src="'+esc(t.c)+'" alt="Capa de '+esc(cleanTitle(t.t))+'" loading="lazy">'
         + '<span class="feat-play" data-feat-icon="'+i+'">'+(isPlaying(i)?'⏸':'▶')+'</span>'
         + '<span class="feat-info"><strong>'+esc(cleanTitle(t.t))+'</strong><span>'+esc(t.a)+' · '+esc(t.g)+'</span></span>'
         + '</button>';
-    });
+    }
     $('featGrid').innerHTML = html;
+    try{
+      var label = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'numeric',month:'long'}).format(new Date());
+      $('featDay').innerHTML = 'Destaques de hoje <span>· '+esc(label)+' · troca à meia-noite de Brasília</span>';
+    }catch(e){ $('featDay').textContent = 'Destaques de hoje'; }
+    scheduleFeaturedRollover();
   }
+  function scheduleFeaturedRollover(){
+    if(featTimer) clearTimeout(featTimer);
+    var p = spParts(new Date());
+    var secsLeft = 86400 - ((p.hour||0)*3600 + (p.minute||0)*60 + (p.second||0));
+    featTimer = setTimeout(function(){
+      if(spDayNumber() !== featDayShown) renderFeatured(); else scheduleFeaturedRollover();
+    }, secsLeft*1000 + 1000);
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden && featDayShown!==null && spDayNumber()!==featDayShown) renderFeatured();
+  });
 
   function renderList(){
     computeFiltered();
