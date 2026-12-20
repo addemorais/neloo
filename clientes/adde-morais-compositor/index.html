@@ -985,6 +985,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   var CHAMADAS_INTERVALO = ['20-contribuir-botao','24-poeta-historias-humanas','21-contribuir-agradecimento','25-cada-musica-historia','22-ineditas-whatsapp','26-bom-dia-boa-tarde','23-instagram-interprete','27-ama-sofre-vence','28-compartilhe-estacao','29-direto-curitiba','30-segue-instagram','31-aumenta-volume','32-obrigado-companhia'];
   var stationMode = false, stationCount = 0, stationIntervalIdx = 0, stationLastArtist = '';
   var chamadaAudio = null, chamadaFila = [], chamadaAtiva = false, chamadaSkip = null, chamadaPausada = false;
+  var stationSession = 0, chamadaDepois = null;
   function chamadaDoArtista(a){
     var n = norm(a||'').trim().replace(/\s+/g,' ');
     if(CHAMADA_ARTISTA[n]) return CHAMADA_ARTISTA[n];
@@ -1006,25 +1007,28 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       var timer = setTimeout(finish, (c[2]-c[1]+5)*1000);
       chamadaSkip = finish;
       a.addEventListener('timeupdate', onT);
-      function start(){ try{ a.currentTime = c[1]; }catch(e){} a.play().catch(finish); }
+      function start(){ if(done) return; try{ a.currentTime = c[1]; }catch(e){} a.play().catch(finish); }
       if(a.readyState >= 1) start(); else a.addEventListener('loadedmetadata', start, {once:true});
     });
   }
   function processarChamadas(depois){
-    if(chamadaAtiva){ chamadaFila.push(depois); return; }
+    var sess = stationSession;
+    if(chamadaAtiva){ chamadaDepois = depois; return; }
     chamadaAtiva = true;
     (function next(){
+      if(sess !== stationSession) return;
       var id = chamadaFila.shift();
       if(!id || !stationMode){
         chamadaAtiva = false; $('estacaoSkip').hidden = true;
-        if(stationMode && depois) depois();
+        var cb = chamadaDepois || depois; chamadaDepois = null;
+        if(stationMode && cb) cb();
         return;
       }
       tocarTrecho(id).then(next);
     })();
   }
   function playTrack(i){
-    if(i===current && !chamadaAtiva){ togglePlay(); return; }
+    if(i===current && !stationMode && !chamadaAtiva){ togglePlay(); return; }
     if(!stationMode){ startTrack(i); return; }
     var t = TRACKS[i]; if(!t) return;
     audio.pause();
@@ -1036,7 +1040,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     stationLastArtist = t.a || '';
     chamadaFila = chamadaFila.concat(ids);
     $('estacaoNow').textContent = '📻 No ar: ' + cleanTitle(t.t) + ' — ' + t.a;
-    processarChamadas(function(){ if(stationMode) startTrack(i); });
+    processarChamadas(function(){ if(stationMode) startTrack(i, true); });
   }
   function aplicarModoEstacao(){
     document.body.classList.toggle('station-on', stationMode);
@@ -1051,6 +1055,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   }
   function sintonizar(){
     stationMode = !stationMode;
+    stationSession++;
     aplicarModoEstacao();
     var btn = $('estacaoBtn'), card = $('estacaoCard');
     if(stationMode){
@@ -1062,14 +1067,23 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       processarChamadas(function(){ if(stationMode) playTrack(start); });
     } else {
       btn.textContent = '📻 Sintonizar a estação'; card.classList.remove('live');
-      chamadaFila = []; if(chamadaSkip) chamadaSkip();
+      chamadaFila = []; chamadaDepois = null; chamadaAtiva = false;
+      if(chamadaSkip) chamadaSkip();
+      if(chamadaAudio) chamadaAudio.pause();
+      audio.pause();
       $('estacaoNow').textContent = 'Fora do ar — toque em sintonizar.';
       $('estacaoSkip').hidden = true;
     }
   }
 
-  function startTrack(i){
-    if(i===current){ togglePlay(); return; }
+  function startTrack(i, force){
+    if(i===current){
+      if(!force){ togglePlay(); return; }
+      if(audio.ended){ try{ audio.currentTime = 0; }catch(e){} }
+      audio.play().catch(function(){});
+      refreshPlayIcons();
+      return;
+    }
     current = i;
     var t = TRACKS[i];
     computeFiltered();
