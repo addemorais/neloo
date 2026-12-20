@@ -353,6 +353,11 @@
   .line-tools{display:flex; gap:5px}
   .tool-btn{width:42px; height:46px; border-radius:12px; border:1px solid rgba(250,247,240,.22); background:none; color:#e9e0cf; font-size:.95rem; cursor:pointer}
   .tool-btn:hover{border-color:var(--gold-2); color:var(--gold-2)}
+  .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .meta-grid label{font-size:.88rem;color:#cfc6b2;font-weight:600;display:grid;gap:6px}
+  .meta-grid .meta-wide{grid-column:1/-1}
+  .meta-grid textarea.admin-in{min-height:74px}
+  @media (max-width:640px){.meta-grid{grid-template-columns:1fr}}
   .cover-edit{display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:start}
   .cover-edit img{width:150px; height:150px; object-fit:cover; border-radius:16px; border:1px solid rgba(255,255,255,.15)}
   .cover-fields{display:grid; gap:10px}
@@ -769,7 +774,7 @@
     <div class="admin-head"><div><h3>Modo compositor</h3><p>Só neste aparelho — o visitante não vê nada disso.</p></div>
       <button class="lyric-close" id="unlockClose" type="button" aria-label="Fechar" style="margin-left:auto">✕</button></div>
     <div class="admin-body">
-      <p class="admin-note" style="margin:0">Aqui você edita letras, troca capas e cria coleções. Tudo fica guardado <strong style="color:#fff">neste computador</strong>, como rascunho seu: quem visita o site continua vendo a versão publicada. Pra publicar uma correção de verdade, baixe o pacote no editor e mande pro Muse aplicar no streaming.</p>
+      <p class="admin-note" style="margin:0">Aqui você edita a faixa inteira: título, intérprete, gênero, detalhes, letra e capa — e cria coleções. Tudo fica guardado <strong style="color:#fff">neste computador</strong>, como rascunho seu: quem visita o site continua vendo a versão publicada. Pra publicar uma correção de verdade, baixe o pacote no editor e mande pro Muse aplicar no streaming.</p>
       <label id="pinRow" hidden style="display:grid;gap:6px;font-weight:600;color:#cfc6b2">Sua senha deste aparelho
         <input class="admin-in" id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Digite a senha"></label>
       <label id="newPinRow" style="display:grid;gap:6px;font-weight:600;color:#cfc6b2">Crie a senha deste aparelho
@@ -849,18 +854,18 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   var pendingSeek = null;
   /* modo compositor: rascunhos só neste aparelho */
   var STORE_KEY = 'adde-modo-compositor-v1';
-  var store = {unlocked:false, pinHash:'', lyrics:{}, covers:{}, collections:[], posts:{}};
+  var store = {unlocked:false, pinHash:'', lyrics:{}, covers:{}, details:{}, collections:[], posts:{}};
   try{ var rawStore = localStorage.getItem(STORE_KEY); if(rawStore){ var parsed = JSON.parse(rawStore); if(parsed && typeof parsed==='object') store = Object.assign(store, parsed); } }catch(e){}
-  store.lyrics = store.lyrics||{}; store.covers = store.covers||{}; store.collections = store.collections||[]; store.posts = store.posts||{};
+  store.lyrics = store.lyrics||{}; store.covers = store.covers||{}; store.details = store.details||{}; store.collections = store.collections||[]; store.posts = store.posts||{};
   var composerMode = !!store.unlocked;
-  var ORIG = {}; /* id -> {c,s,l} versão publicada */
+  var ORIG = {}; /* id -> {t,a,g,c,s,l} versão publicada */
   var editTrack = -1;
   function saveStore(){
     try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); return true; }
     catch(e){ return false; }
   }
   function captureOriginals(){
-    TRACKS.forEach(function(t){ if(!ORIG[t.id]) ORIG[t.id] = {c:t.c, s:t.s?JSON.parse(JSON.stringify(t.s)):[], l:t.l||''}; });
+    TRACKS.forEach(function(t){ if(!ORIG[t.id]) ORIG[t.id] = {t:t.t, a:t.a, g:t.g, c:t.c, s:t.s?JSON.parse(JSON.stringify(t.s)):[], l:t.l||''}; });
   }
   function applyOverlays(){
     captureOriginals();
@@ -871,10 +876,14 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       else { t.s = JSON.parse(JSON.stringify(o.s)); t.l = o.l; }
       var cv = store.covers[t.id];
       t.c = cv && cv.src ? cv.src : o.c;
+      var md = store.details[t.id];
+      t.t = md && md.titulo ? md.titulo : o.t;
+      t.a = md && md.artista ? md.artista : o.a;
+      t.g = md && md.genero ? md.genero : o.g;
     });
   }
-  function hasDraft(t){ return !!(store.lyrics[t.id] || store.covers[t.id]); }
-  function draftCount(){ var ids={}; Object.keys(store.lyrics).forEach(function(k){ids[k]=1;}); Object.keys(store.covers).forEach(function(k){ids[k]=1;}); return Object.keys(ids).length; }
+  function hasDraft(t){ return !!(store.lyrics[t.id] || store.covers[t.id] || store.details[t.id]); }
+  function draftCount(){ var ids={}; Object.keys(store.lyrics).forEach(function(k){ids[k]=1;}); Object.keys(store.covers).forEach(function(k){ids[k]=1;}); Object.keys(store.details).forEach(function(k){ids[k]=1;}); return Object.keys(ids).length; }
 
   var CHIPS = [
     {label:'Todas', kind:'all', value:''},
@@ -955,7 +964,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
           + '<div class="track-main"><strong>'+esc(cleanTitle(t.t))+(composerMode&&hasDraft(t)?'<span class="draft-dot" title="Tem rascunho seu neste aparelho"></span>':'')+' <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></strong>'
           + '<span>'+esc(t.a)+'</span></div>'
           + '<span class="track-genre">'+esc(t.g)+'</span>'
-          + '<div class="track-btns">'+(composerMode?'<button type="button" class="edit-btn" data-edit="'+i+'" aria-label="Editar '+esc(cleanTitle(t.t))+'" title="Editar letra, capa e coleções">✎</button>':'')+'<button type="button" class="letra-btn" data-letra="'+i+'">Letra</button>'
+          + '<div class="track-btns">'+(composerMode?'<button type="button" class="edit-btn" data-edit="'+i+'" aria-label="Editar '+esc(cleanTitle(t.t))+'" title="Editar título, intérprete, gênero, letra e capa">✎</button>':'')+'<button type="button" class="letra-btn" data-letra="'+i+'">Letra</button>'
           + '<button type="button" class="play-btn" data-play="'+i+'" aria-label="Tocar '+esc(cleanTitle(t.t))+'">'+(isPlaying(i)?'⏸':'▶')+'</button></div>'
           + '</article>';
       }).join('');
@@ -1334,7 +1343,12 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   }
   function refreshSite(){
     applyOverlays(); renderChips(); renderFeatured(); renderList(); updateComposerUI();
-    if(current>=0 && TRACKS[current]){ $('pCover').src = TRACKS[current].c; }
+    if(current>=0 && TRACKS[current]){ var ct = TRACKS[current];
+      $('pCover').src = ct.c; $('pTitle').textContent = cleanTitle(ct.t); $('pArtist').textContent = ct.a+' · '+ct.g; }
+    if(lyricTrack>=0 && TRACKS[lyricTrack] && $('lyricOverlay').classList.contains('open')){
+      var lt = TRACKS[lyricTrack];
+      $('lTitle').textContent = cleanTitle(lt.t);
+      $('lArtist').textContent = lt.a+' · '+lt.g+' · composição de Adde Morais'; }
   }
   function closeAdmin(){
     ['unlockOverlay','editorOverlay','managerOverlay'].forEach(function(id){ $(id).classList.remove('open'); });
@@ -1416,6 +1430,15 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }
     return store.lyrics[t.id];
   }
+  function ensureDetailDraft(t){
+    captureOriginals();
+    var o = ORIG[t.id] || {t:t.t, a:t.a, g:t.g};
+    if(!store.details[t.id]){
+      store.details[t.id] = {titulo:o.t, artista:o.a, genero:o.g, observacao:'',
+        original:{titulo:o.t, artista:o.a, genero:o.g}, updatedAt:new Date().toISOString()};
+    }
+    return store.details[t.id];
+  }
   function openEditor(i){
     if(!composerMode || i<0 || !TRACKS[i]) return;
     editTrack = i;
@@ -1448,6 +1471,23 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var draft = store.lyrics[t.id];
     var synced = draft ? (draft.s&&draft.s.length) : (t.s&&t.s.length);
     var html = '';
+    var md = store.details[t.id];
+    var artists = [], genres = [];
+    TRACKS.forEach(function(x){
+      var oa = ORIG[x.id] ? ORIG[x.id].a : x.a, og = ORIG[x.id] ? ORIG[x.id].g : x.g;
+      if(oa && artists.indexOf(oa)<0) artists.push(oa);
+      if(og && genres.indexOf(og)<0) genres.push(og);
+    });
+    html += '<h4>Dados da faixa</h4>'
+      + '<p class="admin-note">Título, intérprete, gênero e detalhes — do seu jeito. Salva sozinho neste aparelho e já aparece no site pra você conferir; no pacote vai junto pro Muse aplicar no acervo.</p>'
+      + '<div class="meta-grid">'
+      + '<label class="meta-wide">Título da música<input class="admin-in" data-meta="titulo" value="'+esc(t.t)+'" autocomplete="off"></label>'
+      + '<label>Intérprete / artista<input class="admin-in" data-meta="artista" value="'+esc(t.a)+'" list="artistOptions" autocomplete="off"></label>'
+      + '<label>Gênero<input class="admin-in" data-meta="genero" value="'+esc(t.g)+'" list="genreOptions" autocomplete="off"></label>'
+      + '<label class="meta-wide">Detalhes / observação<textarea class="admin-in" data-meta="observacao" placeholder="Ex.: versão nova, participação de…, trocar a faceta, conferir o ISRC…">'+esc(md?md.observacao||'':'')+'</textarea></label>'
+      + '</div>'
+      + '<datalist id="artistOptions">'+artists.map(function(a){ return '<option value="'+esc(a)+'">'; }).join('')+'</datalist>'
+      + '<datalist id="genreOptions">'+genres.map(function(g){ return '<option value="'+esc(g)+'">'; }).join('')+'</datalist>';
     html += '<h4>Letra</h4>';
     if(synced){
       html += '<p class="admin-note">Cada frase com o tempo em que ela entra. Toque em ▶ pra ouvir a partir da frase, em ⏱ pra marcar o tempo exato enquanto a música toca, e corrija a palavra do seu jeito — salva sozinho, frase a frase.</p>'
@@ -1508,6 +1548,23 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   $('editorBody').addEventListener('input', function(e){
     var t = TRACKS[editTrack]; if(!t) return;
     var el = e.target;
+    if(el.hasAttribute('data-meta')){
+      var field = el.getAttribute('data-meta');
+      var dd = ensureDetailDraft(t);
+      dd[field] = el.value;
+      dd.updatedAt = new Date().toISOString();
+      var oo = dd.original || {};
+      if((dd.titulo||'')===(oo.titulo||'') && (dd.artista||'')===(oo.artista||'')
+         && (dd.genero||'')===(oo.genero||'') && !(dd.observacao||'').trim()){
+        delete store.details[t.id];
+      }
+      savedLabel($('editorSaved'));
+      refreshSite();
+      $('eTitle').textContent = cleanTitle(t.t);
+      $('eArtist').textContent = t.a+' · '+t.g+(hasDraft(t)?' · tem rascunho seu':'');
+      $('eCover').alt = 'Capa de '+cleanTitle(t.t);
+      return;
+    }
     if(el.id==='plainLyric'){
       var d0 = ensureLyricDraft(t); d0.l = el.value; d0.s = []; touchDraft(); return;
     }
@@ -1667,7 +1724,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       return;
     }
     this.removeAttribute('data-confirm');
-    delete store.lyrics[t.id]; delete store.covers[t.id];
+    delete store.lyrics[t.id]; delete store.covers[t.id]; delete store.details[t.id];
     savedLabel($('editorSaved')); refreshSite(); renderEditor();
   });
   $('ePackBtn').addEventListener('click', function(){ downloadPackage(); });
@@ -1677,7 +1734,14 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     return {
       tipo:'correcoes-adde-morais',
       geradoEm:new Date().toISOString(),
-      instrucao:'Pacote do modo compositor do site. Aplicar no streaming (Supabase) e republicar: letras corrigidas, capas trocadas e coleções. Nada aqui foi publicado ainda — aguardando aplicação.',
+      instrucao:'Pacote do modo compositor do site. Aplicar no streaming (Supabase) e republicar: detalhes da faixa (título, intérprete/artista, gênero e observação), letras corrigidas, capas trocadas e coleções. Nada aqui foi publicado ainda — aguardando aplicação.',
+      detalhes:Object.keys(store.details).map(function(id){
+        var d = store.details[id], o = d.original||{};
+        return {id:id,
+          tituloOriginal:o.titulo||'', artistaOriginal:o.artista||'', generoOriginal:o.genero||'',
+          titulo:d.titulo||'', artista:d.artista||'', genero:d.genero||'',
+          observacao:d.observacao||''};
+      }),
       letras:Object.keys(store.lyrics).map(function(id){
         var d = store.lyrics[id], t = trackById(id);
         return {id:id, titulo:t?cleanTitle(t.t):(d.title||''), artista:t?t.a:(d.artist||''),
@@ -1714,6 +1778,12 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     reader.onload = function(){
       try{
         var pack = JSON.parse(reader.result);
+        (pack.detalhes||[]).forEach(function(d){
+          store.details[d.id] = {titulo:d.titulo||'', artista:d.artista||'', genero:d.genero||'',
+            observacao:d.observacao||'',
+            original:{titulo:d.tituloOriginal||'', artista:d.artistaOriginal||'', genero:d.generoOriginal||''},
+            updatedAt:new Date().toISOString()};
+        });
         (pack.letras||[]).forEach(function(l){
           store.lyrics[l.id] = {title:l.titulo||'', artist:l.artista||'',
             s:(l.frases||[]).map(function(f){ return [f.tempo, f.texto]; }), l:l.texto||'',
@@ -1820,6 +1890,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var ids = {};
     Object.keys(store.lyrics).forEach(function(k){ ids[k]=1; });
     Object.keys(store.covers).forEach(function(k){ ids[k]=1; });
+    Object.keys(store.details).forEach(function(k){ ids[k]=1; });
     var list = Object.keys(ids).map(function(id){
       var i = TRACKS.findIndex(function(t){ return t.id===id; });
       return {id:id, i:i, t:i>=0?TRACKS[i]:null};
@@ -1830,9 +1901,10 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }
     html += list.map(function(x){
       var what = [];
+      if(store.details[x.id]) what.push('detalhes');
       if(store.lyrics[x.id]) what.push('letra');
       if(store.covers[x.id]) what.push('capa');
-      var name = x.t ? cleanTitle(x.t.t) : ((store.lyrics[x.id]||store.covers[x.id]||{}).title||x.id);
+      var name = x.t ? cleanTitle(x.t.t) : ((store.details[x.id]||{}).titulo||(store.lyrics[x.id]||store.covers[x.id]||{}).title||x.id);
       return '<div class="collection-card"><div class="row"><strong style="font-family:\'Playfair Display\',serif;font-size:1.1rem">'+esc(name)+'</strong>'
         + '<span class="admin-note" style="margin:0">'+what.join(' + ')+' editada</span></div>'
         + '<div class="inline-form">'
@@ -1928,12 +2000,13 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     if(b.hasAttribute('data-draft-del')){
       if(b.getAttribute('data-confirm')!=='1'){ b.setAttribute('data-confirm','1'); b.textContent='Descartar mesmo?'; return; }
       var did = b.getAttribute('data-draft-del');
-      delete store.lyrics[did]; delete store.covers[did];
+      delete store.lyrics[did]; delete store.covers[did]; delete store.details[did];
       savedLabel($('managerSaved')); refreshSite(); renderManager(); return;
     }
     if(b.id==='copySummaryBtn'){
       var pack = buildPackage();
       var lines = ['Correções do modo compositor — Adde Morais'];
+      pack.detalhes.forEach(function(d){ lines.push('• Detalhes: '+d.titulo+' — '+d.artista+' · '+d.genero+(d.observacao?' ('+d.observacao+')':'')); });
       pack.letras.forEach(function(l){ lines.push('• Letra: '+l.titulo+' ('+l.artista+')'); });
       pack.capas.forEach(function(c){ lines.push('• Capa nova: '+c.titulo); });
       pack.colecoes.forEach(function(c){ lines.push('• Coleção ★ '+c.nome+': '+c.faixas.length+' música(s)'); });
@@ -1943,7 +2016,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }
     if(b.id==='clearAllBtn'){
       if(b.getAttribute('data-confirm')!=='1'){ b.setAttribute('data-confirm','1'); b.textContent='Apagar tudo mesmo?'; return; }
-      store.lyrics = {}; store.covers = {}; store.collections = [];
+      store.lyrics = {}; store.covers = {}; store.details = {}; store.collections = [];
       if(filter.kind==='collection') filter = {kind:'all', value:''};
       savedLabel($('managerSaved')); refreshSite(); renderManager(); return;
     }
