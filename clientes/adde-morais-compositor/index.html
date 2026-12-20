@@ -607,12 +607,12 @@
         <div class="faceta reveal" data-artist="Grupo Noite Addentro" role="button" tabindex="0" title="Ouvir Grupo Noite Addentro"><strong>Grupo Noite Addentro</strong><span>Samba e pagode com história pra contar.</span><span class="faceta-count">▶ 28 faixas pra ouvir aqui</span></div>
         <div class="faceta reveal" data-artist="Banda Addeante" role="button" tabindex="0" title="Ouvir Banda Addeante"><strong>Banda Addeante</strong><span>Energia de banda, pra frente e pra pista.</span><span class="faceta-count">▶ 1 faixa pra ouvir aqui</span></div>
         <div class="faceta reveal" data-artist="Forró É Ddemais" role="button" tabindex="0" title="Ouvir Forró É Ddemais"><strong>Forró É Ddemais</strong><span>Forró e piseiro vibrantes, com sofrência pesada.</span><span class="faceta-count">▶ 15 faixas pra ouvir aqui</span></div>
-        <div class="faceta reveal"><strong>Nostalgic Glow Band</strong><span>Flashback e dance retrô, brilho dos anos 80.</span></div>
-        <div class="faceta reveal"><strong>Addamastor</strong><span>Força e presença em interpretações marcantes.</span></div>
+        <div class="faceta reveal" data-filter-genres="Pop" role="button" tabindex="0" title="Ouvir flashback e pop"><strong>Nostalgic Glow Band</strong><span>Flashback e dance retrô, brilho dos anos 80.</span></div>
+        <div class="faceta reveal" data-filter-genres="Autoral" role="button" tabindex="0" title="Ouvir autoral"><strong>Addamastor</strong><span>Força e presença em interpretações marcantes.</span></div>
         <div class="faceta reveal" data-artist="Sandrina" role="button" tabindex="0" title="Ouvir Sandrina"><strong>Sandrina</strong><span>Pop sensível e feminino, emoção à flor da pele.</span><span class="faceta-count">▶ 2 faixas pra ouvir aqui</span></div>
-        <div class="faceta reveal"><strong>Banda Addois</strong><span>Parceria e harmonia em formato de banda.</span></div>
-        <div class="faceta reveal"><strong>Luna Vibe</strong><span>Leveza contemporânea e clima noturno.</span></div>
-        <div class="faceta reveal"><strong>Cereza</strong><span>Doçura e atitude em espanhol e pop latino.</span></div>
+        <div class="faceta reveal" data-filter-genres="Pop,MPB" role="button" tabindex="0" title="Ouvir pop e MPB"><strong>Banda Addois</strong><span>Parceria e harmonia em formato de banda.</span></div>
+        <div class="faceta reveal" data-filter-genres="Pop" role="button" tabindex="0" title="Ouvir pop"><strong>Luna Vibe</strong><span>Leveza contemporânea e clima noturno.</span></div>
+        <div class="faceta reveal" data-filter-genres="Espanhol" role="button" tabindex="0" title="Ouvir em espanhol"><strong>Cereza</strong><span>Doçura e atitude em espanhol e pop latino.</span></div>
         <div class="faceta reveal" data-artist="Vozes da Bíblia" role="button" tabindex="0" title="Ouvir Vozes da Bíblia"><strong>Vozes da Bíblia</strong><span>Histórias bíblicas em forma de canção, com cantinho próprio no catálogo.</span><span class="faceta-count">▶ 8 faixas pra ouvir aqui</span></div>
       </div>
     </div>
@@ -895,8 +895,14 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var q = norm(query);
     filtered = [];
     TRACKS.forEach(function(t,i){
-      if(filter.kind==='artist' && t.a!==filter.value) return;
-      if(filter.kind==='genres' && filter.value.split(',').indexOf(t.g)<0) return;
+      if(filter.kind==='artist'){
+        var fa = norm(filter.value).replace(/^grupo /,'').trim();
+        if(norm(t.a).indexOf(fa)<0) return;
+      }
+      if(filter.kind==='genres'){
+        var gs = filter.value.split(',').map(function(x){ return norm(x).trim(); });
+        if(gs.indexOf(norm(t.g).trim())<0) return;
+      }
       if(filter.kind==='collection'){
         var col = store.collections.filter(function(c){ return c.id===filter.value; })[0];
         if(!col || col.trackIds.indexOf(t.id)<0) return;
@@ -1258,6 +1264,8 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   /* ---------- catálogo: busca, filtros, cliques ---------- */
   function setFilter(kind, value, scroll){
     filter = {kind:kind, value:value};
+    query = '';
+    var si = $('searchInput'); if(si) si.value = '';
     shown = 24;
     renderChips(); renderList();
     if(scroll) $('ouca').scrollIntoView({behavior:'smooth'});
@@ -1292,7 +1300,9 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     if(stationMode) return;
     if(e.key!=='Enter' && e.key!==' ') return;
     var f = e.target.closest && e.target.closest('.faceta[data-artist]');
-    if(f){ e.preventDefault(); setFilter('artist', f.getAttribute('data-artist'), true); }
+    if(f){ e.preventDefault(); setFilter('artist', f.getAttribute('data-artist'), true); return; }
+    var g = e.target.closest && e.target.closest('.faceta[data-filter-genres]');
+    if(g){ e.preventDefault(); setFilter('genres', g.getAttribute('data-filter-genres'), true); }
   });
   $('heroPlay').addEventListener('click', function(){
     if(stationMode) return;
