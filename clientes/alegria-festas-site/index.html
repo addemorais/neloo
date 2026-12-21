@@ -551,6 +551,46 @@
       .stock-hint.over{color:#a4133c}
       .saved-note{font-weight:800;color:var(--teal)}
 
+      /* ---------- Drag & drop: rota, dias, horários, equipamentos ---------- */
+      .drag-board{border:2px dashed var(--purple);border-radius:18px;padding:14px 16px;margin-bottom:16px;background:var(--surface-2)}
+      .drag-board h4{font-family:"Baloo 2",sans-serif;font-size:1.05rem;margin:0 0 2px}
+      .drag-hint{color:var(--ink-soft);font-weight:700;font-size:.92rem;margin:0 0 10px}
+      .drag-label{font-weight:900;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin:10px 0 6px}
+      .drag-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+      .day-chip,.hour-chip,.equip-chip{
+        flex:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:14px;padding:9px 12px;font-weight:900;cursor:pointer;min-height:48px;text-align:center;
+      }
+      .day-chip small{display:block;font-size:.72rem;color:var(--ink-soft);font-weight:800}
+      .day-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+      .day-chip[aria-pressed="true"] small{color:#fff;opacity:.85}
+      .hour-chip{border-radius:999px;padding:8px 14px;min-height:44px}
+      .equip-chip{border-radius:999px;padding:8px 14px;min-height:44px;touch-action:none;cursor:grab;background:var(--bg-sky);border-color:var(--sky);color:#0369a1}
+      .equip-chip small{font-weight:800;opacity:.8}
+      .equip-chip:active{cursor:grabbing}
+      .week-nav{flex:none;width:48px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-size:1.2rem;font-weight:900;cursor:pointer;color:var(--ink)}
+      .route-badge{font-family:"Baloo 2",sans-serif;font-weight:800;background:var(--purple);color:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem}
+      .drag-handle{
+        margin-left:auto;width:48px;height:44px;border-radius:14px;border:2px dashed var(--purple);
+        background:var(--surface-2);color:var(--purple);font-size:1.25rem;font-weight:900;cursor:grab;
+        touch-action:none;display:flex;align-items:center;justify-content:center;flex:none;
+      }
+      .drag-handle:active{cursor:grabbing;background:var(--purple);color:#fff}
+      .day-item{-webkit-touch-callout:none}
+      .day-item.drag-source{opacity:.45;border-style:dashed}
+      .day-item.drop-before{box-shadow:0 -6px 0 0 var(--purple)}
+      .day-item.drop-after{box-shadow:0 6px 0 0 var(--purple)}
+      .day-item.drop-equip{border-color:var(--sky);background:var(--bg-sky)}
+      .day-chip.drop-target,.hour-chip.drop-target{background:var(--purple);color:#fff;border-color:var(--purple);transform:scale(1.06)}
+      .day-chip.drop-target small{color:#fff}
+      .drag-ghost{
+        position:fixed;z-index:9999;pointer-events:none;max-width:280px;background:var(--ink);color:#fff;
+        border-radius:14px;padding:10px 14px;font-weight:900;box-shadow:var(--shadow-lg);
+        transform:translate(-50%,-130%) rotate(-2deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+      }
+      body.dragging{cursor:grabbing}
+      body.dragging .editor-overlay{overscroll-behavior:contain}
+
       /* ---------- Responsive ---------- */
       @media (max-width:960px){
         .toys-grid{grid-template-columns:repeat(2,1fr)}
@@ -1213,6 +1253,16 @@
                   <input type="search" id="listSearch" placeholder="Endereço, contato, equipamento…" />
                 </div>
               </div>
+              <div class="drag-board" aria-label="Arrastar e soltar">
+                <h4>🖐️ Arrastar e soltar</h4>
+                <p class="drag-hint">Arraste o item pelo <b>⠿</b> (no celular, toque e segure o card) pra mudar a <b>ordem da rota</b>, soltar em <b>outro dia</b> ou num <b>horário</b>. Arraste um <b>equipamento</b> até o item pra adicionar. Sem arrastar: botões <b>↑ ↓</b> no card.</p>
+                <p class="drag-label">Soltar no dia (semana)</p>
+                <div class="drag-strip" id="weekStrip"></div>
+                <p class="drag-label">Soltar no horário</p>
+                <div class="drag-strip" id="hourRail"></div>
+                <p class="drag-label">Equipamentos — arraste até o item</p>
+                <div class="drag-strip" id="equipTray"></div>
+              </div>
               <div class="segmented" role="group" aria-label="Filtrar por tipo">
                 <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
                 <button type="button" data-filter="montagem" aria-pressed="false">Montagens</button>
@@ -1406,6 +1456,7 @@
             items = list.filter(function(it){ return it && typeof it.data==="string" && Array.isArray(it.equip) && it.equip.length; });
             nextId = Math.max(1, parseInt(parsed.nextId,10) || (items.length+1));
             items.forEach(function(it){ if(!it.id) it.id = "item-" + (nextId++); });
+            normalizeOrdem();
           } catch(e) { items = []; }
         }
         function addDaysISO(iso, days){
@@ -1588,7 +1639,8 @@
             pagamento: $("fPagamento").value,
             situacao: $("fSituacao").value,
             recebido: recebido,
-            obs: $("fObs").value.trim()
+            obs: $("fObs").value.trim(),
+            ordem: editingId ? (function(){ var old=null; items.forEach(function(it){ if(it.id===editingId) old=it; }); return old && old.data===data && typeof old.ordem==="number" ? old.ordem : nextOrdem(data); })() : nextOrdem(data)
           };
           if (editingId) {
             items = items.map(function(it){ return it.id === editingId ? item : it; });
@@ -1773,6 +1825,9 @@
             return true;
           }).sort(function(a,b){
             if (a.data !== b.data) return a.data < b.data ? -1 : 1;
+            var oa = typeof a.ordem === "number" ? a.ordem : 9999;
+            var ob = typeof b.ordem === "number" ? b.ordem : 9999;
+            if (oa !== ob) return oa - ob;
             return String(a.hora||"99:99") < String(b.hora||"99:99") ? -1 : 1;
           });
         }
@@ -1802,6 +1857,7 @@
           renderStock(dateISO);
           $("shareDayList").href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(dayListText());
 
+          renderDragBoard(dateISO);
           var box = $("dayItems");
           if (!visible.length) {
             box.innerHTML = '<div class="empty-list"><b>Nada na lista ainda</b>' +
@@ -1815,6 +1871,8 @@
           visible.forEach(function(item){
             var card = document.createElement("article");
             card.className = "day-item";
+            card.setAttribute("data-item-id", item.id);
+            var rotaPos = dayRoute(item.data).indexOf(item) + 1;
             var payLabel = item.situacao === "pago" ? "Pago · " + item.pagamento
               : item.situacao === "sinal" ? "Sinal " + fmtMoney(item.recebido) + " · " + item.pagamento
               : "A receber · " + item.pagamento;
@@ -1825,8 +1883,10 @@
             if (item.telefone) meta.push(item.telefone);
             card.innerHTML =
               '<div class="day-item-top">' +
+                '<span class="route-badge" title="Ordem na rota do dia">#' + rotaPos + "</span>" +
                 '<span class="type-pill type-' + item.tipo + '">' + (item.tipo === "montagem" ? "Montagem" : "Retirada") + "</span>" +
                 '<span class="pay-pill' + (item.situacao === "pago" ? " pay-pago" : "") + '">' + esc(payLabel) + "</span>" +
+                '<button type="button" class="drag-handle" data-drag-handle aria-label="Arrastar para reordenar, mudar de dia ou de horário" title="Arraste: rota, dia ou horário">⠿</button>' +
               "</div>" +
               "<h4>" + esc(item.endereco || item.contato || "Sem endereço") + "</h4>" +
               '<p class="meta">' + esc(meta.join(" · ")) + "</p>" +
@@ -1840,6 +1900,8 @@
                   ? '<a class="mini-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
                     encodeURIComponent(item.endereco + ", Curitiba, PR") + '">Ver no mapa</a>'
                   : "") +
+                '<button type="button" class="mini-btn" data-act="up" aria-label="Subir na rota">↑ Rota</button>' +
+                '<button type="button" class="mini-btn" data-act="down" aria-label="Descer na rota">↓ Rota</button>' +
                 '<button type="button" class="mini-btn" data-act="edit">Editar</button>' +
                 '<button type="button" class="mini-btn" data-act="dup">Duplicar</button>' +
                 '<button type="button" class="mini-btn danger" data-act="del">Excluir</button>' +
@@ -1851,6 +1913,7 @@
             card.querySelector('[data-act="dup"]').addEventListener("click", function(){
               var copy = JSON.parse(JSON.stringify(item));
               copy.id = "item-" + (nextId++);
+              copy.ordem = nextOrdem(copy.data);
               items.push(copy);
               render();
               showToast("Item duplicado — edite a cópia com o novo endereço/data.");
@@ -1871,6 +1934,9 @@
               render();
               showToast("Item excluído do rascunho.");
             });
+            card.querySelector('[data-act="up"]').addEventListener("click", function(){ moveInRoute(item.id, -1); });
+            card.querySelector('[data-act="down"]').addEventListener("click", function(){ moveInRoute(item.id, 1); });
+            attachCardDrag(card, item);
             box.appendChild(card);
           });
         }
@@ -1936,7 +2002,8 @@
                     pagamento: ["Pix","Dinheiro","Outro"].indexOf(it.pagamento) >= 0 ? it.pagamento : "a definir",
                     situacao: ["pago","sinal"].indexOf(it.situacao) >= 0 ? it.situacao : "pendente",
                     recebido: Math.max(0, Number(it.recebido) || 0),
-                    obs: typeof it.obs === "string" ? it.obs : ""
+                    obs: typeof it.obs === "string" ? it.obs : "",
+                    ordem: typeof it.ordem === "number" ? it.ordem : null
                   };
                   return clean;
                 }).filter(function(it){ return it.equip.length > 0; });
@@ -1945,6 +2012,7 @@
                   confirm("Juntar os itens importados com o rascunho atual?\n\nOK = juntar · Cancelar = substituir tudo")) {
                 items = window.__itemsBeforeImport.concat(imported);
               }
+              normalizeOrdem();
               window.__itemsBeforeImport = null;
               if (items.length) $("listDate").value = imported.length ? imported[0].data : items[0].data;
               resetForm();
@@ -2159,6 +2227,7 @@
             if (dup) { r.avisos.push("Já existia e pulei: "+(it.endereco||it.contato||fmtDate(it.data))); return; }
             items.push(it); novos++;
           });
+          normalizeOrdem();
           if (novos) { $("listDate").value = r.itens[0].data; $("listScope").value = "dia"; $("pasteText").value = ""; }
           render();
           $("pasteResult").textContent = (novos ? novos+(novos===1?" item adicionado. ":" itens adicionados. ") : "Nenhum item adicionado. ")
@@ -2201,12 +2270,299 @@
             var dup = items.some(function(x){ return x.data===copy.data && norm(x.endereco)===norm(copy.endereco) && norm(x.contato)===norm(copy.contato) && JSON.stringify(x.equip)===JSON.stringify(copy.equip); });
             if (!dup) { items.push(copy); novos++; }
           });
+          normalizeOrdem();
           $("listScope").value = "todas";
           render();
           $("pasteResult").textContent = novos
             ? novos+(novos===1?" item duplicado":" itens duplicados")+" da semana anterior (+7 dias, como pendente). Confira datas/valores."
             : "Esses itens já estavam duplicados nesta semana — nada novo.";
         });
+
+
+        /* ---------- drag & drop: rota / dia / horário / equipamento ---------- */
+        function dayRoute(dateISO){
+          return items.filter(function(it){ return it.data === dateISO; }).sort(function(a,b){
+            var oa = typeof a.ordem === "number" ? a.ordem : 9999;
+            var ob = typeof b.ordem === "number" ? b.ordem : 9999;
+            if (oa !== ob) return oa - ob;
+            return String(a.hora||"99:99") < String(b.hora||"99:99") ? -1 : 1;
+          });
+        }
+        function nextOrdem(dateISO){
+          var max = 0;
+          items.forEach(function(it){ if (it.data === dateISO && typeof it.ordem === "number" && it.ordem > max) max = it.ordem; });
+          return max + 1;
+        }
+        function normalizeOrdem(){
+          var byDay = {};
+          items.forEach(function(it){ (byDay[it.data] = byDay[it.data] || []).push(it); });
+          Object.keys(byDay).forEach(function(d){
+            var list = byDay[d], seen = {}, ok = true;
+            list.forEach(function(it){
+              if (typeof it.ordem !== "number" || seen[it.ordem]) ok = false;
+              seen[it.ordem] = 1;
+            });
+            if (!ok) dayRoute(d).forEach(function(it, i){ it.ordem = i + 1; });
+          });
+        }
+        function itemById(id){
+          for (var i=0;i<items.length;i++) if (items[i].id === id) return items[i];
+          return null;
+        }
+        function stockToast(dateISO){
+          var conf = conflictsOn(dateISO);
+          if (conf.length) showToast("⚠ Conflito de estoque em " + fmtDate(dateISO) + ": " +
+            conf.map(function(c){ return equipById(c.id).label + " " + c.used + "/" + c.stock; }).join(", ") + ".");
+          return conf.length > 0;
+        }
+        function moveInRoute(id, delta){
+          var item = itemById(id); if (!item) return;
+          normalizeOrdem();
+          var route = dayRoute(item.data), idx = route.indexOf(item), j = idx + delta;
+          if (j < 0) return showToast("Já é o primeiro da rota.");
+          if (j >= route.length) return showToast("Já é o último da rota.");
+          var tmp = item.ordem; item.ordem = route[j].ordem; route[j].ordem = tmp;
+          render();
+          showToast("Rota: " + (item.endereco || item.contato || "item") + " agora é o #" + (j+1) + " de " + fmtDate(item.data) + ".");
+        }
+        function reorderTo(id, targetId, after){
+          var item = itemById(id), target = itemById(targetId);
+          if (!item || !target || item === target) return;
+          var mudouDia = item.data !== target.data;
+          if (mudouDia) {
+            var delta = Math.round((new Date(target.data+"T12:00") - new Date(item.data+"T12:00")) / 86400000);
+            item.data = target.data;
+            if (item.retirada) item.retirada = addDaysISO(item.retirada, delta);
+          }
+          var route = dayRoute(item.data).filter(function(it){ return it !== item; });
+          var idx = route.indexOf(target) + (after ? 1 : 0);
+          route.splice(idx, 0, item);
+          route.forEach(function(it, i){ it.ordem = i + 1; });
+          if (mudouDia) { $("listDate").value = item.data; }
+          render();
+          if (!stockToast(item.data))
+            showToast("Rota de " + fmtDate(item.data) + ": " + (item.endereco || item.contato || "item") + " é o #" + (idx+1) + ".");
+        }
+        function moveToDate(id, newDate){
+          var item = itemById(id); if (!item || item.data === newDate) return;
+          var delta = Math.round((new Date(newDate+"T12:00") - new Date(item.data+"T12:00")) / 86400000);
+          item.data = newDate;
+          if (item.retirada) item.retirada = addDaysISO(item.retirada, delta);
+          item.ordem = nextOrdem(newDate);
+          $("listDate").value = newDate; $("listScope").value = "dia";
+          render();
+          if (!stockToast(newDate))
+            showToast("Movido pra " + fmtDateLong(newDate) + (item.retirada ? " · retirada " + fmtDate(item.retirada) : "") + ".");
+        }
+        function moveToHour(id, hora){
+          var item = itemById(id); if (!item) return;
+          item.hora = hora;
+          // entra na rota na posição do horário
+          var route = dayRoute(item.data).filter(function(it){ return it !== item; });
+          var idx = route.findIndex(function(it){ return String(it.hora||"99:99") > hora; });
+          if (idx === -1) idx = route.length;
+          route.splice(idx, 0, item);
+          route.forEach(function(it, i){ it.ordem = i + 1; });
+          render();
+          showToast("Horário " + hora + " · #" + (idx+1) + " na rota de " + fmtDate(item.data) + ".");
+        }
+        function addEquipToItem(equipId, itemId){
+          var item = itemById(itemId); if (!item) return;
+          var found = null;
+          item.equip.forEach(function(e){ if (e.id === equipId) found = e; });
+          if (found) found.qty += 1; else item.equip.push({ id:equipId, qty:1 });
+          render();
+          if (!stockToast(item.data))
+            showToast(equipById(equipId).label + " adicionado em " + (item.endereco || item.contato || "item") + ".");
+        }
+        function shortEquip(label){
+          return label.replace("Cama elástica","Cama").replace("Piscina de bolinhas","Piscina")
+            .replace("Jogos de mesas","Jogos").replace("Mesa de sinuca","Sinuca");
+        }
+        function renderDragBoard(dateISO){
+          var strip = $("weekStrip"), rail = $("hourRail"), tray = $("equipTray");
+          if (!strip || !rail || !tray) return;
+          var base = new Date(dateISO + "T12:00");
+          var monday = addDaysISO(dateISO, -((base.getDay() + 6) % 7));
+          var wd = ["seg","ter","qua","qui","sex","sáb","dom"];
+          var html = '<button type="button" class="week-nav" data-week="-7" aria-label="Semana anterior">‹</button>';
+          for (var i=0;i<7;i++) {
+            var d = addDaysISO(monday, i);
+            var count = items.filter(function(it){ return it.data === d; }).length;
+            html += '<button type="button" class="day-chip" data-drop-day="' + d + '" aria-pressed="' + (d === dateISO) + '">' +
+              wd[i] + " " + d.slice(8,10) + "/" + d.slice(5,7) +
+              "<small>" + (count ? count + (count===1?" item":" itens") : "livre") + "</small></button>";
+          }
+          html += '<button type="button" class="week-nav" data-week="7" aria-label="Próxima semana">›</button>';
+          strip.innerHTML = html;
+          strip.querySelectorAll("[data-week]").forEach(function(b){
+            b.addEventListener("click", function(){
+              $("listDate").value = addDaysISO($("listDate").value || todayISO(), Number(b.getAttribute("data-week")));
+              $("listScope").value = "dia"; render();
+            });
+          });
+          strip.querySelectorAll("[data-drop-day]").forEach(function(b){
+            b.addEventListener("click", function(){
+              if (Date.now() - lastDragEnd < 350) return;
+              $("listDate").value = b.getAttribute("data-drop-day");
+              $("listScope").value = "dia"; render();
+            });
+          });
+          rail.innerHTML = [7,8,9,10,11,12,13,14,15,16,17,18].map(function(h){
+            var hh = String(h).padStart(2,"0") + ":00";
+            return '<button type="button" class="hour-chip" data-drop-hour="' + hh + '">' + h + "h</button>";
+          }).join("");
+          rail.querySelectorAll("[data-drop-hour]").forEach(function(b){
+            b.addEventListener("click", function(){
+              if (Date.now() - lastDragEnd < 350) return;
+              showToast("Arraste um item pelo ⠿ e solte aqui pra marcar " + b.getAttribute("data-drop-hour") + ".");
+            });
+          });
+          var occ = occupancyOn(dateISO);
+          tray.innerHTML = EQUIP.map(function(eq){
+            var livre = eq.stock == null ? "" : " <small>" + Math.max(0, eq.stock - (occ[eq.id]||0)) + " livre</small>";
+            return '<button type="button" class="equip-chip" data-drag-equip="' + eq.id + '" aria-label="Arrastar ' + esc(eq.label) + ' até um item">⠿ ' + esc(shortEquip(eq.label)) + livre + "</button>";
+          }).join("");
+          tray.querySelectorAll("[data-drag-equip]").forEach(function(chip){
+            chip.addEventListener("pointerdown", function(e){
+              beginDrag(e, "equip", chip.getAttribute("data-drag-equip"),
+                equipById(chip.getAttribute("data-drag-equip")).label, chip);
+            });
+            chip.addEventListener("click", function(){
+              if (Date.now() - lastDragEnd < 350) return;
+              showToast("Arraste " + equipById(chip.getAttribute("data-drag-equip")).label + " até o card do cliente pra adicionar.");
+            });
+          });
+        }
+        var lastDragEnd = 0;
+        var drag = null;
+        function beginDrag(e, kind, payload, label, sourceEl){
+          if (drag) return;
+          drag = { kind:kind, payload:payload, label:label, sourceEl:sourceEl,
+                   startX:e.clientX, startY:e.clientY, x:e.clientX, y:e.clientY,
+                   active:false, target:null, after:false, pointerId:e.pointerId };
+          window.addEventListener("pointermove", onDragMove, { passive:false });
+          window.addEventListener("pointerup", onDragEnd);
+          window.addEventListener("pointercancel", onDragCancel);
+        }
+        function activateDrag(){
+          if (!drag || drag.active) return;
+          drag.active = true;
+          document.body.classList.add("dragging");
+          if (navigator.vibrate) navigator.vibrate(30);
+          var ghost = document.createElement("div");
+          ghost.className = "drag-ghost"; ghost.id = "dragGhost";
+          ghost.textContent = (drag.kind === "equip" ? "🎈 " : "🚚 ") + drag.label;
+          document.body.appendChild(ghost);
+          drag.ghost = ghost;
+          if (drag.kind === "item") {
+            var card = document.querySelector('[data-item-id="' + drag.payload + '"]');
+            if (card) card.classList.add("drag-source");
+          }
+          positionGhost();
+        }
+        function positionGhost(){
+          if (drag && drag.ghost) { drag.ghost.style.left = drag.x + "px"; drag.ghost.style.top = drag.y + "px"; }
+        }
+        function clearDropMarks(){
+          document.querySelectorAll(".drop-target,.drop-before,.drop-after,.drop-equip").forEach(function(el){
+            el.classList.remove("drop-target","drop-before","drop-after","drop-equip");
+          });
+        }
+        function onDragMove(e){
+          if (!drag || e.pointerId !== drag.pointerId) return;
+          drag.x = e.clientX; drag.y = e.clientY;
+          if (!drag.active) {
+            if (Math.hypot(drag.x - drag.startX, drag.y - drag.startY) < 8) return;
+            activateDrag();
+          }
+          e.preventDefault();
+          positionGhost();
+          // rolagem automática perto das bordas
+          var ov = overlay, r = ov.getBoundingClientRect();
+          if (drag.y < r.top + 80) ov.scrollTop -= 14;
+          else if (drag.y > r.bottom - 80) ov.scrollTop += 14;
+          clearDropMarks(); drag.target = null;
+          var el = document.elementFromPoint(drag.x, drag.y);
+          if (!el) return;
+          var dayChip = el.closest ? el.closest("[data-drop-day]") : null;
+          var hourChip = el.closest ? el.closest("[data-drop-hour]") : null;
+          var card = el.closest ? el.closest(".day-item") : null;
+          if (drag.kind === "item" && dayChip) {
+            dayChip.classList.add("drop-target");
+            drag.target = { type:"day", date:dayChip.getAttribute("data-drop-day") };
+          } else if (drag.kind === "item" && hourChip) {
+            hourChip.classList.add("drop-target");
+            drag.target = { type:"hour", hora:hourChip.getAttribute("data-drop-hour") };
+          } else if (card) {
+            var cid = card.getAttribute("data-item-id");
+            if (drag.kind === "equip") {
+              card.classList.add("drop-equip");
+              drag.target = { type:"equip", itemId:cid };
+            } else if (cid !== drag.payload) {
+              var cr = card.getBoundingClientRect();
+              drag.after = drag.y > cr.top + cr.height / 2;
+              card.classList.add(drag.after ? "drop-after" : "drop-before");
+              drag.target = { type:"card", itemId:cid, after:drag.after };
+            }
+          }
+        }
+        function endDragCleanup(){
+          clearDropMarks();
+          document.body.classList.remove("dragging");
+          var ghost = document.getElementById("dragGhost");
+          if (ghost) ghost.remove();
+          document.querySelectorAll(".drag-source").forEach(function(el){ el.classList.remove("drag-source"); });
+          window.removeEventListener("pointermove", onDragMove);
+          window.removeEventListener("pointerup", onDragEnd);
+          window.removeEventListener("pointercancel", onDragCancel);
+          drag = null;
+        }
+        function onDragEnd(e){
+          if (!drag || e.pointerId !== drag.pointerId) return;
+          var d = drag, wasActive = d.active;
+          endDragCleanup();
+          if (!wasActive) return;
+          lastDragEnd = Date.now();
+          if (!d.target) return showToast("Soltou fora do alvo — nada mudou.");
+          if (d.target.type === "day") moveToDate(d.payload, d.target.date);
+          else if (d.target.type === "hour") moveToHour(d.payload, d.target.hora);
+          else if (d.target.type === "card") reorderTo(d.payload, d.target.itemId, d.target.after);
+          else if (d.target.type === "equip") addEquipToItem(d.payload, d.target.itemId);
+        }
+        function onDragCancel(){ if (drag) { endDragCleanup(); } }
+        document.addEventListener("keydown", function(e){
+          if (e.key === "Escape" && drag && drag.active) { endDragCleanup(); showToast("Arrasto cancelado."); }
+        });
+        function attachCardDrag(card, item){
+          var handle = card.querySelector("[data-drag-handle]");
+          if (handle) handle.addEventListener("pointerdown", function(e){
+            e.preventDefault();
+            beginDrag(e, "item", item.id, (item.endereco || item.contato || "Item"), handle);
+          });
+          // toque longo no card (celular)
+          var pressTimer = null, pressStart = null;
+          card.addEventListener("pointerdown", function(e){
+            if (e.pointerType !== "touch") return;
+            if (e.target.closest("button,a,input,select,textarea")) return;
+            pressStart = { x:e.clientX, y:e.clientY, pointerId:e.pointerId };
+            pressTimer = setTimeout(function(){
+              if (!pressStart) return;
+              beginDrag({ clientX:pressStart.x, clientY:pressStart.y, pointerId:pressStart.pointerId },
+                "item", item.id, (item.endereco || item.contato || "Item"), card);
+              activateDrag();
+            }, 450);
+          });
+          card.addEventListener("pointermove", function(e){
+            if (pressStart && Math.hypot(e.clientX - pressStart.x, e.clientY - pressStart.y) > 12) {
+              clearTimeout(pressTimer); pressStart = null;
+            }
+          });
+          ["pointerup","pointercancel"].forEach(function(ev){
+            card.addEventListener(ev, function(){ clearTimeout(pressTimer); pressStart = null; });
+          });
+          card.addEventListener("contextmenu", function(e){ if (drag) e.preventDefault(); });
+        }
 
         loadDraft();
         if (items.length) {
