@@ -1019,10 +1019,10 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   var CHAMADAS_INTERVALO = ['20-contribuir-botao','24-poeta-historias-humanas','22-ineditas-whatsapp','25-cada-musica-historia','23-instagram-interprete','26-bom-dia-boa-tarde','21-contribuir-agradecimento','27-ama-sofre-vence','30-segue-instagram','28-compartilhe-estacao','29-direto-curitiba','31-aumenta-volume','32-obrigado-companhia'];
   var stationMode = false, stationPaused = false, stationLastArtist = '', stationLastGenre = '';
   var chamadaFila = [], chamadaAtiva = false, chamadaSkip = null, chamadaAtualId = null;
-  var stationSession = 0, chamadaDepois = null;
+  var stationSession = 0, chamadaDepois = null, chamadaRetomarFila = null, chamadaPronta = false;
   var stationGrade = null, stationGradeKey = '', stationPos = -1, stationHour = -1;
   var stationFails = 0, stationRetryId = '', stationRetryCount = 0, stationWatch = null;
-  var stationLastTime = -1, stationStallSince = 0, stationStartedAt = 0;
+  var stationLastTime = -1, stationStallSince = 0, stationStartedAt = 0, stationUltimoAvanco = 0;
   var chamadaAudios = {};
 
   function chamadaDoArtista(a){
@@ -1160,7 +1160,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       var c = CHAMADAS[id]; if(!c){ resolve(); return; }
       var a = audioDaChamada(c[3] || CHAMADAS_URL);
       var done = false, started = false;
-      chamadaAtualId = id;
+      chamadaAtualId = id; chamadaPronta = false;
       $('estacaoNow').textContent = '🎙️ ' + c[0] + ' — Estação Holding';
       $('estacaoSkip').hidden = false;
       var timer = null, loadTimer = null;
@@ -1179,9 +1179,18 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
         resolve();
       }
       function onT(){ if(started && a.currentTime >= c[2]) finish(); }
-      function onSeeked(){ if(done || started) return; started = true; clearTimeout(loadTimer);
-        timer = setTimeout(finish, (c[2]-c[1]+4)*1000);
-        a.play().catch(finish);
+      function vigiaTrecho(){
+        if(done) return;
+        /* pausa (fone/aparelho) segura a vinheta: não termina nem corta na retoma */
+        if(stationMode && stationPaused){ timer = setTimeout(vigiaTrecho, 500); return; }
+        if(started && a.currentTime >= c[1] && a.currentTime < c[2]-0.3){
+          timer = setTimeout(vigiaTrecho, (c[2]-a.currentTime+2)*1000); return;
+        }
+        finish();
+      }
+      function onSeeked(){ if(done || started) return; started = true; chamadaPronta = true; clearTimeout(loadTimer);
+        timer = setTimeout(vigiaTrecho, (c[2]-c[1]+4)*1000);
+        if(!(stationMode && stationPaused)) a.play().catch(function(){ if(!stationPaused) finish(); });
       }
       function onMeta(){
         if(done) return;
@@ -1193,7 +1202,11 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       a.addEventListener('timeupdate', onT);
       a.addEventListener('error', finish);
       a.addEventListener('seeked', onSeeked);
-      loadTimer = setTimeout(finish, 9000); /* rede lenta: pula a vinheta, música não espera */
+      loadTimer = setTimeout(function vigiaCarga(){
+        if(done) return;
+        if(stationMode && stationPaused){ loadTimer = setTimeout(vigiaCarga, 500); return; }
+        finish();
+      }, 9000); /* rede lenta: pula a vinheta, música não espera */
       if(a.readyState >= 1) onMeta();
       else a.addEventListener('loadedmetadata', onMeta);
     });
@@ -1204,6 +1217,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     chamadaAtiva = true;
     (function next(){
       if(sess !== stationSession) return;
+      if(stationMode && stationPaused){ chamadaRetomarFila = next; return; }
       var id = chamadaFila.shift();
       if(!id || !stationMode){
         chamadaAtiva = false; chamadaAtualId = null;
@@ -1256,6 +1270,10 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   }
   function stationAdvance(motivo){
     if(!stationMode || stationPaused) return;
+    if(chamadaAtiva) return; /* ended+watchdog+erro juntos não pulam faixa nem empilham vinheta */
+    var agoraMs = Date.now();
+    if(agoraMs - stationUltimoAvanco < 2000) return; /* faixa que acabou de entrar não terminou */
+    stationUltimoAvanco = agoraMs;
     var g = gradeAgora();
     var esperado = stationPos + 1;
     /* relógio manda: se a grade já andou (pausa longa/erro), entra no ponto dela;
@@ -1331,7 +1349,9 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     stationPaused = false;
     var r = $('estacaoResume'); if(r) r.hidden = true;
     if('mediaSession' in navigator){ try{ navigator.mediaSession.playbackState = 'playing'; }catch(e){} }
+    if(chamadaRetomarFila){ var f = chamadaRetomarFila; chamadaRetomarFila = null; f(); return; }
     if(chamadaAtiva && chamadaAtualId){
+      if(!chamadaPronta) return; /* ainda buscando o trecho: o seeked toca no ponto certo */
       var c = CHAMADAS[chamadaAtualId];
       var a = audioDaChamada(c[3] || CHAMADAS_URL);
       a.play().catch(function(){ if(chamadaSkip) chamadaSkip(); });
@@ -1375,7 +1395,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     if(stationMode){
       btn.textContent = '⏹ Desligar a estação'; card.classList.add('live');
       stationLastArtist = ''; stationLastGenre = ''; stationHour = -1;
-      stationFails = 0; stationRetryId = ''; stationRetryCount = 0;
+      stationFails = 0; stationRetryId = ''; stationRetryCount = 0; stationUltimoAvanco = 0;
       preCarregarChamadas();
       var g = gradeAgora();
       stationPos = g.pos;
@@ -1397,7 +1417,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       stationWatch = setInterval(stationWatchdog, 5000);
     } else {
       btn.textContent = '📻 Sintonizar a estação'; card.classList.remove('live');
-      chamadaFila = []; chamadaDepois = null; chamadaAtiva = false; chamadaAtualId = null;
+      chamadaFila = []; chamadaDepois = null; chamadaRetomarFila = null; chamadaAtiva = false; chamadaAtualId = null; chamadaPronta = false;
       if(chamadaSkip) chamadaSkip();
       Object.keys(chamadaAudios).forEach(function(u){ try{ chamadaAudios[u].pause(); }catch(e){} });
       audio.pause();
