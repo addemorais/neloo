@@ -1013,10 +1013,27 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   var CHAMADAS_URL = 'https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/chamadas-estacao.mp3';
   var CHAMADAS_EXTRAS_URL = 'https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/chamadas-extras-estacao.mp3';
   var CHAMADAS = {"01-estacao-holding": ["Estação Holding", 0.0, 3.69], "02-avatares-virtuais": ["Avatares virtuais", 3.8, 9.41], "03-historias-humanas": ["Histórias humanas", 9.46, 13.58], "04-vozes-da-biblia": ["Vozes da Bíblia", 13.62, 17.92], "05-sertanejo-modao": ["Sertanejo e modão", 17.92, 20.88], "06-pagode-samba": ["Pagode e samba", 20.88, 24.71], "07-flashback-dance-80": ["Flashback dance 80", 24.71, 28.35], "08-juan-montenegro": ["Juan Montenegro", 28.35, 31.61], "09-forro-ddemais": ["Forró É Ddemais", 31.61, 34.85], "10-grupo-noite-addentro": ["Grupo Noite Addentro", 34.92, 37.54], "11-sandrina": ["Sandrina", 37.58, 41.99], "12-addoido-reggae": ["Addoido reggae", 42.16, 45.4], "13-addois": ["Àddois", 45.4, 48.39], "14-banda-addeante": ["Banda Addeante", 48.4, 51.34], "15-vivi-leduc": ["Vivi Leduc", 51.42, 55.42], "16-nostalgic-glow-band": ["Nostalgic Glow Band", 55.42, 58.55], "17-luna-vibe": ["Luna Vibe", 58.56, 61.04], "18-cereza": ["Cereza", 61.06, 64.41], "19-banda-addorei": ["Banda Addorei", 64.42, 68.29], "20-contribuir-botao": ["Contribuir botão", 68.29, 75.915], "21-contribuir-agradecimento": ["Contribuir agradecimento", 76.09, 81.22], "22-ineditas-whatsapp": ["Inéditas WhatsApp", 81.28, 89.88], "23-instagram-interprete": ["Instagram intérprete", 90.08, 99.36], "24-poeta-historias-humanas": ["Poeta das histórias humanas", 0.0, 3.76, CHAMADAS_EXTRAS_URL], "25-cada-musica-historia": ["Cada música uma história", 4.34, 9.34, CHAMADAS_EXTRAS_URL], "26-bom-dia-boa-tarde": ["Bom dia boa tarde boa noite", 9.84, 14.68, CHAMADAS_EXTRAS_URL], "27-ama-sofre-vence": ["Ama sofre vence", 15.04, 20.06, CHAMADAS_EXTRAS_URL], "28-compartilhe-estacao": ["Compartilhe a estação", 20.34, 24.44, CHAMADAS_EXTRAS_URL], "29-direto-curitiba": ["Direto de Curitiba", 24.58, 29.28, CHAMADAS_EXTRAS_URL], "30-segue-instagram": ["Segue no Instagram", 29.88, 34.84, CHAMADAS_EXTRAS_URL], "31-aumenta-volume": ["Aumenta o volume", 35.04, 38.12, CHAMADAS_EXTRAS_URL], "32-obrigado-companhia": ["Obrigado pela companhia", 38.8, 43.8, CHAMADAS_EXTRAS_URL]};
-  var CHAMADA_ARTISTA = {'vozes da biblia':'04-vozes-da-biblia','juan montenegro':'08-juan-montenegro','forro e ddemais':'09-forro-ddemais','forro ddemais':'09-forro-ddemais','grupo noite addentro':'10-grupo-noite-addentro','noite addentro':'10-grupo-noite-addentro','sandrina':'11-sandrina','addoido':'12-addoido-reggae','addois':'13-addois','banda addois':'13-addois','banda addeante':'14-banda-addeante','addeante':'14-banda-addeante','vivi leduc':'15-vivi-leduc','nostalgic glow band':'16-nostalgic-glow-band','luna vibe':'17-luna-vibe','cereza':'18-cereza','banda addorei':'19-banda-addorei','addorei':'19-banda-addorei'};
-  var CHAMADA_GENERO = {'sertanejo':'05-sertanejo-modao','samba':'06-pagode-samba','pagode':'06-pagode-samba','samba/pagode':'06-pagode-samba','pop':'07-flashback-dance-80'};
-  /* rodízio de recados: contribuir, inéditas e Instagram voltam sempre, extras alternando */
-  var CHAMADAS_INTERVALO = ['20-contribuir-botao','24-poeta-historias-humanas','22-ineditas-whatsapp','25-cada-musica-historia','23-instagram-interprete','26-bom-dia-boa-tarde','21-contribuir-agradecimento','27-ama-sofre-vence','30-segue-instagram','28-compartilhe-estacao','29-direto-curitiba','31-aumenta-volume','32-obrigado-companhia'];
+  var CHAMADA_ARTISTA = {'vozes da biblia':'04-vozes-da-biblia','juan montenegro':'08-juan-montenegro','forro e ddemais':'09-forro-ddemais','forro ddemais':'09-forro-ddemais','grupo noite addentro':'10-grupo-noite-addentro','noite addentro':'10-grupo-noite-addentro','sandrina':'11-sandrina','addoido':'12-addoido-reggae','addois':'13-addois','banda addois':'13-addois','banda addeante':'14-banda-addeante','addeante':'14-banda-addeante','vivi leduc':'15-vivi-leduc','nostalgic glow band':'16-nostalgic-glow-band','luna vibe':'17-luna-vibe','cereza':'18-cereza','banda addorei':'19-banda-addorei','addorei':'19-banda-addorei','adde morais':'24-poeta-historias-humanas'};
+  var CHAMADA_GENERO = {'sertanejo':'05-sertanejo-modao','modao':'05-sertanejo-modao','samba':'06-pagode-samba','pagode':'06-pagode-samba','dance':'07-flashback-dance-80','flashback':'07-flashback-dance-80','retro':'07-flashback-dance-80','synthpop':'07-flashback-dance-80','disco':'07-flashback-dance-80'};
+  /* Lógica de rádio das vinhetas (hierarquia de execução):
+     1) abertura só ao sintonizar: identificação + intro do avatar (máx. 2);
+     2) hora cheia: identificação (saudação só nas viradas 6h/12h/18h);
+     3) recado espaçado: 1 a cada 5 faixas, nunca dois seguidos, rodízio
+        previsível contribuir -> inéditas -> Instagram -> extra contextual;
+     4) intro do avatar só na primeira faixa dele (cooldown de 12 faixas);
+     5) gênero só na troca de bloco, e só se não houver intro de avatar.
+     Ordem ao tocar: identificação -> recado -> intro (colada na música).
+     Nunca mais de 2 vinhetas seguidas; recado que colide com hora cheia
+     ou com 2 intros é adiado pra faixa seguinte, não empilhado. */
+  var RECADOS_RODIZIO = [
+    {tipo:'contribuir', ids:['20-contribuir-botao','21-contribuir-agradecimento']},
+    {tipo:'ineditas', ids:['22-ineditas-whatsapp']},
+    {tipo:'instagram', ids:['23-instagram-interprete','30-segue-instagram']},
+    {tipo:'extra', ids:null}
+  ];
+  var stationLastBloco = '', stationVinhetasRecentes = [], stationAvatarAnunciado = {};
+  var stationFaixasDesdeRecado = 0, stationRecadoIdx = 0, stationRecadoPendente = false;
+  var stationRecadoVariante = {}, stationExtraCount = 0;
   var stationMode = false, stationPaused = false, stationLastArtist = '', stationLastGenre = '';
   var chamadaFila = [], chamadaAtiva = false, chamadaSkip = null, chamadaAtualId = null;
   var stationSession = 0, chamadaDepois = null, chamadaRetomarFila = null, chamadaPronta = false;
@@ -1032,7 +1049,46 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     Object.keys(CHAMADA_ARTISTA).forEach(function(k){ if(padded.indexOf(' '+k+' ')>=0 && (!best || k.length>best.length)) best = k; });
     return best ? CHAMADA_ARTISTA[best] : null;
   }
-  function chamadaDoGenero(g){ return CHAMADA_GENERO[norm(g||'').trim()] || null; }
+  function chamadaDoGenero(g){
+    var n = norm(g||'');
+    var keys = Object.keys(CHAMADA_GENERO);
+    for(var i=0;i<keys.length;i++){ if(n.indexOf(keys[i])>=0) return CHAMADA_GENERO[keys[i]]; }
+    return null;
+  }
+  function registrarVinheta(id){
+    stationVinhetasRecentes.push(id);
+    if(stationVinhetasRecentes.length > 12) stationVinhetasRecentes.shift();
+  }
+  function vinhetaRecente(id, quantas){
+    return stationVinhetasRecentes.slice(-(quantas||6)).indexOf(id) >= 0;
+  }
+  function extraContextual(slot, t){
+    stationExtraCount++;
+    var g = norm(t.g||''), a = norm(t.a||''), cand;
+    if(stationExtraCount % 4 === 0) cand = ['02-avatares-virtuais','03-historias-humanas','29-direto-curitiba'];
+    else if(/forro|piseiro|pagode|samba|pop|dance|reggae|sertanejo/.test(g)) cand = ['31-aumenta-volume','28-compartilhe-estacao','25-cada-musica-historia'];
+    else if(slot.hour >= 18 || slot.hour < 6) cand = ['27-ama-sofre-vence','32-obrigado-companhia','25-cada-musica-historia','24-poeta-historias-humanas'];
+    else if(a.indexOf('adde morais')>=0) cand = ['24-poeta-historias-humanas','25-cada-musica-historia','29-direto-curitiba'];
+    else cand = ['25-cada-musica-historia','28-compartilhe-estacao','29-direto-curitiba','27-ama-sofre-vence'];
+    for(var i=0;i<cand.length;i++){ if(!vinhetaRecente(cand[i],8)) return cand[i]; }
+    return cand[0];
+  }
+  function identificacaoDaHora(slot){
+    /* saudação conforme o horário: só nas viradas de período */
+    if(slot.hour === 6 || slot.hour === 12 || slot.hour === 18) return '26-bom-dia-boa-tarde';
+    var cand = ['01-estacao-holding','29-direto-curitiba','25-cada-musica-historia','03-historias-humanas','24-poeta-historias-humanas'];
+    var id = cand[slot.hour % cand.length];
+    if(vinhetaRecente(id,4)) id = cand[(slot.hour+1) % cand.length];
+    return id;
+  }
+  function proximoRecado(slot, t){
+    var item = RECADOS_RODIZIO[stationRecadoIdx % RECADOS_RODIZIO.length];
+    stationRecadoIdx++;
+    if(item.tipo === 'extra') return extraContextual(slot, t);
+    var v = stationRecadoVariante[item.tipo] || 0;
+    stationRecadoVariante[item.tipo] = v + 1;
+    return item.ids[v % item.ids.length];
+  }
 
   /* ----- relógio de Brasília + grade ----- */
   function spAgora(){
@@ -1231,20 +1287,29 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     })();
   }
   function vinhetasDoSlot(slot, t){
+    stationFaixasDesdeRecado++;
+    var horaCheia = stationHour >= 0 && slot.hour !== stationHour;
+    var trocaBloco = !!stationLastBloco && slot.bloco !== stationLastBloco;
+    var avatarId = chamadaDoArtista(t.a);
+    var avatarNovo = !!avatarId && norm(t.a||'') !== norm(stationLastArtist||'')
+      && !(avatarId in stationAvatarAnunciado && stationPos - stationAvatarAnunciado[avatarId] < 12);
+    var generoId = (!avatarNovo && trocaBloco) ? chamadaDoGenero(t.g) : null;
+    var introId = avatarNovo ? avatarId : generoId;
     var ids = [];
-    if(stationHour >= 0 && slot.hour !== stationHour){
-      ids.push(['01-estacao-holding','26-bom-dia-boa-tarde','03-historias-humanas'][slot.hour % 3]);
+    if(horaCheia) ids.push(identificacaoDaHora(slot));
+    var recadoDevido = stationRecadoPendente || stationFaixasDesdeRecado >= 5;
+    if(recadoDevido){
+      /* nunca empilha: com hora cheia ou já 2 vinhetas, adia pra próxima faixa */
+      if(!horaCheia && ids.length + (introId?1:0) < 2){
+        ids.push(proximoRecado(slot, t));
+        stationFaixasDesdeRecado = 0; stationRecadoPendente = false;
+      } else stationRecadoPendente = true;
     }
-    if(stationPos > 0 && stationPos % 5 === 0){
-      ids.push(CHAMADAS_INTERVALO[Math.floor(stationPos/5) % CHAMADAS_INTERVALO.length]);
-    }
-    var nova = chamadaDoArtista(t.a), anterior = chamadaDoArtista(stationLastArtist);
-    if(nova && nova !== anterior) ids.push(nova);
-    else {
-      var ng = chamadaDoGenero(t.g), ag = chamadaDoGenero(stationLastGenre);
-      if(ng && ng !== ag) ids.push(ng);
-    }
-    return ids.filter(function(id,ix){ return ids.indexOf(id) === ix; }).slice(0,3);
+    if(introId) ids.push(introId);
+    ids = ids.filter(function(id,ix){ return ids.indexOf(id) === ix; }).slice(0,2);
+    ids.forEach(registrarVinheta);
+    if(avatarNovo && ids.indexOf(avatarId) >= 0) stationAvatarAnunciado[avatarId] = stationPos;
+    return ids;
   }
   function tocarSlotEstacao(pos, offset, primeira){
     if(!stationMode || !stationGrade || !stationGrade.length) return;
@@ -1254,7 +1319,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     if(!t){ stationAdvance('sem-faixa'); return; }
     audio.pause();
     var ids = primeira ? [] : vinhetasDoSlot(slot, t);
-    stationHour = slot.hour;
+    stationHour = slot.hour; stationLastBloco = slot.bloco || '';
     stationLastArtist = t.a || ''; stationLastGenre = t.g || '';
     chamadaFila = chamadaFila.concat(ids);
     $('estacaoNow').textContent = '📻 No ar: ' + cleanTitle(t.t) + ' — ' + t.a;
@@ -1394,20 +1459,26 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var resume = $('estacaoResume'); if(resume) resume.hidden = true;
     if(stationMode){
       btn.textContent = '⏹ Desligar a estação'; card.classList.add('live');
-      stationLastArtist = ''; stationLastGenre = ''; stationHour = -1;
+      stationLastArtist = ''; stationLastGenre = ''; stationHour = -1; stationLastBloco = '';
+      stationVinhetasRecentes = []; stationAvatarAnunciado = {};
+      stationFaixasDesdeRecado = 0; stationRecadoIdx = 0; stationRecadoPendente = false;
+      stationRecadoVariante = {}; stationExtraCount = 0;
       stationFails = 0; stationRetryId = ''; stationRetryCount = 0; stationUltimoAvanco = 0;
       preCarregarChamadas();
       var g = gradeAgora();
       stationPos = g.pos;
       var slot = g.slots[g.pos], t = TRACKS[slot.i];
-      stationHour = slot.hour;
+      stationHour = slot.hour; stationLastBloco = slot.bloco || '';
       if(current>=0) audio.pause();
-      chamadaFila = ['01-estacao-holding','02-avatares-virtuais','03-historias-humanas'];
-      var abertura = chamadaDoArtista(t ? t.a : '');
-      if(abertura) chamadaFila.push(abertura);
+      /* abertura só ao sintonizar, máx. 2: identificação + intro do avatar
+         da primeira faixa (sem avatar conhecido, entra o poeta) */
+      var abertura = chamadaDoArtista(t ? t.a : '') || '24-poeta-historias-humanas';
+      chamadaFila = ['01-estacao-holding', abertura];
+      chamadaFila.forEach(registrarVinheta);
+      stationAvatarAnunciado[abertura] = stationPos;
       $('estacaoNow').textContent = '🎙️ Sintonizando a Estação Holding…';
       atualizarStatusEstacao();
-      var offset = g.offset + 18; /* abertura falada: entra um pouco adiante, no ponto da grade */
+      var offset = g.offset + 8; /* abertura falada (2 vinhetas): entra um pouco adiante, no ponto da grade */
       processarChamadas(function(){
         if(!stationMode || stationPaused) return;
         stationLastArtist = t ? t.a : ''; stationLastGenre = t ? t.g : '';
