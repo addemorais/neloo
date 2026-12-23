@@ -400,7 +400,7 @@
   .estacao-sec .kicker{color:var(--gold-2)}
   .estacao-sec h2 em{color:var(--gold-2)}
   .estacao-sec .lead{color:#cfc6b2}
-  .estacao-sec .lead strong{color:var(--gold-2)}
+  .estacao-sec .lead strong{color:var(--gold-2)} .st-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;max-width:760px} .st-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(201,171,114,.45);background:rgba(255,255,255,.04);color:#e9e0cf;border-radius:999px;padding:8px 13px;font-size:.94rem;font-weight:700;line-height:1.15;white-space:nowrap} .st-chip strong{color:var(--gold-2)} @media (max-width:480px){.st-chips{gap:7px}.st-chip{padding:8px 11px;font-size:.9rem}}
   .st-grid{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:38px;margin-top:32px;align-items:start}
   .st-cover-wrap{position:relative}
   .st-cover{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.4);background:#2a2620}
@@ -630,7 +630,14 @@
       <div class="reveal">
         <p class="kicker" id="stKicker">Rádio 24 horas · Holding Adde Morais</p>
         <h2>Estação <em>Holding Adde Morais</em></h2>
-        <p class="lead"><strong id="stThemeInfo">Todo dia, das 18h às 20h, a estação entra na temática do dia, com lançamento às 19h.</strong> Aqui quem manda é a estação: a grade gira pelo relógio de Brasília, dia e noite, e todo mundo que sintoniza ouve a mesma música, no mesmo ponto. E música aqui não é cortada: cada faixa toca até o fim, e só então entra a próxima — ou a vinheta do apresentador, a cada duas músicas, só pra lembrar que você está na rádio. Sem pular, sem voltar — só sintonizar e deixar as histórias tocarem. <span id="stVoltaInfo"></span></p>
+        <div class="st-chips" aria-label="Como funciona a Estação Holding">
+          <span class="st-chip"><strong id="stThemeInfo">🎵 Temática do dia · 18–20h</strong></span>
+          <span class="st-chip">⭐ lançamento 19h</span>
+          <span class="st-chip">🕐 grade Brasília</span>
+          <span class="st-chip">🎵 faixa inteira</span>
+          <span class="st-chip">🎙️ 52 vinhetas · a cada 2</span>
+          <span class="st-chip" id="stVoltaInfo">🔁 volta ~9h</span>
+        </div>
       </div>
       <div class="st-grid">
         <div class="st-cover-wrap">
@@ -2667,27 +2674,27 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
      pool de episódios e guardada até a estreia das 19h. */
   var STATION_BLOCK_START = 18 * 3600, STATION_BLOCK_LAUNCH = 19 * 3600, STATION_BLOCK_END = 20 * 3600;
   var STATION_THEMES = [
-    {name:'Domingo Forró', article:'do', dia:'domingo', pool:'só forró e piseiro',
+    {name:'Domingo Forró', icon:'🪗', article:'do', dia:'domingo', pool:'só forró e piseiro',
      genres:['Forró','Piseiro'], artists:['Forró É Ddemais'],
      desc:'Hoje é Domingo Forró: das 18h às 20h, só forró e piseiro pra fechar a semana dançando — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música de forró mais recente do catálogo, guardada até a estreia.'},
-    {name:'Segunda Latina', article:'da', dia:'segunda-feira', pool:'só faixas em espanhol',
+    {name:'Segunda Latina', icon:'💃', article:'da', dia:'segunda-feira', pool:'só faixas em espanhol',
      genres:['Espanhol'], artists:['Cereza'],
      desc:'Hoje é Segunda Latina: das 18h às 20h, só faixas em espanhol, levando as histórias pra além da fronteira da língua — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música em espanhol mais recente do catálogo, guardada até a estreia.'},
-    {name:'Terça Abençoada', article:'da', dia:'terça-feira', pool:'só os episódios da Terça Abençoada',
+    {name:'Terça Abençoada', icon:'🙏', article:'da', dia:'terça-feira', pool:'só os episódios da Terça Abençoada',
      genres:[], artists:[],
      titles:['Pedro','Bartimeu','Levanta e Sai','30 Moedas','Pilatos e o Ladrão','O Arrependido'],
      launchTitle:'Maria Imaculada (inglês)',
      desc:'Hoje é Terça Abençoada: das 18h às 20h, só os episódios da Terça Abençoada — Pedro, Bartimeu, Levanta e Sai, 30 Moedas, Pilatos e o Ladrão e O Arrependido, histórias bíblicas em forma de canção — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, Maria Imaculada (inglês), guardada até a estreia.'},
-    {name:'Quarta Sertaneja', article:'da', dia:'quarta-feira', pool:'só sertanejo e sofrência',
+    {name:'Quarta Sertaneja', icon:'🤠', article:'da', dia:'quarta-feira', pool:'só sertanejo e sofrência',
      genres:['Sertanejo','Sofrência'], artists:['Addmissão Sertaneja'],
      desc:'Hoje é Quarta Sertaneja: das 18h às 20h, só sertanejo e sofrência, modão e história de amor que dói — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música sertaneja mais recente do catálogo, guardada até a estreia.'},
-    {name:'Quinta Pop', article:'da', dia:'quinta-feira', pool:'só pop',
+    {name:'Quinta Pop', icon:'🎤', article:'da', dia:'quinta-feira', pool:'só pop',
      genres:['Pop'], artists:['Sandrina','Banda Addeante','Morales'],
      desc:'Hoje é Quinta Pop: das 18h às 20h, só pop, emoção e pista na medida — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música pop mais recente do catálogo, guardada até a estreia.'},
-    {name:'Sexta Samba e Pagode', article:'da', dia:'sexta-feira', pool:'só samba e pagode',
+    {name:'Sexta Samba e Pagode', icon:'🥁', article:'da', dia:'sexta-feira', pool:'só samba e pagode',
      genres:['Samba/Pagode','Samba','Pagode'], artists:[],
      desc:'Hoje é Sexta Samba e Pagode: das 18h às 20h, só samba e pagode, roda, sorriso e coração pra abrir o fim de semana — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música de samba e pagode mais recente do catálogo, guardada até a estreia.'},
-    {name:'Sábado Retrô', article:'do', dia:'sábado', pool:'só flashback e dance retrô',
+    {name:'Sábado Retrô', icon:'🪩', article:'do', dia:'sábado', pool:'só flashback e dance retrô',
      genres:['Retrô','Retro','Dance','Flashback','Synthpop'], artists:['Nostalgic Glow Band'],
      fbGenres:['Pop'], fbArtists:['Sandrina','Banda Addeante','Morales'],
      fbPool:'clima retrô dos anos 80, por enquanto com pop de pista',
@@ -2818,7 +2825,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var pool = (!hasThemed && theme.fbPool) ? theme.fbPool : theme.pool;
     stationThemeToday = Object.assign({}, theme, {desc:desc, pool:pool});
     $('stKicker').textContent = 'Hoje · ' + theme.name + ' · Rádio 24 horas';
-    $('stThemeInfo').textContent = desc;
+    $('stThemeInfo').textContent = (theme.icon || '🎵') + ' ' + theme.name + ' · 18–20h';
     $('stThemeCardWhen').textContent = 'HOJE · 18H – 20H';
     $('stThemeCardName').textContent = theme.name;
     $('stThemeCardText').textContent = pool.charAt(0).toUpperCase() + pool.slice(1) + ' — e às 19h, o lançamento do dia.';
@@ -3077,7 +3084,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     voltaSec += Math.ceil(TRACKS.length / 2) * vAvg;
     var vh = Math.floor(voltaSec / 3600), vm = Math.round((voltaSec % 3600) / 60);
     if(vm === 60){ vh++; vm = 0; }
-    $('stVoltaInfo').textContent = 'A volta completa pelo catálogo leva umas ' + vh + 'h' + (vm < 10 ? '0' : '') + vm + ' — e o apresentador entra a cada duas músicas, só pra lembrar que você está na rádio.';
+    $('stVoltaInfo').textContent = '🔁 volta ~' + vh + 'h' + (vm < 10 ? '0' : '') + vm;
   }
   function stationNowSec(){
     var now = new Date(), p = spParts(now);
