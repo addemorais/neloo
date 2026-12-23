@@ -1060,6 +1060,15 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmt(t){ if(!isFinite(t)||t<0) t=0; var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; }
   function cleanTitle(t){ return String(t||'').replace(/\s*-\s*BANDA ADDOREI\s*$/i,'').trim(); }
+  /* Selo Os Parças: parceria Ninho e Adde Morais na composição
+     (pasta AAAPARCERIA NINHO, ordem de Adde 2026-12-23). */
+  var PARCAS_IDS = {'9f9de84bed29dc903cdc':1,'b2a98ba234d097914d77':1,'051b3568d0ed039acaca':1,'cdbf5c6e923129168334':1,'1f84fce086df4e781da5':1,'a5646b0bc971f26788e1':1,'hdnYANMGxQjQYKcpdBch':1,'ca20553f92ee1c1ef73d':1,'af1f919f149ae1d8c61e':1,'JHSSWDptzV9V8sh6jtxr':1,'2UOUwbrTBT11Jj4Gc7tx':1,'8fe870e3878fcf1ed06f':1,'abf5e201cdab6c574bed':1,'2db7f0c5dcd34c8e4cdf':1,'40f25f0a5177c1bb8fa3':1,'afe6b9b943c89fbea6fb':1,'eb219cf709164bc94263':1};
+  function isParcas(t){ return !!(t && (PARCAS_IDS[t.id] || /os par/i.test(t.comp||''))); }
+  function compCredit(t){
+    if(t && t.comp) return 'composição de ' + t.comp + (isParcas(t) && !/os par/i.test(t.comp) ? ' · 🤝 Os Parças' : '');
+    return isParcas(t) ? 'composição de Ninho e Adde Morais · 🤝 Os Parças' : 'composição de Adde Morais';
+  }
+
 
   var audio = new Audio();
   audio.preload = 'metadata';
@@ -1250,7 +1259,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       html += '<button type="button" class="feat-card" data-play="'+i+'" aria-label="Tocar '+esc(cleanTitle(t.t))+'">'
         + '<img src="'+esc(t.c)+'" alt="Capa de '+esc(cleanTitle(t.t))+'" loading="lazy">'
         + '<span class="feat-play" data-feat-icon="'+i+'">'+(isPlaying(i)?'⏸':'▶')+'</span>'
-        + '<span class="feat-info"><strong>'+esc(cleanTitle(t.t))+'</strong><span>'+esc(t.a)+' · '+esc(t.g)+'</span></span>'
+        + '<span class="feat-info"><strong>'+esc(cleanTitle(t.t))+'</strong><span>'+esc(t.a)+' · '+esc(t.g)+(isParcas(t)?' · 🤝 Os Parças':'')+'</span></span>'
         + '</button>';
     }
     $('featGrid').innerHTML = html;
@@ -1283,7 +1292,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
         return '<article class="track'+(i===current?' playing':'')+'" data-row="'+i+'">'
           + '<img src="'+esc(t.c)+'" alt="" loading="lazy">'
           + '<div class="track-main"><strong>'+esc(cleanTitle(t.t))+(composerMode&&hasDraft(t)?'<span class="draft-dot" title="Tem rascunho seu neste aparelho"></span>':'')+' <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></strong>'
-          + '<span>'+esc(t.a)+'</span></div>'
+          + '<span>'+esc(t.a)+(isParcas(t)?' · 🤝 Os Parças':'')+'</span></div>'
           + '<span class="track-genre">'+esc(t.g)+'</span>'
           + '<div class="track-btns">'+(composerMode?'<button type="button" class="edit-btn" data-edit="'+i+'" aria-label="Editar '+esc(cleanTitle(t.t))+'" title="Editar letra, capa e coleções">✎</button>':'')+'<button type="button" class="letra-btn" data-letra="'+i+'">Letra</button>'
           + '<button type="button" class="play-btn" data-play="'+i+'" aria-label="Tocar '+esc(cleanTitle(t.t))+'">'+(isPlaying(i)?'⏸':'▶')+'</button></div>'
@@ -1410,7 +1419,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     $('lCover').src = t.c;
     $('lCover').alt = 'Capa de '+cleanTitle(t.t);
     $('lTitle').textContent = cleanTitle(t.t);
-    $('lArtist').textContent = t.a+' · '+t.g+' · composição de Adde Morais';
+    $('lArtist').textContent = t.a+' · '+t.g+' · '+compCredit(t);
     $('lWhatsBtn').href = 'https://wa.me/5541997242483?text='+encodeURIComponent('Olá, Adde! Ouvi "'+cleanTitle(t.t)+'" ('+t.a+') no seu site e quero falar dessa música.');
     var html = '';
     if(t.s && t.s.length){
@@ -1868,7 +1877,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   }
   $('eCopyBtn').addEventListener('click', function(){
     var t = TRACKS[editTrack]; if(!t) return;
-    copyText(cleanTitle(t.t)+' — '+t.a+'\n(composição de Adde Morais)\n\n'+lyricPlainText(t), function(){
+    copyText(cleanTitle(t.t)+' — '+t.a+'\n('+compCredit(t)+')\n\n'+lyricPlainText(t), function(){
       $('editorSaved').textContent = 'Letra copiada — cola onde quiser.';
     });
   });
@@ -2231,7 +2240,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var tags = '#AddeMorais #PoetaDasHistoriasHumanas #Compositor #Curitiba '+genreHashtags(t)+' #HistoriasHumanas';
     var templates = [
       '“'+phrase+'”\n\nEssa frase mora em “'+title+'”, na voz de '+t.a+' — uma das histórias humanas que viraram canção.\n\n🎧 Ouça inteira, com a letra acompanhando, no link da bio ou em streamingaddemorais.online\n\nQual frase dessa música ficou em você? Me conta nos comentários. 👇\n\n'+tags,
-      'Tem música que a gente ouve. Tem música que a gente vive.\n\n“'+title+'” — '+t.a+' ('+t.g+'), composição de Adde Morais.\n\n“'+phrase+'”\n\n🎧 Pra ouvir agora: streamingaddemorais.online (link na bio)\n\nSe essa história te tocou, manda pra alguém que precisa ouvir hoje. 💛\n\n'+tags,
+      'Tem música que a gente ouve. Tem música que a gente vive.\n\n“'+title+'” — '+t.a+' ('+t.g+'), '+compCredit(t)+'.\n\n“'+phrase+'”\n\n🎧 Pra ouvir agora: streamingaddemorais.online (link na bio)\n\nSe essa história te tocou, manda pra alguém que precisa ouvir hoje. 💛\n\n'+tags,
       'Do caderno pra sua playlist. ✍️🎶\n\n“'+title+'” · '+t.a+' · '+t.g+'\nComposição: Adde Morais, o Poeta das Histórias Humanas.\n\n“'+phrase+'”\n\n🎧 Ouça com a letra na tela: streamingaddemorais.online\n\nCantor, cantora: se essa música é pra sua voz, me chama no direct. Quem sabe uma delas é pra você?\n\n'+tags,
       '“'+phrase+'”\n\n— “'+title+'”, '+t.a+'\n\n30 anos compondo histórias de gente de verdade. Essa é mais uma delas, esperando seu ouvido.\n\n🎧 streamingaddemorais.online · link na bio\n\nSalva esse post pra ouvir com calma depois. 📌\n\n'+tags
     ];
@@ -3202,7 +3211,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     } else {
       var t = stationSlotTrack(slot);
       $('stTitle').textContent = cleanTitle(t.t);
-      $('stArtist').textContent = t.a + ' · ' + t.g + ' · composição de Adde Morais';
+      $('stArtist').textContent = t.a + ' · ' + t.g + ' · ' + compCredit(t);
       $('stIdent').classList.remove('on');
       $('stCover').src = t.c;
       $('stCover').alt = 'Capa de ' + cleanTitle(t.t);
@@ -3999,9 +4008,10 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   }
   try{
     var KEY = 'sb_publishable_MnuO351R9Yuoi4_OXXd3OQ_vykl7L9b';
-    fetch('https://wlyckkjauczfnibmeqat.supabase.co/rest/v1/streaming_tracks?select=id,title,artist,cover_url,audio_url,genre,lyrics,synced_lyrics,position,deleted&order=position.asc.nullslast&limit=1000',
-      {headers:{apikey:KEY, Authorization:'Bearer '+KEY}})
-    .then(function(r){ return r.ok ? r.json() : null; })
+    var liveUrl = function(cols){ return 'https://wlyckkjauczfnibmeqat.supabase.co/rest/v1/streaming_tracks?select='+cols+'&order=position.asc.nullslast&limit=1000'; };
+    var liveGet = function(cols){ return fetch(liveUrl(cols), {headers:{apikey:KEY, Authorization:'Bearer '+KEY}}).then(function(r){ return r.ok ? r.json() : null; }); };
+    liveGet('id,title,artist,cover_url,audio_url,genre,lyrics,synced_lyrics,position,deleted,composer')
+    .then(function(rows){ return rows || liveGet('id,title,artist,cover_url,audio_url,genre,lyrics,synced_lyrics,position,deleted'); })
     .then(function(rows){
       if(!rows || !rows.length) return;
       var localCover = {};
@@ -4012,7 +4022,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
         var tr = {id:r.id, t:titleCase(r.title),
           a:ARTIST_MAP[String(r.artist||'').trim()]||String(r.artist||'').trim(),
           g:GENRE_MAP[r.genre]||r.genre||'Geral',
-          c:localCover[r.id]||r.cover_url, u:r.audio_url, s:s};
+          c:localCover[r.id]||r.cover_url, u:r.audio_url, s:s, comp:r.composer||''};
         if(!s.length && r.lyrics) tr.l = String(r.lyrics).trim();
         return tr;
       });
