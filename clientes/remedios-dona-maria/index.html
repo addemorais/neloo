@@ -280,6 +280,111 @@
   .taken-list .tick{color:var(--green);font-weight:700;flex:none}
   .taken-list .when{margin-left:auto;color:var(--muted);font-size:16px;white-space:nowrap}
 
+  /* ---------- histórico: semana e mês ---------- */
+  .sr-only{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+  .history{margin-top:34px}
+  .history h2{font-size:28px;margin:0 0 6px}
+  .history .intro{margin:0 0 14px;color:var(--muted);font-size:18px}
+  .history-tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    background:var(--surface-2);border:1px solid var(--line);
+    border-radius:16px;padding:6px;
+  }
+  .history-tabs button{
+    appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:20px;
+    min-height:56px;padding:10px;border-radius:12px;cursor:pointer;
+    background:transparent;color:var(--muted);border:2px solid transparent;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .history-tabs button[aria-pressed="true"]{
+    background:var(--green);color:#fff;border-color:var(--green-dark);
+  }
+  .history-tabs button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .history-summary{margin:14px 0 4px;font-size:20px;font-weight:700}
+  .history-note{margin:0 0 14px;color:var(--muted);font-size:16px}
+
+  /* semana: uma linha por dia, domingo a sábado */
+  .week-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .week-day{
+    background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+    padding:12px 14px;box-shadow:var(--shadow);
+  }
+  .week-day-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .week-day-name{font-size:21px;font-weight:700}
+  .week-day-date{color:var(--muted);font-size:17px}
+  .week-day-status{
+    margin-left:auto;font-size:17px;font-weight:700;white-space:nowrap;
+    padding:3px 12px;border-radius:999px;background:var(--surface-2);color:var(--muted);
+  }
+  .week-day.quitado{border-color:var(--green);background:var(--green-soft)}
+  .week-day.quitado .week-day-status{background:var(--green);color:#fff}
+  .week-day.hoje{border-color:var(--green)}
+  .week-day.hoje .week-day-status{background:var(--green-soft);color:var(--green)}
+  .week-day.quitado.hoje .week-day-status{background:var(--green);color:#fff}
+  .week-day.parcial .week-day-status{background:var(--amber-soft);color:var(--amber)}
+  .week-day.futuro{opacity:.55;box-shadow:none}
+  .week-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .week-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:17px;font-weight:700;padding:6px 13px 6px 9px;border-radius:999px;
+    background:var(--surface-2);color:var(--muted);
+  }
+  .week-pill svg{width:20px;height:20px;flex:none}
+  .week-pill.p-manha{background:var(--manha-bg);color:var(--manha-ink)}
+  .week-pill.p-tarde{background:var(--tarde-bg);color:var(--tarde-ink)}
+  .week-pill.p-noite{background:var(--noite-bg);color:var(--noite-ink)}
+  .week-pill.complete{background:var(--green);color:#fff}
+  .week-total{margin-left:auto;align-self:center;font-size:19px;font-weight:700;white-space:nowrap}
+
+  /* mês: calendário */
+  .month-nav{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .month-nav[hidden]{display:none}
+  .month-nav button{
+    appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:24px;
+    width:56px;height:56px;flex:none;border-radius:14px;cursor:pointer;
+    background:var(--surface);color:var(--ink);border:2px solid var(--line);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .month-nav button:disabled{opacity:.35;cursor:default}
+  .month-nav button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .month-title{flex:1;text-align:center;font-size:23px;font-weight:700}
+  .month-title::first-letter{text-transform:uppercase}
+  .month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .month-dow{
+    text-align:center;font-size:15px;font-weight:700;color:var(--muted);
+    text-transform:uppercase;padding:2px 0;
+  }
+  .month-cell{
+    min-height:60px;border-radius:12px;padding:6px 2px;text-align:center;
+    background:var(--surface);border:2px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  }
+  .month-cell .d{font-size:19px;font-weight:700;line-height:1.1}
+  .month-cell .n{font-size:13px;font-weight:700;line-height:1.1;color:var(--muted)}
+  .month-cell.blank{background:transparent;border-color:transparent}
+  .month-cell.quitado{background:var(--green);border-color:var(--green-dark);color:#fff}
+  .month-cell.quitado .n{color:#d9f2df;font-size:16px}
+  .month-cell.parcial{background:var(--amber-soft);border-color:var(--amber)}
+  .month-cell.parcial .n{color:var(--amber)}
+  .month-cell.sem-registro{color:var(--muted)}
+  .month-cell.futuro{opacity:.45}
+  .month-cell.hoje{border-color:var(--green);border-width:3px}
+  .history-legend{
+    display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;
+    font-size:16px;color:var(--muted);
+  }
+  .history-legend span{display:inline-flex;align-items:center;gap:7px}
+  .history-legend .swatch{
+    width:18px;height:18px;border-radius:5px;flex:none;
+    background:var(--surface);border:2px solid var(--line);
+  }
+  .history-legend .swatch.quitado{background:var(--green);border-color:var(--green-dark)}
+  .history-legend .swatch.parcial{background:var(--amber-soft);border-color:var(--amber)}
+  .history-legend .swatch.hoje{border-color:var(--green);border-width:3px}
+
   /* ---------- glossário ---------- */
   .glossary{margin-top:34px}
   .glossary h2{font-size:28px;margin:0 0 6px}
@@ -414,6 +519,32 @@
     <ul class="taken-list" id="takenList"></ul>
   </section>
 
+  <section class="history" aria-labelledby="historyTitle">
+    <h2 id="historyTitle">Histórico</h2>
+    <p class="intro">Os dias quitados ficam guardados neste aparelho.</p>
+    <div class="history-tabs" role="group" aria-label="Ver histórico por semana ou por mês">
+      <button type="button" id="historyWeekBtn" aria-pressed="true">Semana</button>
+      <button type="button" id="historyMonthBtn" aria-pressed="false">Mês</button>
+    </div>
+    <p class="history-summary" id="historySummary"></p>
+    <p class="history-note">A semana renova todo domingo. O mês continua, sem apagar.</p>
+    <div id="historyWeek"></div>
+    <div id="historyMonth" hidden>
+      <div class="month-nav" id="monthNav">
+        <button type="button" id="monthPrev" aria-label="Mês anterior">‹</button>
+        <span class="month-title" id="monthTitle"></span>
+        <button type="button" id="monthNext" aria-label="Mês seguinte">›</button>
+      </div>
+      <div class="month-grid" id="monthGrid"></div>
+    </div>
+    <div class="history-legend" aria-hidden="true">
+      <span><span class="swatch quitado"></span>Quitado</span>
+      <span><span class="swatch parcial"></span>Parcial</span>
+      <span><span class="swatch"></span>Sem registro</span>
+      <span><span class="swatch hoje"></span>Hoje</span>
+    </div>
+  </section>
+
   <section class="glossary" aria-labelledby="glossaryTitle">
     <h2 id="glossaryTitle">Para que serve</h2>
     <p class="intro">Toque no nome.</p>
@@ -454,7 +585,7 @@
     <h2 id="noticeTitle">Aviso médico</h2>
     <p class="notice-text">As explicações são simples e gerais, tiradas das bulas, só para conhecer cada remédio. Elas <strong>não substituem a orientação do médico ou do farmacêutico</strong> e não dizem a dose nem o motivo exato no caso da Dona Maria.</p>
     <p class="notice-text">Não pare, troque ou mude nenhum remédio sem falar com o médico. Na dúvida, confira a receita ou fale com a farmácia.</p>
-    <p class="notice-text">As marcações ficam salvas neste aparelho e zeram sozinhas quando começa um dia novo.</p>
+    <p class="notice-text">As marcações ficam salvas neste aparelho e zeram sozinhas quando começa um dia novo. O histórico da semana e do mês fica guardado neste mesmo aparelho: a semana renova no domingo, sem apagar o mês.</p>
     <div class="row">
       <button type="button" id="noticeClose">Fechar</button>
     </div>
@@ -573,6 +704,7 @@
   };
 
   var STORAGE_KEY = "remedios-dona-maria-v1";
+  var HISTORY_KEY = "remedios-dona-maria-history-v1";
 
   function todayKey(d){
     d = d || new Date();
@@ -601,6 +733,58 @@
     });
   });
 
+  /* histórico: { days:{ "2026-12-23":{ taken:{...}, done:9, total:15,
+     periods:{ manha:{done:6,total:6}, tarde:{...}, noite:{...} } } } }
+     Guardado neste aparelho. A semana renova no domingo só na tela;
+     os dias do mês (e dos meses anteriores) não são apagados. */
+  var history = loadHistory();
+
+  function loadHistory(){
+    try{
+      var raw = localStorage.getItem(HISTORY_KEY);
+      if (raw){
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.days) return parsed;
+      }
+    }catch(e){ /* aparelho sem armazenamento: segue só na memória */ }
+    return { days: {} };
+  }
+
+  function saveHistory(){
+    try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); }catch(e){}
+  }
+
+  /* resumo de um dia a partir das marcações: total e por período */
+  function summarize(taken){
+    var periods = {};
+    var done = 0;
+    PERIODS.forEach(function(period){
+      var periodItems = items.filter(function(it){ return it.periodId === period.id; });
+      var periodDone = periodItems.filter(function(it){ return taken[it.id]; }).length;
+      periods[period.id] = { done: periodDone, total: periodItems.length };
+      done += periodDone;
+    });
+    return { done: done, total: items.length, periods: periods };
+  }
+
+  /* grava (ou atualiza) o dia no histórico. Dia sem nenhuma marcação e
+     sem registro anterior não entra: fica "sem registro", sem inventar
+     que foi esquecido. Se já tinha registro e desmarcou tudo, vira 0. */
+  function recordDay(dateKey, taken){
+    var count = Object.keys(taken || {}).length;
+    if (!count && !history.days[dateKey]) return;
+    var summary = summarize(taken || {});
+    var takenCopy = {};
+    Object.keys(taken || {}).forEach(function(id){ takenCopy[id] = taken[id]; });
+    history.days[dateKey] = {
+      taken: takenCopy,
+      done: summary.done,
+      total: summary.total,
+      periods: summary.periods
+    };
+    saveHistory();
+  }
+
   /* estado: { date:"2026-12-23", taken:{ id:"07:42" } } */
   var state = load();
 
@@ -609,8 +793,13 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (raw){
         var parsed = JSON.parse(raw);
-        if (parsed && parsed.date === todayKey() && parsed.taken){
-          return parsed;
+        if (parsed && parsed.taken){
+          if (parsed.date === todayKey()){
+            return parsed;
+          }
+          /* dia anterior guardado antes do histórico existir:
+             arquiva no histórico em vez de jogar fora */
+          if (parsed.date) recordDay(parsed.date, parsed.taken);
         }
       }
     }catch(e){ /* aparelho sem armazenamento: segue só na memória */ }
@@ -619,10 +808,13 @@
 
   function save(){
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+    recordDay(state.date, state.taken);
   }
 
   function ensureToday(){
     if (state.date !== todayKey()){
+      /* fecha o dia que passou no histórico e começa o novo zerado */
+      recordDay(state.date, state.taken);
       state = { date: todayKey(), taken: {} };
       save();
       renderAll();
@@ -793,7 +985,232 @@
       li.children[2].textContent = state.taken[item.id];
       list.appendChild(li);
     });
+
+    renderHistory();
   }
+
+  /* ---------- histórico: semana (dom–sáb) e mês ---------- */
+  var WEEKDAY_NAMES = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira",
+    "Quinta-feira","Sexta-feira","Sábado"];
+  var WEEKDAY_SHORT = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+  var MONTH_NAMES = ["janeiro","fevereiro","março","abril","maio","junho",
+    "julho","agosto","setembro","outubro","novembro","dezembro"];
+  var MONTH_SHORT = ["jan","fev","mar","abr","mai","jun",
+    "jul","ago","set","out","nov","dez"];
+
+  var historyMode = "week";
+  var viewMonth = null; /* primeiro dia do mês em exibição */
+
+  function parseKey(key){
+    var parts = key.split("-");
+    return new Date(+parts[0], +parts[1] - 1, +parts[2], 12);
+  }
+  function addDays(date, n){
+    var d = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+
+  /* situação de um dia: quitado / hoje / parcial / sem-registro / futuro.
+     Hoje lê as marcações ao vivo; os outros dias, o histórico guardado. */
+  function dayInfo(date){
+    var key = todayKey(date);
+    var today = todayKey();
+    var summary = null;
+    if (key === today){
+      summary = summarize(state.taken);
+    } else if (history.days[key]){
+      var record = history.days[key];
+      summary = (record.periods && typeof record.done === "number")
+        ? record
+        : summarize(record.taken || {});
+    }
+    var status;
+    if (key > today) status = "futuro";
+    else if (summary && summary.total > 0 && summary.done === summary.total) status = "quitado";
+    else if (key === today) status = "hoje";
+    else if (summary) status = "parcial";
+    else status = "sem-registro";
+    return { date: date, key: key, isToday: key === today, summary: summary, status: status };
+  }
+
+  var STATUS_LABEL = {
+    "quitado": "Quitado ✓",
+    "hoje": "Hoje",
+    "parcial": "Parcial",
+    "sem-registro": "Sem registro",
+    "futuro": "Ainda não"
+  };
+
+  function dayAriaLabel(info){
+    var label = WEEKDAY_NAMES[info.date.getDay()] + ", " +
+      info.date.getDate() + " de " + MONTH_NAMES[info.date.getMonth()] + ": " +
+      STATUS_LABEL[info.status].replace(" ✓", "").toLowerCase();
+    if (info.summary && info.status !== "futuro"){
+      label += ", " + info.summary.done + " de " + info.summary.total;
+      PERIODS.forEach(function(period){
+        var p = info.summary.periods[period.id];
+        if (p) label += ". " + period.title + " " + p.done + " de " + p.total;
+      });
+    }
+    return label + ".";
+  }
+
+  function renderWeek(){
+    var now = new Date();
+    var sunday = addDays(now, -now.getDay()); /* semana começa no domingo */
+    var list = document.createElement("ul");
+    list.className = "week-list";
+    var quitados = 0;
+
+    for (var i = 0; i < 7; i++){
+      var info = dayInfo(addDays(sunday, i));
+      if (info.status === "quitado") quitados++;
+
+      var li = document.createElement("li");
+      li.className = "week-day " + info.status +
+        (info.isToday && info.status === "quitado" ? " hoje" : "");
+      li.setAttribute("aria-label", dayAriaLabel(info));
+
+      var pills = PERIODS.map(function(period){
+        var p = info.summary ? info.summary.periods[period.id] : null;
+        var complete = !!(p && p.total > 0 && p.done === p.total && info.status !== "futuro");
+        var text = (p && info.status !== "futuro") ? p.done + "/" + p.total : "—";
+        return '<span class="week-pill p-' + period.id + (complete ? " complete" : "") + '">' +
+          '<span class="sr-only">' + period.title + '</span>' +
+          ICONS[period.icon] + text + (complete ? " ✓" : "") + "</span>";
+      }).join("");
+
+      var total = (info.summary && info.status !== "futuro")
+        ? info.summary.done + " de " + info.summary.total
+        : "—";
+
+      li.innerHTML =
+        '<div class="week-day-top" aria-hidden="true">' +
+          '<span class="week-day-name"></span>' +
+          '<span class="week-day-date"></span>' +
+          '<span class="week-day-status"></span>' +
+        "</div>" +
+        '<div class="week-pills" aria-hidden="true">' + pills +
+          '<span class="week-total"></span>' +
+        "</div>";
+      li.querySelector(".week-day-name").textContent = WEEKDAY_NAMES[info.date.getDay()];
+      li.querySelector(".week-day-date").textContent =
+        info.date.getDate() + " de " + MONTH_SHORT[info.date.getMonth()] + "." +
+        (info.isToday ? " · hoje" : "");
+      li.querySelector(".week-day-status").textContent = STATUS_LABEL[info.status];
+      li.querySelector(".week-total").textContent = total;
+      list.appendChild(li);
+    }
+
+    var box = document.getElementById("historyWeek");
+    box.innerHTML = "";
+    box.appendChild(list);
+    return quitados;
+  }
+
+  function renderMonth(){
+    var now = new Date();
+    if (!viewMonth) viewMonth = new Date(now.getFullYear(), now.getMonth(), 1, 12);
+    var year = viewMonth.getFullYear();
+    var month = viewMonth.getMonth();
+    var isCurrentMonth = year === now.getFullYear() && month === now.getMonth();
+
+    document.getElementById("monthTitle").textContent =
+      MONTH_NAMES[month] + " de " + year;
+    document.getElementById("monthNext").disabled = isCurrentMonth;
+    /* só volta até o mês do registro mais antigo guardado */
+    var keys = Object.keys(history.days).sort();
+    var earliest = keys.length ? parseKey(keys[0]) : now;
+    document.getElementById("monthPrev").disabled =
+      year < earliest.getFullYear() ||
+      (year === earliest.getFullYear() && month <= earliest.getMonth());
+
+    var grid = document.getElementById("monthGrid");
+    grid.innerHTML = "";
+    WEEKDAY_SHORT.forEach(function(name){
+      var dow = document.createElement("div");
+      dow.className = "month-dow";
+      dow.textContent = name;
+      grid.appendChild(dow);
+    });
+
+    var first = new Date(year, month, 1, 12);
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var quitados = 0;
+    var i, cell;
+
+    for (i = 0; i < first.getDay(); i++){
+      cell = document.createElement("div");
+      cell.className = "month-cell blank";
+      grid.appendChild(cell);
+    }
+    for (i = 1; i <= daysInMonth; i++){
+      var info = dayInfo(new Date(year, month, i, 12));
+      if (info.status === "quitado") quitados++;
+      cell = document.createElement("div");
+      cell.className = "month-cell " + info.status + (info.isToday ? " hoje" : "");
+      cell.setAttribute("aria-label", dayAriaLabel(info));
+      var n = "";
+      if (info.status === "quitado") n = "✓";
+      else if (info.summary && info.status !== "futuro") n = info.summary.done + "/" + info.summary.total;
+      else if (info.status === "sem-registro") n = "—";
+      cell.innerHTML = '<span class="d" aria-hidden="true"></span><span class="n" aria-hidden="true"></span>';
+      cell.querySelector(".d").textContent = String(i);
+      cell.querySelector(".n").textContent = n;
+      grid.appendChild(cell);
+    }
+    return quitados;
+  }
+
+  function renderHistory(){
+    var weekBtn = document.getElementById("historyWeekBtn");
+    var monthBtn = document.getElementById("historyMonthBtn");
+    var weekBox = document.getElementById("historyWeek");
+    var monthBox = document.getElementById("historyMonth");
+    var isWeek = historyMode === "week";
+
+    weekBtn.setAttribute("aria-pressed", String(isWeek));
+    monthBtn.setAttribute("aria-pressed", String(!isWeek));
+    weekBox.hidden = !isWeek;
+    monthBox.hidden = isWeek;
+
+    var quitados = isWeek ? renderWeek() : renderMonth();
+    var where = isWeek
+      ? "nesta semana"
+      : (viewMonth &&
+         viewMonth.getFullYear() === new Date().getFullYear() &&
+         viewMonth.getMonth() === new Date().getMonth()
+           ? "neste mês"
+           : "em " + MONTH_NAMES[viewMonth.getMonth()] + " de " + viewMonth.getFullYear());
+    document.getElementById("historySummary").textContent =
+      quitados === 0 ? "Nenhum dia quitado " + where + " ainda."
+      : quitados === 1 ? "1 dia quitado " + where + "."
+      : quitados + " dias quitados " + where + ".";
+  }
+
+  document.getElementById("historyWeekBtn").addEventListener("click", function(){
+    historyMode = "week";
+    renderHistory();
+  });
+  document.getElementById("historyMonthBtn").addEventListener("click", function(){
+    historyMode = "month";
+    renderHistory();
+  });
+  document.getElementById("monthPrev").addEventListener("click", function(){
+    if (!viewMonth) return;
+    viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, 1, 12);
+    renderHistory();
+  });
+  document.getElementById("monthNext").addEventListener("click", function(){
+    if (!viewMonth) return;
+    var now = new Date();
+    var next = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 1, 12);
+    if (next.getFullYear() > now.getFullYear() ||
+        (next.getFullYear() === now.getFullYear() && next.getMonth() > now.getMonth())) return;
+    viewMonth = next;
+    renderHistory();
+  });
 
   /* ---------- glossário: toque no nome abre a função ---------- */
   var infoOverlay = document.getElementById("infoOverlay");
