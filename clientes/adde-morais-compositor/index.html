@@ -161,6 +161,7 @@
   .agenda-sec{background:var(--offwhite-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
   .agenda-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px}
   .day-card{background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px; position:relative; overflow:hidden}
+  .day-card.day-today{outline:2px solid #d4af37; outline-offset:-2px}
   .day-card::after{content:""; position:absolute; top:0; left:0; right:0; height:4px; background:var(--gold)}
   .day-label{font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:var(--gold-dark)}
   @media (prefers-color-scheme: dark){ .day-label{color:var(--gold-2)} }
@@ -632,10 +633,8 @@
         <h2>Estação <em>Holding Adde Morais</em></h2>
         <div class="st-chips" aria-label="Como funciona a Estação Holding">
           <span class="st-chip"><strong id="stThemeInfo">🎵 Temática do dia · 18–20h</strong></span>
-          <span class="st-chip">⭐ lançamento 19h</span>
-          <span class="st-chip">📻 ao vivo pra todo mundo</span>
+          <span class="st-chip">📻 ao vivo</span>
           <span class="st-chip">🕐 Brasília</span>
-          <span class="st-chip" id="stVoltaInfo">🔁 volta ~9h</span>
         </div>
       </div>
       <div class="st-grid">
@@ -668,7 +667,7 @@
             <a class="money-btn money-btn-ghost" href="https://wa.me/5541995515334" target="_blank" rel="noopener" data-gravar="estacao">🎙 Quero gravar esta música</a>
             <button class="money-btn money-btn-gold" type="button" data-open-pix>♥ Contribuir</button>
           </div>
-          <p class="st-hint" id="stHint">📻 Ao vivo · mesmo ponto pra todo mundo</p>
+          <p class="st-hint" id="stHint">📻 Ao vivo</p>
           <div class="st-next">
             <h4>⏭ A seguir</h4>
             <div id="stNextList"></div>
@@ -679,13 +678,13 @@
         <div data-daypart="madrugada"><small>0H – 5H</small><strong>🌙 Madrugada</strong><p>Juan Montenegro · noir</p></div>
         <div data-daypart="manha"><small>5H – 11H</small><strong>☀️ Manhã</strong><p>Sertanejo · modão</p></div>
         <div data-daypart="tarde"><small>11H – 18H</small><strong>🔥 Tarde</strong><p>Pagode · samba · forró</p></div>
-        <div data-daypart="tema"><small id="stThemeCardWhen">TODO DIA · 18H – 20H</small><strong id="stThemeCardName">⭐ Temática do dia</strong><p id="stThemeCardText">⭐ lançamento 19h</p></div>
+        <div data-daypart="tema"><small id="stThemeCardWhen">TODO DIA · 18H – 20H</small><strong id="stThemeCardName">⭐ Temática do dia</strong><p id="stThemeCardText"></p></div>
         <div data-daypart="noite"><small>20H – 0H</small><strong>🌌 Noite</strong><p>Noite Addentro · histórias</p></div>
       </div>
       <div class="st-chips st-note-chips" aria-label="Sobre as obras da estação">
-        <span class="st-chip">🎭 intérpretes virtuais</span>
-        <span class="st-chip">🎙️ pra gravar: sob acordo</span>
-        <span class="st-chip">© obras protegidas e registradas</span>
+        <span class="st-chip">🎭 virtuais</span>
+        <span class="st-chip">🎙️ sob acordo</span>
+        <span class="st-chip">© protegidas</span>
       </div>
       <div class="st-back-wrap">
         <button class="st-back-btn" id="stBackBtn" type="button">← Voltar ao site</button>
@@ -721,55 +720,55 @@
       <div class="reveal">
         <p class="kicker">Toda semana · Instagram e Estação Holding</p>
         <h2>Agenda <em>semanal</em></h2>
-        <p class="lead">🗓️ Um tema por dia · 🕕 18–20h na Estação · ⭐ 19h estreia primeiro na rádio</p>
+        <p class="lead">🗓️ Um tema por dia · 🕕 18–20h</p>
       </div>
       <div class="agenda-grid">
-        <article class="day-card reveal">
+        <article class="day-card reveal" data-weekday="1">
           <span class="day-label">Segunda-feira</span>
           <h3>Segunda Latina</h3>
-          <p>Faixas em espanhol, levando as histórias do Adde pra além da fronteira da língua.</p>
-          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
+          <p>💃 Espanhol</p>
+          <p class="day-when">🕕 18–20h</p>
         </article>
-        <article class="day-card reveal">
+        <article class="day-card reveal" data-weekday="2">
           <span class="day-label">Terça-feira</span>
           <h3>Terça Abençoada</h3>
-          <p>Vozes da Bíblia — histórias bíblicas em forma de canção.</p>
-          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
+          <p>🙏 Vozes da Bíblia</p>
+          <p class="day-when">🕕 18–20h</p>
         </article>
-        <article class="day-card reveal">
+        <article class="day-card reveal" data-weekday="3">
           <span class="day-label">Quarta-feira</span>
           <h3>Quarta Sertaneja</h3>
-          <p>Sertanejo, sofrência e modão de viola: raiz e sentimento.</p>
-          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
+          <p>🤠 Sertanejo · sofrência · modão</p>
+          <p class="day-when">🕕 18–20h</p>
         </article>
-        <article class="day-card reveal">
+        <article class="day-card reveal" data-weekday="4">
           <span class="day-label">Quinta-feira</span>
           <h3>Quinta Pop</h3>
-          <p>Pop, emoção e pista na medida.</p>
-          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
+          <p>🎤 Pop · pista</p>
+          <p class="day-when">🕕 18–20h</p>
         </article>
-        <article class="day-card reveal">
+        <article class="day-card reveal" data-weekday="5">
           <span class="day-label">Sexta-feira</span>
           <h3>Sexta Samba e Pagode</h3>
-          <p>Roda, sorriso e coração pra abrir o fim de semana.</p>
-          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
+          <p>🥁 Samba · pagode</p>
+          <p class="day-when">🕕 18–20h</p>
         </article>
-        <article class="day-card reveal">
+        <article class="day-card reveal" data-weekday="6">
           <span class="day-label">Sábado</span>
           <h3>Sábado Retrô</h3>
-          <p>Flashback e dance retrô, brilho dos anos 80.</p>
-          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
+          <p>🪩 Flashback · anos 80</p>
+          <p class="day-when">🕕 18–20h</p>
         </article>
-        <article class="day-card reveal">
+        <article class="day-card reveal" data-weekday="0">
           <span class="day-label">Domingo</span>
           <h3>Domingo Forró</h3>
-          <p>Forró e piseiro pra fechar a semana dançando.</p>
-          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
+          <p>🪗 Forró · piseiro</p>
+          <p class="day-when">🕕 18–20h</p>
         </article>
         <article class="day-card reveal">
           <span class="day-label">Onde acompanhar</span>
           <h3>No Instagram</h3>
-          <p>⭐ Estreia 19h na Estação · depois no perfil</p>
+          <p>📻 Estação · 📱 perfil</p>
           <p style="margin-top:12px"><a href="https://www.instagram.com/addemoraiscompositor/" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline; text-underline-offset:3px">Seguir @addemoraiscompositor ↗</a></p>
         </article>
       </div>
@@ -880,7 +879,7 @@
         <a class="contato-card reveal" href="https://www.instagram.com/addemoraiscompositor/" target="_blank" rel="noopener">
           <small>Instagram</small>
           <strong>@addemoraiscompositor</strong>
-          <p>⭐ Lançamentos da semana →</p>
+          <p>📱 Seguir →</p>
         </a>
         <a class="contato-card reveal" href="https://streamingaddemorais.online" target="_blank" rel="noopener">
           <small>Streaming oficial</small>
@@ -2217,14 +2216,14 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     return map[t.g] || '#MusicaAutoral';
   }
   function agendaHint(t){
-    if(t.a==='Vozes da Bíblia' || t.g==='Gospel') return 'Na sua agenda, terça-feira é Terça Abençoada — Vozes da Bíblia, com bloco das 18h às 20h na Estação e lançamento às 19h.';
-    if(t.g==='Espanhol' || t.g==='Bolero') return 'Na sua agenda, espanhol é segunda-feira — Segunda Latina, com bloco das 18h às 20h na Estação e lançamento às 19h.';
-    if(t.g==='Sertanejo' || t.g==='Sofrência') return 'Na sua agenda, sertanejo é quarta-feira — Quarta Sertaneja, com bloco das 18h às 20h na Estação e lançamento às 19h.';
-    if(t.g==='Pop') return 'Na sua agenda, pop é quinta-feira — Quinta Pop, com bloco das 18h às 20h na Estação e lançamento às 19h.';
-    if(t.g==='Samba' || t.g==='Pagode' || t.g==='Samba/Pagode') return 'Na sua agenda, samba e pagode são da sexta-feira — Sexta Samba e Pagode, com bloco das 18h às 20h na Estação e lançamento às 19h.';
-    if(t.a==='Nostalgic Glow Band' || t.g==='Retrô' || t.g==='Retro' || t.g==='Dance' || t.g==='Flashback' || t.g==='Synthpop') return 'Na sua agenda, flashback e dance retrô são do sábado — Sábado Retrô, com bloco das 18h às 20h na Estação e lançamento às 19h.';
-    if(t.g==='Forró' || t.g==='Piseiro') return 'Na sua agenda, forró e piseiro são do domingo — Domingo Forró, com bloco das 18h às 20h na Estação e lançamento às 19h.';
-    return 'Na sua agenda, cada dia tem sua temática, com bloco das 18h às 20h na Estação e lançamento às 19h, primeiro na rádio.';
+    if(t.a==='Vozes da Bíblia' || t.g==='Gospel') return 'Na sua agenda, terça-feira é Terça Abençoada — Vozes da Bíblia, 18h–20h na Estação.';
+    if(t.g==='Espanhol' || t.g==='Bolero') return 'Na sua agenda, espanhol é segunda-feira — Segunda Latina, 18h–20h na Estação.';
+    if(t.g==='Sertanejo' || t.g==='Sofrência') return 'Na sua agenda, sertanejo é quarta-feira — Quarta Sertaneja, 18h–20h na Estação.';
+    if(t.g==='Pop') return 'Na sua agenda, pop é quinta-feira — Quinta Pop, 18h–20h na Estação.';
+    if(t.g==='Samba' || t.g==='Pagode' || t.g==='Samba/Pagode') return 'Na sua agenda, samba e pagode são da sexta-feira — Sexta Samba e Pagode, 18h–20h na Estação.';
+    if(t.a==='Nostalgic Glow Band' || t.g==='Retrô' || t.g==='Retro' || t.g==='Dance' || t.g==='Flashback' || t.g==='Synthpop') return 'Na sua agenda, flashback e dance retrô são do sábado — Sábado Retrô, 18h–20h na Estação.';
+    if(t.g==='Forró' || t.g==='Piseiro') return 'Na sua agenda, forró e piseiro são do domingo — Domingo Forró, 18h–20h na Estação.';
+    return 'Na sua agenda, cada dia tem sua temática, 18h–20h na Estação.';
   }
   function makeCaption(t, st){
     var phrase = (st.custom||st.phrase||'').trim();
@@ -2679,30 +2678,30 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   var STATION_THEMES = [
     {name:'Domingo Forró', icon:'🪗', article:'do', dia:'domingo', pool:'só forró e piseiro',
      genres:['Forró','Piseiro'], artists:['Forró É Ddemais'],
-     desc:'18–20h · ⭐ 19h'},
+     desc:'18–20h'},
     {name:'Segunda Latina', icon:'💃', article:'da', dia:'segunda-feira', pool:'só faixas em espanhol',
      genres:['Espanhol'], artists:['Cereza'],
-     desc:'18–20h · ⭐ 19h'},
+     desc:'18–20h'},
     {name:'Terça Abençoada', icon:'🙏', article:'da', dia:'terça-feira', pool:'só os episódios da Terça Abençoada',
      genres:[], artists:[],
      titles:['Pedro','Bartimeu','Levanta e Sai','30 Moedas','Pilatos e o Ladrão','O Arrependido'],
      launchTitle:'Maria Imaculada (inglês)',
-     desc:'18–20h · ⭐ 19h'},
+     desc:'18–20h'},
     {name:'Quarta Sertaneja', icon:'🤠', article:'da', dia:'quarta-feira', pool:'só sertanejo e sofrência',
      genres:['Sertanejo','Sofrência'], artists:['Addmissão Sertaneja'],
-     desc:'18–20h · ⭐ 19h'},
+     desc:'18–20h'},
     {name:'Quinta Pop', icon:'🎤', article:'da', dia:'quinta-feira', pool:'só pop',
      genres:['Pop'], artists:['Sandrina','Banda Addeante','Morales'],
-     desc:'18–20h · ⭐ 19h'},
+     desc:'18–20h'},
     {name:'Sexta Samba e Pagode', icon:'🥁', article:'da', dia:'sexta-feira', pool:'só samba e pagode',
      genres:['Samba/Pagode','Samba','Pagode'], artists:[],
-     desc:'18–20h · ⭐ 19h'},
+     desc:'18–20h'},
     {name:'Sábado Retrô', icon:'🪩', article:'do', dia:'sábado', pool:'só flashback e dance retrô',
      genres:['Retrô','Retro','Dance','Flashback','Synthpop'], artists:['Nostalgic Glow Band'],
      fbGenres:['Pop'], fbArtists:['Sandrina','Banda Addeante','Morales'],
      fbPool:'clima retrô anos 80',
-     fbDesc:'18–20h · ⭐ 19h',
-     desc:'18–20h · ⭐ 19h'}
+     fbDesc:'18–20h',
+     desc:'18–20h'}
   ];
   var stationThemeToday = STATION_THEMES[new Date(spDayNumber() * 86400000).getUTCDay()];
   function stationThemeForDay(dayNumber){
@@ -2831,8 +2830,53 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     $('stThemeInfo').textContent = (theme.icon || '🎵') + ' ' + theme.name + ' · 18–20h';
     $('stThemeCardWhen').textContent = 'HOJE · 18H – 20H';
     $('stThemeCardName').textContent = theme.name;
-    $('stThemeCardText').textContent = pool.charAt(0).toUpperCase() + pool.slice(1) + ' · ⭐ 19h';
+    $('stThemeCardText').textContent = pool.charAt(0).toUpperCase() + pool.slice(1);
+    var wd = new Date(dayNumber * 86400000).getUTCDay();
+    document.querySelectorAll('.day-card[data-weekday]').forEach(function(card){
+      var isToday = +card.getAttribute('data-weekday') === wd;
+      card.classList.toggle('day-today', isToday);
+      var label = card.querySelector('.day-label');
+      if(label){
+        var base = label.getAttribute('data-base') || label.textContent.replace(/ · HOJE$/, '');
+        label.setAttribute('data-base', base);
+        label.textContent = isToday ? base + ' · HOJE' : base;
+      }
+    });
   }
+  /* Virada do dia sem recarregar: à meia-noite de Brasília tema,
+     card HOJE e grade trocam sozinhos (timer + volta pra tela).
+     Grade semanal fixa: seg Latina, ter Abençoada, qua Sertaneja,
+     qui Pop, sex Samba e Pagode, sáb Retrô, dom Forró. */
+  var stationThemeDayShown = null, stationThemeTimer = null;
+  function scheduleStationThemeRollover(){
+    if(stationThemeTimer) clearTimeout(stationThemeTimer);
+    var p = spParts(new Date());
+    var secsLeft = 86400 - ((p.hour||0)*3600 + (p.minute||0)*60 + (p.second||0));
+    stationThemeTimer = setTimeout(function(){
+      var day = spDayNumber();
+      if(day !== stationThemeDayShown){
+        stationThemeDayShown = day;
+        renderStationTheme(day);
+        ensureStationSchedule();
+        if(typeof renderFeatured === 'function') renderFeatured();
+      }
+      scheduleStationThemeRollover();
+    }, secsLeft*1000 + 1000);
+  }
+  function stationThemeCheckDay(){
+    var day = spDayNumber();
+    if(stationThemeDayShown !== null && day !== stationThemeDayShown){
+      stationThemeDayShown = day;
+      renderStationTheme(day);
+      ensureStationSchedule();
+    }
+    scheduleStationThemeRollover();
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) stationThemeCheckDay();
+  });
+  window.addEventListener('pageshow', stationThemeCheckDay);
+  window.addEventListener('focus', stationThemeCheckDay);
 
   function stationTrackDur(t){
     var s = (ORIG[t.id] && ORIG[t.id].s && ORIG[t.id].s.length) ? ORIG[t.id].s : t.s;
@@ -3056,6 +3100,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var prevSlot = stationCurrentSlot;
     var prevDay = stationKey ? stationKey.split('|')[0] : '';
     stationKey = key;
+    stationThemeDayShown = day;
     renderStationTheme(day);
     stationSlots = buildStationSchedule(day);
     stationLineIdx = -2;
@@ -3081,13 +3126,6 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     } else {
       stationSlotIdx = -1; stationShownIdx = -1; stationShownSlot = null;
     }
-    var voltaSec = 0;
-    TRACKS.forEach(function(t){ voltaSec += stationTrackDur(t); });
-    var vAvg = VINHETAS.reduce(function(a, v){ return a + v.dur; }, 0) / VINHETAS.length;
-    voltaSec += Math.ceil(TRACKS.length / 2) * vAvg;
-    var vh = Math.floor(voltaSec / 3600), vm = Math.round((voltaSec % 3600) / 60);
-    if(vm === 60){ vh++; vm = 0; }
-    $('stVoltaInfo').textContent = '🔁 volta ~' + vh + 'h' + (vm < 10 ? '0' : '') + vm;
   }
   function stationNowSec(){
     var now = new Date(), p = spParts(now);
@@ -3144,7 +3182,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var hour = Math.floor(slot.start / 3600) % 24;
     var part = stationDaypart(hour);
     var partId = part.id, partLabel = part.label;
-    if(slot.tag === 'lancamento'){ partId = 'tema'; partLabel = 'Lançamento ' + stationThemeToday.article + ' ' + stationThemeToday.name + ' — estreia do dia, às 19h'; }
+    if(slot.tag === 'lancamento'){ partId = 'tema'; partLabel = stationThemeToday.name + ' · 18h–20h'; }
     else if(slot.tag === 'tema'){ partId = 'tema'; partLabel = stationThemeToday.name + ' — ' + stationThemeToday.pool + ', das 18h às 20h'; }
     $('stDaypart').textContent = '🕐 ' + partLabel;
     document.querySelectorAll('#stGrade > div').forEach(function(el){
@@ -3152,7 +3190,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     });
     if(slot.kind === 'vinheta'){
       var v = VINHETAS[slot.v];
-      $('stTitle').textContent = 'Vinheta do apresentador';
+      $('stTitle').textContent = '📻 Estação Holding';
       $('stArtist').textContent = 'Estação Holding Adde Morais · ' + v.code + (v.master ? ' master' : '');
       $('stIdentText').textContent = '“' + v.texto + '”';
       $('stIdent').classList.add('on');
@@ -3189,12 +3227,12 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       if(s.kind === 'vinheta'){
         html += '<div class="st-next-row"><time>' + stationFmtClock(shownStart) + '</time>'
           + '<span class="st-next-vinh" aria-hidden="true">📻</span>'
-          + '<div><strong>Vinheta do apresentador</strong><span>Estação Holding Adde Morais · ' + VINHETAS[s.v].code + '</span></div></div>';
+          + '<div><strong>📻 Estação Holding</strong><span>Adde Morais</span></div></div>';
       } else {
         var nt = stationSlotTrack(s);
         html += '<div class="st-next-row"><time>' + stationFmtClock(shownStart) + '</time>'
           + '<img src="' + esc(nt.c) + '" alt="" loading="lazy">'
-          + '<div><strong>' + esc(cleanTitle(nt.t)) + '</strong><span>' + (s.tag === 'lancamento' ? 'Lançamento ' + stationThemeToday.article + ' ' + stationThemeToday.name + ' · ' : '') + esc(nt.a) + ' · ' + esc(nt.g) + '</span></div></div>';
+          + '<div><strong>' + esc(cleanTitle(nt.t)) + '</strong><span>' + (s.tag === 'lancamento' ? stationThemeToday.name + ' · ' : '') + esc(nt.a) + ' · ' + esc(nt.g) + '</span></div></div>';
       }
     }
     $('stNextList').innerHTML = html;
@@ -3937,6 +3975,9 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   });
   stationTick();
   setInterval(stationTick, 250);
+  stationThemeDayShown = spDayNumber();
+  renderStationTheme(stationThemeDayShown);
+  scheduleStationThemeRollover();
 
   applyOverlays();
   renderChips(); renderFeatured(); renderList();
