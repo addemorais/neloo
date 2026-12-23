@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Remédios da Dona Maria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f3;
+    --surface:#ffffff;
+    --surface-2:#eef2ec;
+    --ink:#17211a;
+    --muted:#5a6a5e;
+    --line:#d8e0d7;
+    --green:#137333;
+    --green-dark:#0d5c29;
+    --green-soft:#e2f2e5;
+    --amber:#b45309;
+    --amber-soft:#fdf0dc;
+    --teal:#0f766e;
+    --teal-soft:#dcf2ef;
+    --indigo:#4338ca;
+    --indigo-soft:#e6e5fb;
+    --warn-bg:#fff4d6;
+    --warn-ink:#7a5200;
+    --shadow:0 2px 10px rgba(23,33,26,.07);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121713;
+      --surface:#1d2620;
+      --surface-2:#242f27;
+      --ink:#f0f5f0;
+      --muted:#a9b8ac;
+      --line:#334138;
+      --green:#2f9e57;
+      --green-dark:#1e7a40;
+      --green-soft:#1d3524;
+      --amber:#f2b35c;
+      --amber-soft:#3a2c16;
+      --teal:#4fd1c5;
+      --teal-soft:#173734;
+      --indigo:#a5b4fc;
+      --indigo-soft:#27264a;
+      --warn-bg:#3d3413;
+      --warn-ink:#ffd97a;
+      --shadow:0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:19px;
+    line-height:1.4;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:20px 16px 40px}
+
+  /* ---------- topo ---------- */
+  header{padding:8px 2px 4px}
+  .eyebrow{
+    font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--green);margin:0 0 4px;
+  }
+  h1{font-size:clamp(30px,7.5vw,42px);line-height:1.12;margin:0;font-weight:700}
+  .today{margin:10px 0 0;color:var(--muted);font-size:18px}
+  .today::first-letter{text-transform:uppercase}
+  .hint{
+    margin:16px 0 0;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px 16px;font-size:18px;box-shadow:var(--shadow);
+  }
+  .hint strong{color:var(--green)}
+
+  /* ---------- progresso geral ---------- */
+  .overall{
+    margin-top:16px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+  }
+  .overall-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .overall-top .label{font-size:17px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .overall-count{font-size:30px;font-weight:700}
+  .overall-count small{font-size:19px;color:var(--muted);font-weight:400}
+  .bar{height:16px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:10px}
+  .bar > div{
+    height:100%;width:0%;border-radius:999px;background:var(--green);
+    transition:width .35s ease;
+  }
+  .overall-msg{margin:10px 0 0;font-size:18px;color:var(--muted)}
+  .overall.done .overall-msg{color:var(--green);font-weight:700;font-size:20px}
+
+  /* ---------- períodos ---------- */
+  section.period{margin-top:30px}
+  .period-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .period-icon{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;
+  }
+  .period-icon svg{width:28px;height:28px}
+  .period-manha .period-icon{background:var(--amber-soft);color:var(--amber)}
+  .period-tarde .period-icon{background:var(--teal-soft);color:var(--teal)}
+  .period-noite .period-icon{background:var(--indigo-soft);color:var(--indigo)}
+  .period-head h2{font-size:30px;margin:0;line-height:1.1}
+  .period-count{margin-left:auto;font-size:19px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .period-count.complete{color:var(--green)}
+  .period-bar{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:12px 0 14px}
+  .period-bar > div{height:100%;width:0%;border-radius:999px;transition:width .35s ease}
+  .period-manha .period-bar > div{background:var(--amber)}
+  .period-tarde .period-bar > div{background:var(--teal)}
+  .period-noite .period-bar > div{background:var(--indigo)}
+
+  .meds{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:640px){ .meds{grid-template-columns:1fr 1fr} }
+
+  /* ---------- cada comprimido ---------- */
+  .med{
+    appearance:none;-webkit-appearance:none;
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    min-height:84px;padding:14px 16px;
+    background:var(--surface);color:var(--ink);
+    border:2px solid var(--line);border-radius:var(--radius);
+    font:inherit;cursor:pointer;box-shadow:var(--shadow);
+    transition:background .18s ease,border-color .18s ease,color .18s ease,transform .08s ease;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  .med:active{transform:scale(.985)}
+  .med:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .med .pill-ico{
+    width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--surface-2);color:var(--muted);
+  }
+  .med .pill-ico svg{width:26px;height:26px}
+  .med .texts{flex:1;min-width:0}
+  .med .name{display:block;font-size:24px;font-weight:700;line-height:1.15;overflow-wrap:break-word}
+  .med .sub{display:block;font-size:17px;color:var(--muted);margin-top:2px}
+  .med .check{
+    width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+    border:3px solid var(--line);color:transparent;background:transparent;
+  }
+  .med .check svg{width:24px;height:24px}
+  .badge{
+    display:inline-block;vertical-align:middle;margin-left:8px;
+    font-size:14px;font-weight:700;padding:2px 9px;border-radius:999px;
+    background:var(--warn-bg);color:var(--warn-ink);
+  }
+
+  .med.taken{background:var(--green);border-color:var(--green-dark);color:#fff}
+  .med.taken .name{text-decoration:line-through;text-decoration-thickness:3px}
+  .med.taken .sub{color:#d9f2df}
+  .med.taken .pill-ico{background:rgba(255,255,255,.22);color:#fff}
+  .med.taken .check{background:#fff;border-color:#fff;color:var(--green-dark)}
+  .med.taken .badge{background:rgba(255,255,255,.25);color:#fff}
+
+  /* ---------- já tomados ---------- */
+  .taken-box{
+    margin-top:34px;background:var(--green-soft);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 18px;
+  }
+  .taken-box h2{margin:0 0 6px;font-size:24px}
+  .taken-box .empty{margin:0;color:var(--muted);font-size:18px}
+  .taken-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+  .taken-list li{
+    display:flex;align-items:center;gap:10px;font-size:19px;
+    background:var(--surface);border-radius:12px;padding:10px 14px;
+  }
+  .taken-list .tick{color:var(--green);font-weight:700;flex:none}
+  .taken-list .when{margin-left:auto;color:var(--muted);font-size:16px;white-space:nowrap}
+
+  /* ---------- rodapé / ações ---------- */
+  .actions{margin-top:26px;display:grid;gap:12px}
+  .restart{
+    appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:20px;
+    min-height:64px;padding:14px 18px;border-radius:var(--radius);cursor:pointer;
+    background:var(--surface);color:var(--ink);border:2px solid var(--line);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .restart:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .note{margin:18px 2px 0;color:var(--muted);font-size:16px}
+  .note p{margin:0 0 6px}
+
+  /* ---------- confirmação ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(10,16,12,.55);
+    display:none;place-items:end center;z-index:50;padding:16px;
+    padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .overlay.open{display:grid}
+  .dialog{
+    background:var(--surface);color:var(--ink);border-radius:20px;
+    padding:22px;width:100%;max-width:460px;box-shadow:0 18px 50px rgba(0,0,0,.3);
+  }
+  .dialog h2{margin:0 0 8px;font-size:25px}
+  .dialog p{margin:0 0 18px;color:var(--muted);font-size:18px}
+  .dialog .row{display:grid;gap:10px}
+  .dialog button{
+    appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:19px;
+    min-height:58px;border-radius:14px;cursor:pointer;border:2px solid var(--line);
+    background:var(--surface);color:var(--ink);touch-action:manipulation;
+  }
+  .dialog button.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+  @media (prefers-reduced-motion:reduce){
+    .bar > div,.period-bar > div,.med{transition:none}
+    .med:active{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Remédios de todos os dias</p>
+    <h1>Dona Maria Aparecida Félix</h1>
+    <p class="today" id="todayLabel"></p>
+    <p class="hint">Toque em cada comprimido <strong>depois que ela tomar</strong> — ele fica verde e riscado. Tocou errado? Toque de novo para desmarcar.</p>
+  </header>
+
+  <div class="overall" id="overallBox">
+    <div class="overall-top">
+      <span class="label">Progresso de hoje</span>
+      <span class="overall-count"><span id="overallDone">0</span> <small>de <span id="overallTotal">0</span> comprimidos</small></span>
+    </div>
+    <div class="bar" role="progressbar" id="overallBar" aria-label="Progresso de hoje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="overallFill"></div></div>
+    <p class="overall-msg" id="overallMsg"></p>
+  </div>
+
+  <main id="periods"></main>
+
+  <section class="taken-box" aria-labelledby="takenTitle">
+    <h2 id="takenTitle">Já tomados hoje</h2>
+    <p class="empty" id="takenEmpty">Nenhum ainda. Conforme ela for tomando, os remédios aparecem aqui.</p>
+    <ul class="taken-list" id="takenList"></ul>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="restart" id="restartBtn">Recomeçar o dia (desmarcar tudo)</button>
+  </div>
+
+  <footer class="note">
+    <p>As marcações ficam salvas neste aparelho e zeram sozinhas quando começa um dia novo.</p>
+    <p>Se tiver dúvida sobre algum remédio, confira a receita ou fale com a farmácia.</p>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog">
+    <h2 id="dialogTitle">Desmarcar tudo?</h2>
+    <p>Todos os comprimidos marcados hoje voltam a ficar em branco, como no começo do dia.</p>
+    <div class="row">
+      <button type="button" class="danger" id="confirmRestart">Sim, desmarcar tudo</button>
+      <button type="button" id="cancelRestart">Não, manter como está</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Lista corrigida — cada comprimido é um item clicável.
+     Quantidade 2 = dois itens separados. Sem dose em mg. */
+  var PERIODS = [
+    { id:"manha", title:"Manhã", icon:"sun", meds:[
+      { name:"Enalapril",        qty:1 },
+      { name:"Hidroclorotiazida",qty:1 },
+      { name:"Carvedilol",       qty:1 },
+      { name:"Gliclazida",       qty:2 },
+      { name:"Metformina (Glifage)", qty:2 },
+      { name:"Codein",           qty:1, note:"conferir nome" }
+    ]},
+    { id:"tarde", title:"Tarde", icon:"cloudSun", meds:[
+      { name:"Forxiga", qty:1 },
+      { name:"AAS",     qty:1 }
+    ]},
+    { id:"noite", title:"Noite", icon:"moon", meds:[
+      { name:"Enalapril",            qty:1 },
+      { name:"Sinvastatina",         qty:1 },
+      { name:"Metformina (Glifage)", qty:1 },
+      { name:"Paracetamol",          qty:1 }
+    ]}
+  ];
+
+  var ICONS = {
+    sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    cloudSun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2M4.9 4.9l1.4 1.4M2 12h2"/><circle cx="10" cy="9" r="3"/><path d="M8 21h10.5a3.5 3.5 0 0 0 .4-6.97A5 5 0 0 0 9.2 16 3 3 0 0 0 8 21z"/></svg>',
+    moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',
+    pill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="M7 7l7 7"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>'
+  };
+
+  var STORAGE_KEY = "remedios-dona-maria-v1";
+
+  function todayKey(d){
+    d = d || new Date();
+    var m = String(d.getMonth()+1).padStart(2,"0");
+    var day = String(d.getDate()).padStart(2,"0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  /* itens achatados: um por comprimido */
+  var items = [];
+  PERIODS.forEach(function(period){
+    period.meds.forEach(function(med){
+      for (var i = 1; i <= med.qty; i++){
+        items.push({
+          id: period.id + "-" + med.name.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + i,
+          periodId: period.id,
+          periodTitle: period.title,
+          name: med.name,
+          note: med.note || null,
+          index: i,
+          qty: med.qty
+        });
+      }
+    });
+  });
+
+  /* estado: { date:"2026-12-23", taken:{ id:"07:42" } } */
+  var state = load();
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.date === todayKey() && parsed.taken){
+          return parsed;
+        }
+      }
+    }catch(e){ /* aparelho sem armazenamento: segue só na memória */ }
+    return { date: todayKey(), taken: {} };
+  }
+
+  function save(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function ensureToday(){
+    if (state.date !== todayKey()){
+      state = { date: todayKey(), taken: {} };
+      save();
+      renderAll();
+    }
+  }
+
+  /* ---------- montagem da tela ---------- */
+  var periodsEl = document.getElementById("periods");
+  var buttons = {};        /* id -> botão */
+  var periodEls = {};      /* periodId -> {count, fill} */
+
+  PERIODS.forEach(function(period){
+    var section = document.createElement("section");
+    section.className = "period period-" + period.id;
+    section.setAttribute("aria-labelledby", "title-" + period.id);
+
+    var head = document.createElement("div");
+    head.className = "period-head";
+    head.innerHTML =
+      '<span class="period-icon">' + ICONS[period.icon] + '</span>' +
+      '<h2 id="title-' + period.id + '">' + period.title + '</h2>' +
+      '<span class="period-count"></span>';
+    section.appendChild(head);
+
+    var bar = document.createElement("div");
+    bar.className = "period-bar";
+    bar.innerHTML = "<div></div>";
+    section.appendChild(bar);
+
+    var grid = document.createElement("div");
+    grid.className = "meds";
+
+    items.filter(function(it){ return it.periodId === period.id; }).forEach(function(item){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "med";
+      btn.setAttribute("aria-pressed", "false");
+
+      var sub = item.qty > 1
+        ? "Comprimido " + item.index + " de " + item.qty
+        : "1 comprimido";
+
+      btn.innerHTML =
+        '<span class="pill-ico">' + ICONS.pill + '</span>' +
+        '<span class="texts">' +
+          '<span class="name"></span>' +
+          '<span class="sub"></span>' +
+        '</span>' +
+        '<span class="check">' + ICONS.check + '</span>';
+
+      var nameEl = btn.querySelector(".name");
+      nameEl.textContent = item.name;
+      if (item.note){
+        var badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = item.note;
+        nameEl.appendChild(badge);
+      }
+      btn.querySelector(".sub").textContent = sub;
+      btn.dataset.sub = sub;
+
+      btn.addEventListener("click", function(){ toggle(item); });
+      buttons[item.id] = btn;
+      grid.appendChild(btn);
+    });
+
+    section.appendChild(grid);
+    periodsEl.appendChild(section);
+    periodEls[period.id] = {
+      count: head.querySelector(".period-count"),
+      fill: bar.querySelector("div")
+    };
+  });
+
+  function toggle(item){
+    ensureToday();
+    if (state.taken[item.id]){
+      delete state.taken[item.id];
+    } else {
+      var now = new Date();
+      state.taken[item.id] =
+        String(now.getHours()).padStart(2,"0") + ":" +
+        String(now.getMinutes()).padStart(2,"0");
+      if (navigator.vibrate) { try{ navigator.vibrate(30); }catch(e){} }
+    }
+    save();
+    renderAll();
+  }
+
+  function renderAll(){
+    var totalDone = 0;
+
+    PERIODS.forEach(function(period){
+      var periodItems = items.filter(function(it){ return it.periodId === period.id; });
+      var done = 0;
+      periodItems.forEach(function(item){
+        var btn = buttons[item.id];
+        var takenAt = state.taken[item.id];
+        if (takenAt){
+          done++;
+          btn.classList.add("taken");
+          btn.setAttribute("aria-pressed", "true");
+          btn.setAttribute("aria-label",
+            item.name + ", " + period.title + ", já tomado às " + takenAt + ". Toque para desmarcar.");
+          btn.querySelector(".sub").textContent = "Tomado às " + takenAt;
+        } else {
+          btn.classList.remove("taken");
+          btn.setAttribute("aria-pressed", "false");
+          btn.setAttribute("aria-label",
+            item.name + ", " + period.title + ", " + btn.dataset.sub + ". Toque para marcar como tomado.");
+          btn.querySelector(".sub").textContent = btn.dataset.sub;
+        }
+      });
+      totalDone += done;
+      var els = periodEls[period.id];
+      var complete = done === periodItems.length;
+      els.count.textContent = complete
+        ? done + " de " + periodItems.length + " ✓ completo"
+        : done + " de " + periodItems.length;
+      els.count.classList.toggle("complete", complete);
+      els.fill.style.width = (periodItems.length ? (done / periodItems.length) * 100 : 0) + "%";
+    });
+
+    /* progresso geral */
+    var total = items.length;
+    document.getElementById("overallDone").textContent = totalDone;
+    document.getElementById("overallTotal").textContent = total;
+    var pct = total ? Math.round((totalDone / total) * 100) : 0;
+    document.getElementById("overallFill").style.width = pct + "%";
+    document.getElementById("overallBar").setAttribute("aria-valuenow", String(pct));
+    var box = document.getElementById("overallBox");
+    var msg = document.getElementById("overallMsg");
+    box.classList.toggle("done", totalDone === total);
+    if (totalDone === 0){
+      msg.textContent = "Nenhum comprimido marcado ainda hoje.";
+    } else if (totalDone === total){
+      msg.textContent = "Todos os remédios de hoje foram tomados. ✓";
+    } else {
+      var left = total - totalDone;
+      msg.textContent = "Faltam " + left + (left === 1 ? " comprimido" : " comprimidos") + " hoje.";
+    }
+
+    /* lista separada dos já tomados, na ordem em que foram marcados */
+    var list = document.getElementById("takenList");
+    var empty = document.getElementById("takenEmpty");
+    list.innerHTML = "";
+    var takenItems = items.filter(function(it){ return state.taken[it.id]; });
+    takenItems.sort(function(a,b){
+      return state.taken[a.id] < state.taken[b.id] ? -1 : 1;
+    });
+    empty.style.display = takenItems.length ? "none" : "";
+    takenItems.forEach(function(item){
+      var li = document.createElement("li");
+      var label = item.name + (item.qty > 1 ? " (" + item.index + " de " + item.qty + ")" : "");
+      li.innerHTML = '<span class="tick">✓</span><span></span><span class="when"></span>';
+      li.children[1].textContent = label + " — " + item.periodTitle.toLowerCase();
+      li.children[2].textContent = state.taken[item.id];
+      list.appendChild(li);
+    });
+  }
+
+  /* data de hoje por extenso */
+  try{
+    document.getElementById("todayLabel").textContent =
+      new Intl.DateTimeFormat("pt-BR", { weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(new Date());
+  }catch(e){
+    document.getElementById("todayLabel").textContent = todayKey();
+  }
+
+  /* recomeçar o dia */
+  var overlay = document.getElementById("overlay");
+  document.getElementById("restartBtn").addEventListener("click", function(){
+    overlay.classList.add("open");
+    document.getElementById("cancelRestart").focus();
+  });
+  document.getElementById("cancelRestart").addEventListener("click", function(){
+    overlay.classList.remove("open");
+  });
+  document.getElementById("confirmRestart").addEventListener("click", function(){
+    state = { date: todayKey(), taken: {} };
+    save();
+    overlay.classList.remove("open");
+    renderAll();
+  });
+  overlay.addEventListener("click", function(ev){
+    if (ev.target === overlay) overlay.classList.remove("open");
+  });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape") overlay.classList.remove("open");
+  });
+
+  /* virou o dia com a página aberta: zera sozinho */
+  setInterval(ensureToday, 30000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) ensureToday();
+  });
+
+  save();
+  renderAll();
+})();
+</script>
+</body>
+</html>
