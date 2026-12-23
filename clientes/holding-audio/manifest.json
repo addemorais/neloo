@@ -1,6 +1,6 @@
 {
  "gerado": "2026-12-23",
- "faixas": 147,
+ "faixas": 165,
  "arquivos": [
   {
    "path": "audio/1797283876471-romance-da-maldade-banda-addorei.mp3",
@@ -21,6 +21,10 @@
   {
    "path": "audio/5-sentidos.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/5-sentidos.mp3"
+  },
+  {
+   "path": "audio/a-minha-forca-addoradores.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/a-minha-forca-addoradores.mp3"
   },
   {
    "path": "audio/a-unica-saida-forro-e-ddemais.mp3",
@@ -57,6 +61,14 @@
   {
    "path": "audio/amor-pela-metade-forro-e-ddemais.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/amor-pela-metade-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/amor-pra-sempre-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/amor-pra-sempre-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/amor-tambem-acaba-addois.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/amor-tambem-acaba-addois.mp3"
   },
   {
    "path": "audio/amor-verdadeiro.mp3",
@@ -117,6 +129,10 @@
   {
    "path": "audio/beijo-de-cereja-sandra-rosa.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/beijo-de-cereja-sandra-rosa.mp3"
+  },
+  {
+   "path": "audio/beso-de-cereza-cereza.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/beso-de-cereza-cereza.mp3"
   },
   {
    "path": "audio/bobo-da-realeza-forro-e-ddemais.mp3",
@@ -213,6 +229,10 @@
   {
    "path": "audio/cofre-trancado.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/cofre-trancado.mp3"
+  },
+  {
+   "path": "audio/coisa-de-momento-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/coisa-de-momento-noite-addentro.mp3"
   },
   {
    "path": "audio/conquistador-addmissao-sertaneja.mp3",
@@ -315,6 +335,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/faltou-isso-aqui.mp3"
   },
   {
+   "path": "audio/feitico-do-som-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/feitico-do-som-noite-addentro.mp3"
+  },
+  {
    "path": "audio/foge-do-espelho.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/foge-do-espelho.mp3"
   },
@@ -325,6 +349,10 @@
   {
    "path": "audio/fogo-da-paixao.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/fogo-da-paixao.mp3"
+  },
+  {
+   "path": "audio/gitano-nostalgic.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/gitano-nostalgic.mp3"
   },
   {
    "path": "audio/heranca-maldita.mp3",
@@ -367,6 +395,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/lazarus.mp3"
   },
   {
+   "path": "audio/lets-dance-luna-vibe.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/lets-dance-luna-vibe.mp3"
+  },
+  {
    "path": "audio/levanta-e-sai.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/levanta-e-sai.mp3"
   },
@@ -375,12 +407,20 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/libera-geral.mp3"
   },
   {
+   "path": "audio/licenca-da-presa-addois.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/licenca-da-presa-addois.mp3"
+  },
+  {
    "path": "audio/licenca-pra-causar.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/licenca-pra-causar.mp3"
   },
   {
    "path": "audio/mais-uma-vez-forro-e-ddemais.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/mais-uma-vez-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/malicia-no-olhar-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/malicia-no-olhar-noite-addentro.mp3"
   },
   {
    "path": "audio/maria-espanol.mp3",
@@ -415,6 +455,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/minha-vizinha-e-uma-mala.mp3"
   },
   {
+   "path": "audio/mirror-of-the-heart-nostalgic.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/mirror-of-the-heart-nostalgic.mp3"
+  },
+  {
    "path": "audio/mundo-de-sonhos.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/mundo-de-sonhos.mp3"
   },
@@ -431,6 +475,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/nao-da-pra-resistir-noite-addentro.mp3"
   },
   {
+   "path": "audio/noite-enluarada-addois.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/noite-enluarada-addois.mp3"
+  },
+  {
    "path": "audio/nosso-caso.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/nosso-caso.mp3"
   },
@@ -441,6 +489,10 @@
   {
    "path": "audio/o-arrependido.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/o-arrependido.mp3"
+  },
+  {
+   "path": "audio/o-corpo-padece-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/o-corpo-padece-forro-e-ddemais.mp3"
   },
   {
    "path": "audio/o-nome-dela-e.mp3",
@@ -465,6 +517,10 @@
   {
    "path": "audio/orgulho-ferido.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/orgulho-ferido.mp3"
+  },
+  {
+   "path": "audio/outra-noite-sandrina.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/outra-noite-sandrina.mp3"
   },
   {
    "path": "audio/ouvindo-estrelas.mp3",
@@ -507,12 +563,24 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/quem-me-trouxe-aqui-foi-a-saudade.mp3"
   },
   {
+   "path": "audio/realizar-banda-addorei.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/realizar-banda-addorei.mp3"
+  },
+  {
    "path": "audio/reclama-da-sorte.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/reclama-da-sorte.mp3"
   },
   {
+   "path": "audio/remetente-morales.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/remetente-morales.mp3"
+  },
+  {
    "path": "audio/reu-confesso.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/reu-confesso.mp3"
+  },
+  {
+   "path": "audio/rio-de-lagrimas-sandrina.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/rio-de-lagrimas-sandrina.mp3"
   },
   {
    "path": "audio/so-se-for-de-felicidade-forro-e-ddemais.mp3",
@@ -521,6 +589,10 @@
   {
    "path": "audio/sonho-ou-pesadelo.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/sonho-ou-pesadelo.mp3"
+  },
+  {
+   "path": "audio/te-voy-a-sacar-de-quicio-juan-montenegro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/te-voy-a-sacar-de-quicio-juan-montenegro.mp3"
   },
   {
    "path": "audio/tentei-esquecer.mp3",
@@ -599,6 +671,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/5-sentidos.jpg"
   },
   {
+   "path": "capas/a-minha-forca-addoradores.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/a-minha-forca-addoradores.jpg"
+  },
+  {
    "path": "capas/a-unica-saida-forro-e-ddemais.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/a-unica-saida-forro-e-ddemais.jpg"
   },
@@ -633,6 +709,14 @@
   {
    "path": "capas/amor-pela-metade-forro-e-ddemais.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-pela-metade-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/amor-pra-sempre-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-pra-sempre-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/amor-tambem-acaba-addois.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-tambem-acaba-addois.jpg"
   },
   {
    "path": "capas/amor-verdadeiro.jpg",
@@ -689,6 +773,10 @@
   {
    "path": "capas/beijo-de-cereja-sandra-rosa.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/beijo-de-cereja-sandra-rosa.jpg"
+  },
+  {
+   "path": "capas/beso-de-cereza-cereza.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/beso-de-cereza-cereza.jpg"
   },
   {
    "path": "capas/bobo-da-realeza-forro-e-ddemais.jpg",
@@ -785,6 +873,10 @@
   {
    "path": "capas/cofre-trancado-noite.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/cofre-trancado-noite.jpg"
+  },
+  {
+   "path": "capas/coisa-de-momento-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/coisa-de-momento-noite-addentro.jpg"
   },
   {
    "path": "capas/conquistador-addmissao-sertaneja.jpg",
@@ -891,6 +983,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/faltou-isso-aqui.jpg"
   },
   {
+   "path": "capas/feitico-do-som-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/feitico-do-som-noite-addentro.jpg"
+  },
+  {
    "path": "capas/foge-do-espelho.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/foge-do-espelho.jpg"
   },
@@ -901,6 +997,10 @@
   {
    "path": "capas/fogo-da-paixao.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/fogo-da-paixao.jpg"
+  },
+  {
+   "path": "capas/gitano-nostalgic.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/gitano-nostalgic.jpg"
   },
   {
    "path": "capas/heranca-maldita.jpg",
@@ -943,6 +1043,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/lazarus-definitiva.jpg"
   },
   {
+   "path": "capas/lets-dance-luna-vibe.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/lets-dance-luna-vibe.jpg"
+  },
+  {
    "path": "capas/levanta-e-sai.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/levanta-e-sai.jpg"
   },
@@ -951,12 +1055,20 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/libera-geral.jpg"
   },
   {
+   "path": "capas/licenca-da-presa-addois.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/licenca-da-presa-addois.jpg"
+  },
+  {
    "path": "capas/licenca-pra-causar-noite.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/licenca-pra-causar-noite.jpg"
   },
   {
    "path": "capas/mais-uma-vez-forro-e-ddemais.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/mais-uma-vez-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/malicia-no-olhar-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/malicia-no-olhar-noite-addentro.jpg"
   },
   {
    "path": "capas/maria-espanol-menina.jpg",
@@ -991,6 +1103,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/minha-vizinha-e-uma-mala.jpg"
   },
   {
+   "path": "capas/mirror-of-the-heart-nostalgic.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/mirror-of-the-heart-nostalgic.jpg"
+  },
+  {
    "path": "capas/mundo-de-sonhos.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/mundo-de-sonhos.jpg"
   },
@@ -1007,6 +1123,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/nao-da-pra-resistir-noite-addentro.jpg"
   },
   {
+   "path": "capas/noite-enluarada-addois.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/noite-enluarada-addois.jpg"
+  },
+  {
    "path": "capas/nosso-caso.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/nosso-caso.jpg"
   },
@@ -1017,6 +1137,10 @@
   {
    "path": "capas/o-arrependido.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/o-arrependido.jpg"
+  },
+  {
+   "path": "capas/o-corpo-padece-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/o-corpo-padece-forro-e-ddemais.jpg"
   },
   {
    "path": "capas/o-nome-dela-e.jpg",
@@ -1041,6 +1165,10 @@
   {
    "path": "capas/orgulho-ferido.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/orgulho-ferido.jpg"
+  },
+  {
+   "path": "capas/outra-noite-sandrina.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/outra-noite-sandrina.jpg"
   },
   {
    "path": "capas/ouvindo-estrelas-definitiva.jpg",
@@ -1083,12 +1211,24 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/quem-me-trouxe-aqui-foi-a-saudade.jpg"
   },
   {
+   "path": "capas/realizar-banda-addorei.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/realizar-banda-addorei.jpg"
+  },
+  {
    "path": "capas/reclama-da-sorte-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/reclama-da-sorte-definitiva.jpg"
   },
   {
+   "path": "capas/remetente-morales.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/remetente-morales.jpg"
+  },
+  {
    "path": "capas/reu-confesso.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/reu-confesso.jpg"
+  },
+  {
+   "path": "capas/rio-de-lagrimas-sandrina.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/rio-de-lagrimas-sandrina.jpg"
   },
   {
    "path": "capas/romance-da-maldade-banda-addorei-definitiva.jpg",
@@ -1101,6 +1241,10 @@
   {
    "path": "capas/sonho-ou-pesadelo.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/sonho-ou-pesadelo.jpg"
+  },
+  {
+   "path": "capas/te-voy-a-sacar-de-quicio-juan-montenegro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/te-voy-a-sacar-de-quicio-juan-montenegro.jpg"
   },
   {
    "path": "capas/tentei-esquecer.jpg",
