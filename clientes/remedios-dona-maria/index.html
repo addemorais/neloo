@@ -82,11 +82,18 @@
   h1{font-size:clamp(30px,7.5vw,42px);line-height:1.12;margin:0;font-weight:700}
   .today{margin:10px 0 0;color:var(--muted);font-size:18px}
   .today::first-letter{text-transform:uppercase}
-  .hint{
-    margin:16px 0 0;background:var(--surface);border:1px solid var(--line);
-    border-radius:var(--radius);padding:14px 16px;font-size:18px;box-shadow:var(--shadow);
+  .quick-hints{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+  .quick-hints .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px 9px 10px;font-size:17px;font-weight:700;box-shadow:var(--shadow);
   }
-  .hint strong{color:var(--green)}
+  .quick-hints .chip .chip-ico{
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:var(--green);color:#fff;
+  }
+  .quick-hints .chip .chip-ico.soft{background:var(--green-soft);color:var(--green)}
+  .quick-hints .chip svg{width:19px;height:19px}
 
   /* ---------- salvar na tela ---------- */
   .install{
@@ -194,7 +201,13 @@
   .med .pill-ico svg{width:26px;height:26px}
   .med .texts{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
   .med .name{font-size:22px;font-weight:700;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
-  @media (max-width:900px){ .med .pill-ico{display:none} }
+  @media (max-width:480px){
+    .med{gap:10px;padding:12px}
+    .med .pill-ico{width:38px;height:38px}
+    .med .pill-ico svg{width:22px;height:22px}
+    .med-toggle{min-width:78px}
+    .med .name{font-size:20px}
+  }
   .med .sub{display:block;font-size:17px;color:var(--muted);margin-top:2px}
   .med .check{
     width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
@@ -249,23 +262,36 @@
   .glossary .body{padding:0 18px 16px;font-size:19px}
   .glossary .body p{margin:0 0 10px}
   .source-link{font-size:16px;color:var(--green);font-weight:700}
-  .disclaimer{
-    margin-top:14px;background:var(--warn-bg);color:var(--warn-ink);
-    border-radius:var(--radius);padding:14px 16px;font-size:17px;
+  .notice-btn{
+    appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:18px;
+    display:inline-flex;align-items:center;gap:10px;min-height:56px;
+    margin-top:14px;padding:10px 20px 10px 12px;border-radius:999px;cursor:pointer;
+    background:var(--warn-bg);color:var(--warn-ink);border:2px solid transparent;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   }
-  .disclaimer p{margin:0}
+  .notice-btn .notice-ico{
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:var(--surface);color:var(--warn-ink);
+  }
+  .notice-btn svg{width:22px;height:22px}
+  .notice-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .dialog .notice-text{color:var(--ink);font-size:19px;margin:0 0 12px}
 
   /* ---------- rodapé / ações ---------- */
   .actions{margin-top:26px;display:grid;gap:12px}
   .restart{
     appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:20px;
+    display:flex;align-items:center;justify-content:center;gap:12px;
     min-height:64px;padding:14px 18px;border-radius:var(--radius);cursor:pointer;
     background:var(--surface);color:var(--ink);border:2px solid var(--line);
     touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   }
+  .restart .btn-ico{
+    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:var(--green-soft);color:var(--green);
+  }
+  .restart svg{width:24px;height:24px}
   .restart:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-  .note{margin:18px 2px 0;color:var(--muted);font-size:16px}
-  .note p{margin:0 0 6px}
 
   /* ---------- confirmação ---------- */
   .overlay{
@@ -307,19 +333,22 @@
     <p class="eyebrow">Remédios de todos os dias</p>
     <h1>Dona Maria Aparecida Félix</h1>
     <p class="today" id="todayLabel"></p>
-    <p class="hint">Depois que ela tomar, toque em <strong>Marcar</strong> — o remédio fica verde e riscado. Tocou errado? Toque de novo para desmarcar. <strong>Toque no nome</strong> do remédio para saber para que ele serve.</p>
+    <div class="quick-hints">
+      <span class="chip"><span class="chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Marcar = já tomou</span>
+      <span class="chip"><span class="chip-ico soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="1.4" fill="currentColor" stroke="none"/><path d="M12 11.5V17"/></svg></span>Nome = para que serve</span>
+    </div>
   </header>
 
   <section class="install" id="installCard" aria-labelledby="installTitle" hidden>
     <div class="install-top">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAgXElEQVR4nO2deZgcVdX/z7n3VnX39PRMz0wmCSSQsAVE1ojgyyL7ooCACEaQRUBwQVCfF/FFRIWXFw2IaAQhgCgi8hNQ8PVFiQLKGrawuEAQEAhrkunZe6u65/z+uFXVPUuSSWoy1ZPcz9OESZ6Z7pqe75zzPfecewvbvzoXLJZ1RSR9AZbJjRWQJRZWQJZYWAFZYqGAk74Ey2TGRiBLLKyALLGwArLEwnogSyxsBLLEQoENQZYY2AhkiYUVkCUW1kRbYmEjkCUWVkCWWFgBWWJhBWSJhWJroi0xsBHIEgsrIEssrIAssVBgTZAlBjYCWWJhBWSJhRWQJRZWQJZY2G68JRY2AlliYQVkiYUVkCUWVkCWWFgTbYmF3dZjiYVNYZZYWAFZYmE9kCUWyurHEgebwiyxsAKyxMIKyBILa6ItsbARyBILKyBLLGwrwxILG4EssbAm2hILlfQFbLjwKB/VgaN+OOmwAhpXOPhvFM3U/wuO+hkY/TGJsAIaD0bqhgEAEAARkIEBmINPQgARKoijLzX/gObvOIlkZAUUAyOX6HABBmajDwBgT3PZJ4/ICEMKFAAC0Sf2mQEAEVJKppWQiMRAwIgmCHHwzDgJYpI10euKCR2Bhox0WAF4mvs8TcRTUmrHtqbt8k07tjV1plXOVY5AR2DR08sGq+8Uq68NVp7tGvx3f6WoyVUi60hE1gCAgZACPXJDByQbgdae4dJhYJAIvs89Fb/NlR/dNH/ErPa9p+a2zLoZJcBkJgZmYGCBCIiAAMxdFf+fvaVFb/cuerNnSdcAA7SkHEAmDGXEJiA1roYwf9ZOSV/DpKJOPcwAxAIAiHsrft6RJ2zVecacqTu0NUmEqk9lYmLmEVkoSFAACjGjhBSi6Ot73+79ydL37n+rRwlsTikfAg8VRCOExvRGVkBrAweOh80HxAqxVNVVn47bouPCXTfbvjXjaSr6mgEQUKzp5x0+DSuBOUf6AL9f1n3xkjee6Sq2ZRwQSAgg0IinMTWE+TN3TPoaJglh7DGBBxgUQHfRm9HkXr33Vodvlvc1D3pa4Jp1MyqaGQFaU6qnqi959s0Ff3/bVSLlSA0AAhHDog4ay1bbVsYYMIGCmQmYmDUjsSDq6i/vMy33wJE7HLlZvq/sl3xSYh3VAwASUSB2V3wH4Psfmn3bgdumAQbKnmRmImZmNuLlhqp77Ez0mohMj/HLxJLB82mg5J2946bz95gtAbvLvlpn4QxFIWqAQtH7+OyOGVn3U39auqxYyWUcrRkEBr/vjWSrbQRaNWHgAQYmZmLQrBgGyj76dMN+cxbstZXWXPT1eKnHgACOwELJ22NK7q7D3rdZxi2WfcEA5hp4aBmYNFZAq6A+8BADARIrhsJAdets6k9H7nj6dtO6Sx4BSFwvocARWCh7O+WbfnvY9llEr6qRuAE1JGor6vYRPchURwAEJvAIYvC50Fc5ZlbHX47a6YMdzd0lT4n1o50QR2Ch4u/ckV2wz1alsg+aQYcaovAik36vbAQaQZS2OEhbkqFS1QMl7zu7z7r90O1yUvR642Z6Vo8jsLvknTBn2pd3ntE7UJUMgYbq+ifJYgVUB4e/0wDhbzkrgN6i1yrFHYe976IPbj5Q8avEav2GniFIgcWKf94uM7dsSZfKvmmbQViQJa4gK6AQ88NggDrTI5kL/ZU9pjQ/cNROR8/q6C5667zMs84gQFnT9Kz7jd02L5d9ZAAiIAaqy1/JYQUUpfM600Msmcmn7v7qZ7efvujIHbZqTnWXvYlJWyNxBPZX/E9sPWVuZ/Ng0UMyK5lmZagWNRNhozfRgV8eWqsTDJZ8XaWr99164b7bAPHgeNfqa4tP3OKqM3fYxKto1Mw68tEJPzbubjwDQN0iITMQKIDCQHXrlvRPD9hmn01be4qeELieavWxIwWWPP3RLdpnZN2uqnZTEogBgRmirn0iF7YRb+sZph4CwQzEhYHq4bPbr9tvzqYZp1D0nEQDTwQCVHyamUsfuFn+5hfeTTtpTYQowiHG8JMmnI3VAzFEiyiR6al6um/Qu2C3zX/7kfd3uLKn4jeIeuo5eFY7BktBHHToEo0AG+VEonnLw8ADzIqht+S1KXnTodsdv3VnX8lngGRNz0gQ0fNp7vRci6O8qpZCMjEGQ9eJZbGNLAJFgYfqanWCQn9ll7bs/cfsdPxWnd1FDxAaTDwAAIhQ1TQjl5qVS1WqGkddjJ5wNiYBjTQ9xKypu79y8nbT7jt6x/e1ZiagQbHOIIDP3OKqOW1N2rTGwjI+wTS20VRhYdqKTI8CGKz4qPnKfbb6ys4zBqv+gJdwrb5GmAEFTmtyQXMwy8iMHF1zAllsIxBQFHggND3ECqAwWJ2dTd1w4JwDZ7b1lKoCkq/Vx0hHWgExaABRl7kSKuQ3dBNdn7aAgQAZkLHQVz5o87YbD5yzedbtLlYbPPAMw0GM2vJIDIKBEAQAJWBJNugIxEMKLiZWKKrV6uDgwPm7z7l491lEPI7DhBOGkhjV8KF9DuPPhMehDXSktS5thZaZHVS9/T25pim3nn7y4amXBj0tESedegCgXNVAtQnpEFvGjxdD1GPiPCiQhcKK98+Y8+D//OqIQ7605U8e/t6Tb7RkXJ8m02+Q2UH/WqEEMNT91JjobyeyYRvEI4jqFG6iINYkGEBTd9fyE/b9+EPzf7vjrG2VSn1i/+O+d8+Su5auaGtyvMmjIUTwid7uLQMCc/1YkKnkE3hsQN34ur46ELNm0KxAlkvl0mBx/unf/uV5V7c05XytM6n0NedeuteuHz75Fw+/2FXOpaSeDBpiAIlYrOq3e8soMFJOsoOtG0oKYwCoT1sAxA7K7p7uzmz+99+6+bxjP6+JmFlJSURCqtsuWeg6+RN+/lhFg5KYbEdpLDBzSomXu4r/7iqmlGgQzW8QAorUw+HGPwYJorBy+X7v/4+HL7/7kLn7+lpLYTZ4ghBCaz1z+sxfz//pMy+8+6U7n2/OONTwCiIGx5GP/rtQLFaVjH5w4Z7nhIqByS+gevWYjX8gdNXv6S6cc9RZi/77tllTZ2rSSsr6L5JS+to/4EP7XX7hd3/2u2cX/PW1fC7laUroexgTCKCJF72wPGjUYSSeYZ81oUzyhcSaethsWVco+wf6MzJ101euOvXgTzIwMUkhR36plMrX/n+e/uUnn3n6nIW/3HlG6z5b5nuKic2trh5mSDvy9ULxkVcLTkoNV7pxJEkwaSNQ5B/JbNkE1KxAdnetnDNt9v2X3X7qwZ/UWgODwNG/RwSQQhLTjd+9Zs62O8370QPv9FUzrmzMXKaZ0yl5yxPLCr3llCMZzOl5odaD8zsSYHIKaGjaYmLBAATdK5cfu9eRD11x125zdva1llLiaq0BIjJzc3Puzut+ubKPT7p+sZICARtNQQzgSrGir3LDw6/JtCIEFGgIzqqCeiVNKJNQQEHsqZkehbJSrgwODFxyygV3XHh9e65tpOlZFVJIX/s7bPv+m398/f0Pv/pfv/lHS85ttKpea842Odc99O9lywfTacUIwUELIjrIc1Q/NBFMql5YXeAJV87YQdnd2zMt13H91644Yo+DiQkBRzU9q0JJ5fv+vI8d/9TXllwx/3tzZ7d/6oMzCv0VRzaEGSLmppR88e2+K+/9l5t1CAGkAIEgEIIglOTlTZ6FxGj6joL9N0ggSRRWrNhzm7kPXXH3EXsc7GtfoFh92hoVKaXWev4Fl+536CGnLbj/+bf6WzKqUeIQg1Li3F891z1QVSnFRjoCa4HHnFvGAIyJLCQmLo0xPDj8k5iZgFiyIM/vKaw86/BT/vzd27fedLavtZLrGFADQyHlbdf8rKVtk3kL/jpYJUeJxP2051Nra/qKP7606Jm3m1pThIAS0ZxFJcLkBQDAQ4+enrhHw3sgc51QO/AANCsUg8UB8vxrz7ni2nPmp90UEY00PR75A95gT6Wvt9Jf0ZXVv44QgrSeNnWTO2645YVXC2fd/HQ2nfDqoudTe1vm14+9ccFtz6dbUiQAFIISIBFk/bl3ofuxHmg4HP6PgcMUplB2F7q22WTLn/3nD/fc/oOatEAhxPDfhJ5Kb391kDhYMcEKppTbnm5zxCq/ZSml7/v77LHPD+f/4Nyzv/SBLTrOO2yb7r6KSsIMeZraW9KLnnvntOseFykJjgApUIkgAg2zQcnRqAKKfvOjwEMsAIGgu7D8yP/4yA1fuXJqfoqvR6m2NFNXqVDyywKFRBE9U9mvLC+umNY0Va3aYiulfO2fc9rZTz675GvX37TL5vmDt+voHvAmUkMmUbfnM4uefeeY7z9UFuBmHJaIjgAlQApjolFgsrHHgC0nb5/Yi6+GIG1BpB6JslIul0ulb8w795JTzgcATXpktVXxKyvL3T759dIxIIBmyjpNUzLtq3tlZmYul0sfOmLfd95c+tSlR07POSVPT8zEtCZ2pMg2OVf934tf++Vz7ArV5LAjMK0wJTEl0RHoSlACFYIUoYwSq8Ua0gPVq8fsoEDV19ebVenbv3H9JaecT8zEPFI9/dWB94orNWsxQj3mWQWKsl/RtLqeFyIycFNT9o4bbh2oOp++9hFAIXEi2vW+pua08gFOWfDoV65/ClJSZhQpga6EKPwoARJRmvxlrni9X9hqEEnXV0MfdV6ZGYiYiSWI7q7lc7fY4cEr7jp278N97QvEYZu3GLir1F0o96xxYYSANPurf1PM6uKcLefceu1PH37ijfPueD6XXb+riwzga2prSb/4bv8BF/355j+/ku7IYEqyEugKMHfZcAQoBIkskAUyIiAyAgMmUb8Hj0aKQEMsc7jSA9hTKJx6yAl/ufw379t8m1FrdY/89wZXDHiDq2p7jf46q8WsLh5z2NEXfPOiBbcu+fmjy9paUr5eLxoyh0C35TO/fvT1D1+waMlrhXRnk1YIJlu5MopAqESYtoasAyUI5k5qGA8UZi6zewuJkbGvsPK7n/32+Z/8IgAQ0chqq+iXC6VuYhI4ph6WQJyenSbHIDVmJiIpxGGf/th99/1h8WVH7zIz11/y5Li2633NGVcqR1x02/OX3f43zDhu1iGJ6MrwIcCR6ApUkYYQBCKaY6MTXoluGAEZ9VBw8xsgFox9Pd2XnXbh1+edbWr1kfVqb6Wvp9IncEy/icZE59zm9nR+jBdFRIjY1b1yl4M+lOHexRd/JCPR0zxeEvI0tWXdd/sqZ1y9+J7Fb7jtTeAIk7YwDDzoyjB/CZSheiLvDEl7oCRfPKIWewAYQLMC0de18qvHfv7r8872tRZiuHqIaUWxq6fSJ1CM8S3UTEqo1lRu7NclhCCiKe2dd95468tvDZzx0yczqfE5UYkZtOb21swjL63c+7/uvefJN9OdzewIdgWmZF34kegEsQdC9UBjFPCGBhBQfeZiAiKJoqencMw+R37/rG9p0lKIYWG6oqvvDq4o+qUxmh4AIKaUTE1rmiJxLfqsEK4u7rHrHtf94Md3LVp66T1LW3NxzZAmFgj51tQ1f1h60EX3vdpVTHc0aQmBYky57kpwQ+/sCJSIYfs9DLgNcbeDpE8oMy8epi0gRoZyqTijbfq1X55vbgkxLPYMeIPd5R5mGLnSsyqIKec2t6Vb1+0tV0r5vn/miWc8+ezT31x47a6btx2+w9Tugeq6rS76mprTToX4zKsXX3/PS6o1lUpLLTCotqKEZSovhaAQJUSBBxEAGaBRxpYw9+n3Jfn69daHGDQjY393968uXDjvgKOHLTQzcHe5t786MPbAw8yA0J7KN7vZWJfJTMzaq+551AEvv/Ts05cdtVneLVb02hpqX1NbLr30nb5Tf/jo4n+8l+poIilAodENuAIdGdgdJ/DLKDGY30BoEONcT6IpLAg/ofUhFiAGensP2/2geQccrYf2R33ylw+uHLt6EICYlFDTmjpjqgfAHGQJbip9+8JbSDSfcPVDmlGKtVhdJGYibstn7n7qzX2+fu/il1amO7OkBBjTE6atqPKqq7lGqKeRSNoDRScdEwMB+VoyXnjil4d9Vskvv1tcUdaVsZTfBs3UpDLTsp0p6Y7LlUohtNZbbL7lbQt//sRzb335tmdzWXeM7Xqf2JUil3W/86vnj770LysqfqotoyWG0lFDi/ZQPaFlxvqiHRpLQskKiAGiVWcWgIN9fQfvtv9eO+5OTDJc8umt9K8odhHTqA2K0Z6Uiak11dLZ1DF2wY0FY6g/esBHLr740oW3P3ddsBloDRflaWptcvo9fez8B7998xIn57pZlxQGISfQkIDUkJoLFYJEcxu68F7iDbFyOIzkuvH16+Hm6HUC9vVZR54MAEQsJBBTV7mn6BXHnrY0k0TZ3pRvUpn1cdVmQ9k3z73gqWeXfP6a3+w08+g9Zrf2rmIzEDNo4vbW9OMvrTzlqkeXLutJd2a1AHYEusYpB5YZzbSGY0xPOKohIGjMNPDJV5g7MSETzYE1Nd4ZNFeK5U1apz530wP55hZm9slfUSp45K1VtZWSbkemfTVDP/ExY9e9fT1zD9lTF9974pKPtqRE1adh7TkiFgJzze6Nf37lnIVPFH1Kt6a1uZtcrdQaFnJqaQsQg9+aBlgtXA0JpbBw7cd8zMQChDc4+OGdPpRvbtGkGWAd1NPsZKdlO9eregBAoCCifGvbnTfeumxl5TM3PJ5yFAytqn3NGVcpR5698MkzrnqkIkWqNa0FYEqKKHNFfrm20IxQ8z0NepfdYSTngThQUbg/kEHT3jvuYdZ+Br3i2NVjWvjt6XxHpm1iClyTyHbdYdebfnTtHx54+aLfvdCac3VohjxNbTn3zZ7SYd+57+q7/plqy4i0CkxPSkJKBeuEKVNtmUYpRurBaFa18SzzSBKdSKxtLQW/6mUyLXvvtDsCAkLRL41lpQzDBkVHpi0tUxNxzSGmXX/KcSc99fySS3901Qdmtx8zd3qhtywQ2/OZPz791mkLHnunUEpPzWqB4TyGrFshNOvLAhSiCHsUGJkeaKjFntWAuRMm3APVLx5qZp/Q52qp0pbK/e2XD3a2TSGi94orPPbX+BYSU0alOzJta9ugGBdMu56JPnzcIc8+8+ifvvHRD85uVVJc/rsXLvjFM6REOutqAejI2kBPaHpQmeEegQJBImCdZZ4MgScioW09ZumQguYXMPvVakcu397SBgBCCESxxhYLMbWkclPXvr01Xpi9QMpxbv/JL9qmzFz6TqEqcN5Vj3z9p0/JrOM2u9osMQ/pjw4ZDUMJIAEQUEQ9CgBgwKTmw9b6kVgKC45kYwAAZKCqt+mUTaSUZr3HlaqiK6uKQMyMiFMyHVlnvdTqY0cIwcwzNpn52pNLX3lgwZ5fufhvy8rpzqxG4LAdMSRtqahBIcLtyTgkbcGkiT2GxE5pDR10NMKhW5qaAYLuVbPTPFAtjvqFxORKd0qmzRHOhF7xqBdDZE53uuv3vzv9q9/v7yunp2Q0sBGKkQ6EjgdkkLbMWGq4sQt5UpmeYTRAKyO4FzpWKhUIu8yudNrTeWKKNnYBAAObbRXTmjobQT1aayEECHH+xRccf/Kxg+VCOp8xtXpYcAWZC1wZuOZgW2BYqJsgZIquSageSOCAqWgFqP6MUWJgKJfLALXpjWY3q4Tsqw5UdNXkLEeoZqc5F7szOi74vq+Uemf5e6d+8bRFf7gnNb2NJWoBQ1KVwqFpC0fZDchh2koqF8QjIQ8UmMW6m82g6O7rhbDvbUirdFqlffKJCVGs7xXCMWKKL6XUg489fPLnTn399VcyM6b4oFFhkLZM/lJYG2GuLTFD7UiNSZu26kk6hUEQh1DInt6eYrkEgb+uoYRypdsg6jFT0lLKBQuvOehjh7z+7rL0tA4fNDoCTJEVPsANJnuCNkVgeurHmSe9eqAhBATAzK7jvPnu268uew1GCKhx8H1fCFEsl0774hnnnPtFTstUS7NGQkcauaAr0TGPWocrKLhMX71+I+nkVw80iIAAWElVHez758svAkBjnlJoTM/Sl1/a99D9b7rxxtT0PLqKJKPZcxP+CWFjK8hfQkSxZ0itvqHQAAdMAQADAgLRQ08+kvD7MRoUmp7f/O9dex6w11NLHk9v2kaCIehOyHAqQ4Z1lkCzxBy2RUNjhxDdHC7xt32cHo0RgRCICTNNf3z4/lK5pKRsnCymtRaIQoiL/vvbx37ymO5Sf6qzzaStYE3ZDYd71PBZsHADV6Ps4VofJLIrg8Es29f+BAJKZzIvv/zCg088csg+BxKRHNspmesVk7ZWdK087XNn/P6uu91pOXAEIYHZ8lfX5Ap7W9GxB6a3FX6Dpkzf4NQDCXigoSYgPGMLAVFIAaRvufvXiR8cCQDM7GtfKfXYk4/vuf9ev//fu9Mz8qyQh4yihjVXZHqiaR4JOGyRMOnvaD2RqAcCqJ3PhqBJuy2tv73nNy++vNQMbSX1pphaXUm18Gc37H/YAS+/8Up6k7yPBNGycs0vSwz3jNZMT/RLssE5nkbyQFj3QXhmtnKdwd7CFdf/CBGTqsXMTupKtfq5c79w1pmf9R1w8zkfech242D6XUbbJ2qxZ+Th3xs0CQnIjI2F7jLsCqFmSnV03HLbzx99arGSUms9wdfl+76S8pXXXj3gIwded/VPUtNbRVqxYhHuncBaeyvadFx37NywJeaNQEKJVmEYtr5M8JcIEoVSFV09/9ILtdYME7eoGDUo/u/eP+y5396PLn44vVlem1o9PKQnPC6jbjZDhgXXJBwmHBeSEFD9W2zUg+EssEQCnWlvf/iv9513yQVKSt9fw2li44LWGhGFEJdeftkRHz9ieX9XqjPvA4WHHBi/LGu7Keots0QUIyzzRgM2H79tAi/LEJxlRwyaWDN4xFXNVc0VzRUtfC6/23XLjb868ePzqp7nOutxeMPU6t29PZ/94pl33na7M60ZHckChmzaGj4OFvbVJ/k4WHyS61CaAYYgizEHKUygZFDMRG5by5lfOtNV7nEf+7jn+44a/0tlZk1aKfX0c8+cdNpJL/ztH6kZeUJihXVjhLJOPThk49/GmrbqScxEh0YaIJyrCmoZhaCQJWDKrQh90pkn33rn/3OU0lqPb2Fvnk1J9bNbf7Hvwfu+8K9/pjdt00hDTY+CVGh6nHA8I6zV67aNbqTqgYRPaUUwp40yIghkgcExtkqgEixZNWW0K0487VP/c+X3pJRCiHGxRMxs+uqa6NyvffUznzm5hL7b3uojjZgkFKgkqPCMSzOKGuYvFsCIwTeS/IpMMo/ke2GBeagrxFChGSUmySKlnHzuG9/8+jEnHPvaG68rpQDA13rdqjOzvoyISqlX/v3qwR879EdX/sCd2iIzDkmuWWZXgCvAnLHioOlRBBIPj5eL1gg32thjwOxxcxJ78chKh6dLsU/gE3vEVQJPc0VzlcAnoaHyXs+U6dO/df43P3fGWebcILNKNPL4xFFeh9kkLNNf6+vvX/CTH8//weV9/d2pjrxGCg50Cs1yrTNqHI+sW2Le6E3PMJIWEECtHDMVmc+BhjwNVeKqZo+gSoKxMlCE3squu33gC5/9wrxPHN/c3GyehoiMPoJV4DA4mSglRO1WLCtWrrj51l9cc/21r770L8ynnUyazDhY/f6bYUcdhM1RrJ0MvzFWW6siUQGB0VBwQGJ0Ugf7xD6BR+yZP7WJSagZCao9fVDiLbbd+ohDDz/miKN2+8BuudwaDl7tKnQ99vji2397x733LXpv2duQlW5LMyObO5gE+yWc8AYUQ2p1sQFs3VqvJC0gGC2RaQYd5jKjpCqxr8Ej9lkQAEG1fwD6Nbg4Y+Zmc3edu8N228+cMXPW5rOmdk71PM/zvb6+vq5C1/P/+Ptzf3/uHy/8871lbwEBtDipbBMhsORoXSc6k3C0GXhbq68BzH6iAQRk/hcdtUnMmsEn8OuiUSAgAp9ZExIIRu1rv1iGkg8eAAMogJQ0e6XBBzBVvwPQ5DiZtJCCkFlAcKSBksG2m2iMcFjaGtnbsoygAbY6RFuiEBCCbZoogKUAIEQR/AgRWCAKwZLQR9CsNQEKp6UJW0wxzUwcmaFw/4O5EQkzghaARh9RkqrfwBWNZESmpzaWZLWzShpAQGA0FBznggK59m8CkDGQDoKPIBh8BClYE2phnFNgnoJFCQHhIlM48YgogkMwUCBEtZUJP1HIqR2UYU3PWtAYAoLRNIRBucMoEJnRNCwJJIJm1MiagRiDndFQO/A1eMLaBhoMF5kCXxzGm6hKj2bBbK2+tjSMgALqNBQoARGZkVEACGaBqI1JQjSOmxiD26mGZ+bVPZnp8wNC3bBpeL+S2tx7UGrVanUbeMbMhO+NXyMceKLADwmAoN0kGBkFg2AgBimAyJztCsTDww9AbaQrUoYpyIWA4M4BAkVtmCSotmrXMIn3q08kjRaBhuYyQEBmRCAIMhExC5O5AAiZGUfNXwA1AWG4RyLSigiTGkaOp+7zbdpaG5K+2cqo1CY9GBgQgIXpWHIw/0oY3JTO/CNBsBoZJDEOVotrAoI6rYSTXxjarMhuB2mr8d6QBqbxIpDBxIAoFKGpxcP6SjAygrmJKUc3GuPo6+qeJDzxtF5GMGx50AaedadRBWQI0hkErgixFmaCKMNmlgLNB6M8Q+hm6pIUwgjpAFj1rBuNZ6JHJRAHA9QG0QDY7KmHKPQMm/GITLFRyChNUASOot36ufINncaOQBG1jGb+bpSE9X8LPo+Hfsmwj4etLNuoE5tJIiBD9PPmer/CQ+rtkZoY2Y6wuhk/JpWAIlaVhsb0+ZbxRDXMOSprycgMNeo3MlI6k/T7bVQmZwSCMevAymU9k/xQvWVSYwVkiUVDtjIsk4dJspBoaVRsCrPEwgrIEgsrIEssrIAssbAm2hILG4EssbACssTCCsgSCysgSyzU8DFQi2VtsBHIEgsrIEssrIAssZi0I62WxsBGIEssrIAssbACssTCCsgSC9uNt8TCRiBLLKyALLGw23ossbARyBILa6ItsbARyBILKyBLLKyALLGwHsgSCxuBLLGwArLEwgrIEgsrIEss/j/QNwLs5kdTRQAAAABJRU5ErkJggg==" alt="" width="60" height="60">
       <div>
-        <h2 id="installTitle">Salvar na tela do celular?</h2>
-        <p>Cria um ícone na tela inicial e abre direto, como um aplicativo — sem precisar procurar o link.</p>
+        <h2 id="installTitle">Salvar na tela?</h2>
+        <p>Ícone na tela inicial, abre direto.</p>
       </div>
     </div>
     <div class="install-actions">
-      <button type="button" class="yes" id="installYes">Sim, salvar na tela</button>
+      <button type="button" class="yes" id="installYes">Salvar</button>
       <button type="button" class="no" id="installNo">Agora não</button>
     </div>
     <div class="install-steps" id="installSteps" hidden></div>
@@ -327,8 +356,8 @@
 
   <div class="overall" id="overallBox">
     <div class="overall-top">
-      <span class="label">Progresso de hoje</span>
-      <span class="overall-count"><span id="overallDone">0</span> <small>de <span id="overallTotal">0</span> comprimidos</small></span>
+      <span class="label">Hoje</span>
+      <span class="overall-count"><span id="overallDone">0</span> <small>de <span id="overallTotal">0</span></small></span>
     </div>
     <div class="bar" role="progressbar" id="overallBar" aria-label="Progresso de hoje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="overallFill"></div></div>
     <p class="overall-msg" id="overallMsg"></p>
@@ -338,28 +367,30 @@
 
   <section class="taken-box" aria-labelledby="takenTitle">
     <h2 id="takenTitle">Já tomados hoje</h2>
-    <p class="empty" id="takenEmpty">Nenhum ainda. Conforme ela for tomando, os remédios aparecem aqui.</p>
+    <p class="empty" id="takenEmpty">Nenhum ainda.</p>
     <ul class="taken-list" id="takenList"></ul>
   </section>
 
   <section class="glossary" aria-labelledby="glossaryTitle">
-    <h2 id="glossaryTitle">Para que serve cada remédio</h2>
-    <p class="intro">Toque no nome de um remédio para abrir a explicação em palavras simples. Também dá para tocar no nome dele lá em cima, na lista do dia.</p>
+    <h2 id="glossaryTitle">Para que serve</h2>
+    <p class="intro">Toque no nome.</p>
     <div id="glossaryList"></div>
-    <div class="disclaimer">
-      <p><strong>Aviso:</strong> estas explicações são simples e gerais, tiradas das bulas, só para conhecer cada remédio. Elas <strong>não substituem a orientação do médico ou do farmacêutico</strong> e não dizem a dose nem o motivo exato no caso da Dona Maria. Não pare, troque ou mude nenhum remédio sem falar com o médico.</p>
-    </div>
+    <button type="button" class="notice-btn" id="noticeBtn" aria-haspopup="dialog">
+      <span class="notice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M6 9h12"/></svg></span>
+      Aviso médico
+    </button>
   </section>
 
   <div class="actions">
-    <button type="button" class="restart" id="installBtn">Salvar ícone na tela do celular</button>
-    <button type="button" class="restart" id="restartBtn">Recomeçar o dia (desmarcar tudo)</button>
+    <button type="button" class="restart" id="installBtn">
+      <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10M7.5 9.5L12 14l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+      Salvar na tela
+    </button>
+    <button type="button" class="restart" id="restartBtn">
+      <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg></span>
+      Recomeçar o dia
+    </button>
   </div>
-
-  <footer class="note">
-    <p>As marcações ficam salvas neste aparelho e zeram sozinhas quando começa um dia novo.</p>
-    <p>Se tiver dúvida sobre algum remédio, confira a receita ou fale com a farmácia. As explicações desta página não substituem a orientação médica.</p>
-  </footer>
 </div>
 
 <div class="overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
@@ -375,13 +406,25 @@
   </div>
 </div>
 
+<div class="overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="dialog">
+    <h2 id="noticeTitle">Aviso médico</h2>
+    <p class="notice-text">As explicações são simples e gerais, tiradas das bulas, só para conhecer cada remédio. Elas <strong>não substituem a orientação do médico ou do farmacêutico</strong> e não dizem a dose nem o motivo exato no caso da Dona Maria.</p>
+    <p class="notice-text">Não pare, troque ou mude nenhum remédio sem falar com o médico. Na dúvida, confira a receita ou fale com a farmácia.</p>
+    <p class="notice-text">As marcações ficam salvas neste aparelho e zeram sozinhas quando começa um dia novo.</p>
+    <div class="row">
+      <button type="button" id="noticeClose">Fechar</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
   <div class="dialog">
-    <h2 id="dialogTitle">Desmarcar tudo?</h2>
-    <p>Todos os comprimidos marcados hoje voltam a ficar em branco, como no começo do dia.</p>
+    <h2 id="dialogTitle">Recomeçar o dia?</h2>
+    <p>Desmarcar todos os de hoje?</p>
     <div class="row">
-      <button type="button" class="danger" id="confirmRestart">Sim, desmarcar tudo</button>
-      <button type="button" id="cancelRestart">Não, manter como está</button>
+      <button type="button" class="danger" id="confirmRestart">Sim, desmarcar</button>
+      <button type="button" id="cancelRestart">Manter</button>
     </div>
   </div>
 </div>
@@ -565,7 +608,7 @@
       card.className = "med";
 
       var sub = item.qty > 1
-        ? "Comprimido " + item.index + " de " + item.qty
+        ? item.index + " de " + item.qty
         : "1 comprimido";
 
       card.innerHTML =
@@ -656,7 +699,7 @@
       var els = periodEls[period.id];
       var complete = done === periodItems.length;
       els.count.textContent = complete
-        ? done + " de " + periodItems.length + " ✓ completo"
+        ? done + " de " + periodItems.length + " ✓"
         : done + " de " + periodItems.length;
       els.count.classList.toggle("complete", complete);
       els.fill.style.width = (periodItems.length ? (done / periodItems.length) * 100 : 0) + "%";
@@ -673,12 +716,12 @@
     var msg = document.getElementById("overallMsg");
     box.classList.toggle("done", totalDone === total);
     if (totalDone === 0){
-      msg.textContent = "Nenhum comprimido marcado ainda hoje.";
+      msg.textContent = "Nenhum marcado ainda.";
     } else if (totalDone === total){
-      msg.textContent = "Todos os remédios de hoje foram tomados. ✓";
+      msg.textContent = "Tudo tomado hoje. ✓";
     } else {
       var left = total - totalDone;
-      msg.textContent = "Faltam " + left + (left === 1 ? " comprimido" : " comprimidos") + " hoje.";
+      msg.textContent = "Faltam " + left + ".";
     }
 
     /* lista separada dos já tomados, na ordem em que foram marcados */
@@ -782,10 +825,22 @@
   overlay.addEventListener("click", function(ev){
     if (ev.target === overlay) overlay.classList.remove("open");
   });
+  var noticeOverlay = document.getElementById("noticeOverlay");
+  document.getElementById("noticeBtn").addEventListener("click", function(){
+    noticeOverlay.classList.add("open");
+    document.getElementById("noticeClose").focus();
+  });
+  document.getElementById("noticeClose").addEventListener("click", function(){
+    noticeOverlay.classList.remove("open");
+  });
+  noticeOverlay.addEventListener("click", function(ev){
+    if (ev.target === noticeOverlay) noticeOverlay.classList.remove("open");
+  });
   document.addEventListener("keydown", function(ev){
     if (ev.key === "Escape"){
       overlay.classList.remove("open");
       infoOverlay.classList.remove("open");
+      noticeOverlay.classList.remove("open");
     }
   });
 
@@ -909,6 +964,5 @@
   });
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
-</body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body>
 </html>
