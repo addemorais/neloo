@@ -635,7 +635,6 @@
           <span class="st-chip">⭐ lançamento 19h</span>
           <span class="st-chip">🕐 grade Brasília</span>
           <span class="st-chip">🎵 faixa inteira</span>
-          <span class="st-chip">🎙️ 52 vinhetas · a cada 2</span>
           <span class="st-chip" id="stVoltaInfo">🔁 volta ~9h</span>
         </div>
       </div>
@@ -683,7 +682,7 @@
         <div data-daypart="tema"><small id="stThemeCardWhen">TODO DIA · 18H – 20H</small><strong id="stThemeCardName">Bloco temático do dia</strong><p id="stThemeCardText">Só músicas da temática do dia — e às 19h, o lançamento.</p></div>
         <div data-daypart="noite"><small>20H – 0H</small><strong>Noite</strong><p>Grupo Noite Addentro e as histórias mais pesadas.</p></div>
       </div>
-      <p class="st-note">Todo dia, das <span>18h às 20h</span>, a estação entra na temática do dia — <span>segunda, Segunda Latina</span>; <span>terça, Terça Abençoada</span>; <span>quarta, Quarta Sertaneja</span>; <span>quinta, Quinta Pop</span>; <span>sexta, Sexta Samba e Pagode</span>; <span>sábado, Sábado Retrô</span>; <span>domingo, Domingo Forró</span> — músicas daquela temática (no Sábado Retrô, enquanto as faixas retrô não entram no catálogo, o bloco segura com pop de pista), repetindo dentro do bloco se forem poucas. E às <span>19h</span>, assim que a música que estiver tocando terminar, entra o lançamento do dia: a música mais recente da temática, guardada sem tocar antes da estreia. A cada semana, uma estreia nova renova cada bloco. As vozes que você ouve são intérpretes virtuais, avatares criados para apresentar as obras: todas as músicas estão disponíveis para intérpretes, sob acordo e liberação da Holding Adde Morais, e são protegidas por direitos autorais, com registro. <span>As 52 vinhetas oficiais do apresentador giram em shuffle a cada duas músicas — e a cada cinco vinhetas, a quinta é a de identificação: “Você está ouvindo a Estação Holding Adde Morais”.</span></p>
+      <p class="st-note">Todo dia, das <span>18h às 20h</span>, a estação entra na temática do dia — <span>segunda, Segunda Latina</span>; <span>terça, Terça Abençoada</span>; <span>quarta, Quarta Sertaneja</span>; <span>quinta, Quinta Pop</span>; <span>sexta, Sexta Samba e Pagode</span>; <span>sábado, Sábado Retrô</span>; <span>domingo, Domingo Forró</span> — músicas daquela temática (no Sábado Retrô, enquanto as faixas retrô não entram no catálogo, o bloco segura com pop de pista), repetindo dentro do bloco se forem poucas. E às <span>19h</span>, assim que a música que estiver tocando terminar, entra o lançamento do dia: a música mais recente da temática, guardada sem tocar antes da estreia. A cada semana, uma estreia nova renova cada bloco. As vozes que você ouve são intérpretes virtuais, avatares criados para apresentar as obras: todas as músicas estão disponíveis para intérpretes, sob acordo e liberação da Holding Adde Morais, e são protegidas por direitos autorais, com registro.</p>
       <div class="st-back-wrap">
         <button class="st-back-btn" id="stBackBtn" type="button">← Voltar ao site</button>
       </div>
@@ -2649,7 +2648,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }, delay || 400);
   }
   var stationLaunchPlayedKey = ''; /* lançamento do bloco já tocado hoje (dia|temática) */
-  var stationOnHint = 'Você está sintonizado. Pode apagar a tela que a estação continua tocando — mas WhatsApp, ligação e alarme sempre têm preferência: se um deles entrar, a estação dá lugar, espera terminar e volta sozinha de onde parou. Cada música toca até o fim: a próxima, ou a vinheta a cada duas músicas, só entra quando a anterior termina.';
+  var stationOnHint = 'Você está sintonizado. Pode apagar a tela que a estação continua tocando — mas WhatsApp, ligação e alarme sempre têm preferência: se um deles entrar, a estação dá lugar, espera terminar e volta sozinha de onde parou. Cada música toca até o fim: a próxima só entra quando a anterior termina.';
   var stationPosShown = -10, stationPlaySeq = 0;
   /* Vigia anti-silêncio: quando a entrada atual foi carregada e desde
      quando o áudio está pausado sem motivo (nem pessoa, nem
