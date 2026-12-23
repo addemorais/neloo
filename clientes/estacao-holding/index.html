@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estação Holding</title>
+<meta name="description" content="Rádio 24h da Holding Adde Morais. Sintonize.">
+<meta name="theme-color" content="#2e2a25">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Estação">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100dvh;background:#2e2a25;color:#faf7f0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px 22px calc(32px + env(safe-area-inset-bottom));text-align:center}
+  .icon{width:132px;height:132px;border-radius:28px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  h1{font-size:2rem;letter-spacing:.02em}
+  h1 em{color:#c9ab72;font-style:normal}
+  .live{display:inline-flex;align-items:center;gap:8px;color:#cfc6b2;font-size:.95rem}
+  .dot{width:10px;height:10px;border-radius:50%;background:#e5484d;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .tune{display:block;width:min(420px,100%);background:#c9ab72;color:#2e2a25;font-size:1.35rem;font-weight:800;text-decoration:none;padding:20px;border-radius:18px}
+  .tune:active{transform:scale(.98)}
+  .card{display:none;width:min(420px,100%);background:#3a352d;border:1px solid rgba(201,171,114,.4);border-radius:18px;padding:18px}
+  .card.show{display:block}
+  .card p{font-size:1.05rem;margin-bottom:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 16px;cursor:pointer}
+  .save{background:#faf7f0;color:#2e2a25;flex:1}
+  .ghost{background:transparent;color:#cfc6b2;border:1px solid rgba(250,247,240,.35)}
+  .steps{display:none;text-align:left;color:#cfc6b2;font-size:.98rem;line-height:1.55;margin-top:14px}
+  .steps.show{display:block}
+  .foot{color:#8f8672;font-size:.85rem}
+</style>
+</head>
+<body>
+  <img class="icon" src="icon.svg" alt="">
+  <h1>Estação <em>Holding</em></h1>
+  <span class="live"><span class="dot"></span> 24h no ar</span>
+
+  <a class="tune" id="tune" href="../adde-morais-compositor/?estacao=1#estacao">▶ Sintonizar</a>
+
+  <section class="card" id="installCard" aria-label="Salvar na tela">
+    <p>📲 Salvar na tela do celular?</p>
+    <div class="row">
+      <button class="save" id="saveBtn" type="button">⬇ Salvar na tela</button>
+      <button class="ghost" id="alreadyBtn" type="button">✓ Já salvei</button>
+      <button class="ghost" id="laterBtn" type="button">Agora não</button>
+    </div>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <p class="foot">Holding Adde Morais</p>
+
+<script>
+(function(){
+  var DEST = '../adde-morais-compositor/?estacao=1#estacao';
+  var KEY_INSTALLED = 'estacao-holding-instalada';
+  var KEY_DISMISSED = 'estacao-holding-dispensada-ate';
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var installed = false;
+  try{ installed = localStorage.getItem(KEY_INSTALLED) === '1'; }catch(e){}
+
+  /* Abriu pelo ícone da tela: vai direto pra estação, sem perguntar nada. */
+  if(standalone || installed){
+    try{ localStorage.setItem(KEY_INSTALLED,'1'); }catch(e){}
+    location.replace(DEST);
+    return;
+  }
+
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+
+  var card = document.getElementById('installCard');
+  var steps = document.getElementById('steps');
+  var deferred = null;
+
+  function dismissed(){
+    try{ return Date.now() < (+localStorage.getItem(KEY_DISMISSED) || 0); }catch(e){ return false; }
+  }
+  function showCard(){ if(!dismissed()) card.classList.add('show'); }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    showCard();
+  });
+  window.addEventListener('appinstalled', function(){
+    try{ localStorage.setItem(KEY_INSTALLED,'1'); }catch(e){}
+    card.classList.remove('show');
+  });
+
+  /* Chrome confirma se já está instalado: aí nem pergunta. */
+  if(navigator.getInstalledRelatedApps){
+    navigator.getInstalledRelatedApps().then(function(apps){
+      if(apps && apps.length){
+        try{ localStorage.setItem(KEY_INSTALLED,'1'); }catch(e){}
+        card.classList.remove('show');
+      } else showCard();
+    }).catch(showCard);
+  } else {
+    showCard();
+  }
+
+  document.getElementById('saveBtn').addEventListener('click', function(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(choice){
+        if(choice && choice.outcome === 'accepted'){
+          try{ localStorage.setItem(KEY_INSTALLED,'1'); }catch(e){}
+          card.classList.remove('show');
+        }
+        deferred = null;
+      });
+      return;
+    }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    steps.innerHTML = ios
+      ? 'No Safari: toque em <strong>Compartilhar</strong> ⬆ e depois em <strong>“Adicionar à Tela de Início”</strong>.'
+      : 'No Chrome: toque no menu <strong>⋮</strong> e depois em <strong>“Adicionar à tela inicial”</strong> / <strong>“Instalar app”</strong>.';
+    steps.classList.add('show');
+  });
+
+  document.getElementById('alreadyBtn').addEventListener('click', function(){
+    try{ localStorage.setItem(KEY_INSTALLED,'1'); }catch(e){}
+    location.href = DEST;
+  });
+  document.getElementById('laterBtn').addEventListener('click', function(){
+    try{ localStorage.setItem(KEY_DISMISSED, String(Date.now() + 30*24*60*60*1000)); }catch(e){}
+    card.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>
