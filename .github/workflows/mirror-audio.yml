@@ -1,0 +1,40 @@
+name: Espelhar acervo Holding
+on:
+  push:
+    paths:
+      - 'clientes/holding-audio/manifest.json'
+      - '.github/workflows/mirror-audio.yml'
+permissions:
+  contents: write
+concurrency: mirror-audio
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar arquivos que faltam
+        run: |
+          python3 - << 'PY'
+          import json, os, urllib.request
+          man = json.load(open('clientes/holding-audio/manifest.json'))
+          base = 'clientes/holding-audio'
+          baixados = pulados = 0
+          for e in man['arquivos']:
+              dest = os.path.join(base, e['path'])
+              if os.path.exists(dest) and os.path.getsize(dest) > 0:
+                  pulados += 1
+                  continue
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              urllib.request.urlretrieve(e['url'], dest + '.part')
+              os.rename(dest + '.part', dest)
+              baixados += 1
+          print(f'baixados={baixados} ja_existiam={pulados}')
+          PY
+      - name: Commitar acervo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clientes/holding-audio/audio clientes/holding-audio/capas
+          if git diff --cached --quiet; then echo "nada novo"; exit 0; fi
+          git commit -m "Acervo Holding: espelho de áudios e capas [skip ci]"
+          git push
