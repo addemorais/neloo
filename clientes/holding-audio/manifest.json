@@ -1,0 +1,1170 @@
+{
+ "gerado": "2026-12-23",
+ "faixas": 147,
+ "arquivos": [
+  {
+   "path": "audio/1797283876471-romance-da-maldade-banda-addorei.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/1797283876471-romance-da-maldade-banda-addorei.mp3"
+  },
+  {
+   "path": "audio/1797296205843-distancia-certa.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/1797296205843-distancia-certa.mp3"
+  },
+  {
+   "path": "audio/20-anos-apaixonado.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/20-anos-apaixonado.mp3"
+  },
+  {
+   "path": "audio/30-moedas.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/30-moedas.mp3"
+  },
+  {
+   "path": "audio/5-sentidos.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/5-sentidos.mp3"
+  },
+  {
+   "path": "audio/a-unica-saida-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/a-unica-saida-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/a-unica-saida-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/a-unica-saida-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/abrace-o-travesseiro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/abrace-o-travesseiro.mp3"
+  },
+  {
+   "path": "audio/acalanto.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/acalanto.mp3"
+  },
+  {
+   "path": "audio/alianca-e-travesseiro-grupo-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/alianca-e-travesseiro-grupo-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/amarra-e-joga-fora.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/amarra-e-joga-fora.mp3"
+  },
+  {
+   "path": "audio/ambicao-de-um-traidor.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/ambicao-de-um-traidor.mp3"
+  },
+  {
+   "path": "audio/amor-enclausurado.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/amor-enclausurado.mp3"
+  },
+  {
+   "path": "audio/amor-pela-metade-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/amor-pela-metade-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/amor-verdadeiro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/amor-verdadeiro.mp3"
+  },
+  {
+   "path": "audio/antes-de-que-el-mundo-termine.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/antes-de-que-el-mundo-termine.mp3"
+  },
+  {
+   "path": "audio/antes-do-mundo-acabar.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/antes-do-mundo-acabar.mp3"
+  },
+  {
+   "path": "audio/aperta-o-cinto.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/aperta-o-cinto.mp3"
+  },
+  {
+   "path": "audio/apostei-nesse-amor.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/apostei-nesse-amor.mp3"
+  },
+  {
+   "path": "audio/aprendi-a-chorar-noite-amarga-vivi-leduc.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/aprendi-a-chorar-noite-amarga-vivi-leduc.mp3"
+  },
+  {
+   "path": "audio/aprendi-chorar-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/aprendi-chorar-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/aprendiz-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/aprendiz-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/armadilhas-do-amor-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/armadilhas-do-amor-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/armadilhas-do-amor.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/armadilhas-do-amor.mp3"
+  },
+  {
+   "path": "audio/bartimeu.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/bartimeu.mp3"
+  },
+  {
+   "path": "audio/beijo-de-cereja-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/beijo-de-cereja-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/beijo-de-cereja-juan-montenegro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/beijo-de-cereja-juan-montenegro.mp3"
+  },
+  {
+   "path": "audio/beijo-de-cereja-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/beijo-de-cereja-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/beijo-de-cereja-sandra-rosa.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/beijo-de-cereja-sandra-rosa.mp3"
+  },
+  {
+   "path": "audio/bobo-da-realeza-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/bobo-da-realeza-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/brasileiro-com.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/brasileiro-com.mp3"
+  },
+  {
+   "path": "audio/caixa-preta-3.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/caixa-preta-3.mp3"
+  },
+  {
+   "path": "audio/caixa-preta.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/caixa-preta.mp3"
+  },
+  {
+   "path": "audio/calado-pra-sempre-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/calado-pra-sempre-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/camarada-banda-addeante.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/camarada-banda-addeante.mp3"
+  },
+  {
+   "path": "audio/camarada.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/camarada.mp3"
+  },
+  {
+   "path": "audio/canto-da-boca-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/canto-da-boca-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/canto-da-boca.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/canto-da-boca.mp3"
+  },
+  {
+   "path": "audio/carente-desse-amor-piseiro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/carente-desse-amor-piseiro.mp3"
+  },
+  {
+   "path": "audio/carente-desse-olhar.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/carente-desse-olhar.mp3"
+  },
+  {
+   "path": "audio/carente-do-teu-olhar-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/carente-do-teu-olhar-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/casa-baguncada.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/casa-baguncada.mp3"
+  },
+  {
+   "path": "audio/casei-com-a-raimunda.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/casei-com-a-raimunda.mp3"
+  },
+  {
+   "path": "audio/castelo-de-horror-juan-montenegro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/castelo-de-horror-juan-montenegro.mp3"
+  },
+  {
+   "path": "audio/castelo-de-horror-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/castelo-de-horror-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/castelo-de-horror.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/castelo-de-horror.mp3"
+  },
+  {
+   "path": "audio/cavaleiro-alado-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/cavaleiro-alado-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/celebridade-instantanea.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/celebridade-instantanea.mp3"
+  },
+  {
+   "path": "audio/chega-mais-pra-ca.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/chega-mais-pra-ca.mp3"
+  },
+  {
+   "path": "audio/chuto-porta-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/chuto-porta-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/cicatriz-da-punhalada.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/cicatriz-da-punhalada.mp3"
+  },
+  {
+   "path": "audio/cilada.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/cilada.mp3"
+  },
+  {
+   "path": "audio/cofre-trancado.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/cofre-trancado.mp3"
+  },
+  {
+   "path": "audio/conquistador-addmissao-sertaneja.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/conquistador-addmissao-sertaneja.mp3"
+  },
+  {
+   "path": "audio/contradicao-2.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/contradicao-2.mp3"
+  },
+  {
+   "path": "audio/contradicao-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/contradicao-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/corre-que-a-vida-e-massa.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/corre-que-a-vida-e-massa.mp3"
+  },
+  {
+   "path": "audio/dama-da-noite.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/dama-da-noite.mp3"
+  },
+  {
+   "path": "audio/despues-de-habermos-perdido.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/despues-de-habermos-perdido.mp3"
+  },
+  {
+   "path": "audio/devolve-minha-vida-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/devolve-minha-vida-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/dia-da-mentira-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/dia-da-mentira-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/dia-da-mentira-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/dia-da-mentira-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/dom-juan.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/dom-juan.mp3"
+  },
+  {
+   "path": "audio/duvido.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/duvido.mp3"
+  },
+  {
+   "path": "audio/e-campeao.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/e-campeao.mp3"
+  },
+  {
+   "path": "audio/el-arrepentido.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/el-arrepentido.mp3"
+  },
+  {
+   "path": "audio/ela-mentiu-pra-mim.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/ela-mentiu-pra-mim.mp3"
+  },
+  {
+   "path": "audio/era-um-garoto.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/era-um-garoto.mp3"
+  },
+  {
+   "path": "audio/esboco-grupo-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/esboco-grupo-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/esboco-noite-addentro-sertanejo.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/esboco-noite-addentro-sertanejo.mp3"
+  },
+  {
+   "path": "audio/escudo-de-espinhos.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/escudo-de-espinhos.mp3"
+  },
+  {
+   "path": "audio/espera-que-eu-vou-voltar.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/espera-que-eu-vou-voltar.mp3"
+  },
+  {
+   "path": "audio/estuve-en-el-cielo.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/estuve-en-el-cielo.mp3"
+  },
+  {
+   "path": "audio/eu-te-amo-por-nos-dois.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/eu-te-amo-por-nos-dois.mp3"
+  },
+  {
+   "path": "audio/eu-to-de-boa.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/eu-to-de-boa.mp3"
+  },
+  {
+   "path": "audio/eu-vou-tirar-voce-do-serio-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/eu-vou-tirar-voce-do-serio-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/exaltasamba.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/exaltasamba.mp3"
+  },
+  {
+   "path": "audio/faltou-isso-aqui.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/faltou-isso-aqui.mp3"
+  },
+  {
+   "path": "audio/foge-do-espelho.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/foge-do-espelho.mp3"
+  },
+  {
+   "path": "audio/fogo-da-paixao-adde-morais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/fogo-da-paixao-adde-morais.mp3"
+  },
+  {
+   "path": "audio/fogo-da-paixao.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/fogo-da-paixao.mp3"
+  },
+  {
+   "path": "audio/heranca-maldita.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/heranca-maldita.mp3"
+  },
+  {
+   "path": "audio/historia-de-um-coracao.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/historia-de-um-coracao.mp3"
+  },
+  {
+   "path": "audio/hoje-eu-vou-pro-samba.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/hoje-eu-vou-pro-samba.mp3"
+  },
+  {
+   "path": "audio/hoje-vai-ser-meu-fim.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/hoje-vai-ser-meu-fim.mp3"
+  },
+  {
+   "path": "audio/homo-sapiens-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/homo-sapiens-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/homo-sapiens.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/homo-sapiens.mp3"
+  },
+  {
+   "path": "audio/idas-e-voltas.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/idas-e-voltas.mp3"
+  },
+  {
+   "path": "audio/inquilino.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/inquilino.mp3"
+  },
+  {
+   "path": "audio/jogo-de-azar.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/jogo-de-azar.mp3"
+  },
+  {
+   "path": "audio/lazarus.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/lazarus.mp3"
+  },
+  {
+   "path": "audio/levanta-e-sai.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/levanta-e-sai.mp3"
+  },
+  {
+   "path": "audio/libera-geral.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/libera-geral.mp3"
+  },
+  {
+   "path": "audio/licenca-pra-causar.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/licenca-pra-causar.mp3"
+  },
+  {
+   "path": "audio/mais-uma-vez-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/mais-uma-vez-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/maria-espanol.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/maria-espanol.mp3"
+  },
+  {
+   "path": "audio/maria-imaculada-ingles.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/maria-imaculada-ingles.mp3"
+  },
+  {
+   "path": "audio/maria-imaculada.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/maria-imaculada.mp3"
+  },
+  {
+   "path": "audio/masmorra-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/masmorra-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/me-livrei-de-voce.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/me-livrei-de-voce.mp3"
+  },
+  {
+   "path": "audio/minha-eterna-namorada.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/minha-eterna-namorada.mp3"
+  },
+  {
+   "path": "audio/minha-timidez.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/minha-timidez.mp3"
+  },
+  {
+   "path": "audio/minha-vizinha-e-uma-mala.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/minha-vizinha-e-uma-mala.mp3"
+  },
+  {
+   "path": "audio/mundo-de-sonhos.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/mundo-de-sonhos.mp3"
+  },
+  {
+   "path": "audio/na-cara-nao-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/na-cara-nao-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/nao-da-mais-pra-resistir.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/nao-da-mais-pra-resistir.mp3"
+  },
+  {
+   "path": "audio/nao-da-pra-resistir-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/nao-da-pra-resistir-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/nosso-caso.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/nosso-caso.mp3"
+  },
+  {
+   "path": "audio/nunca-mais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/nunca-mais.mp3"
+  },
+  {
+   "path": "audio/o-arrependido.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/o-arrependido.mp3"
+  },
+  {
+   "path": "audio/o-nome-dela-e.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/o-nome-dela-e.mp3"
+  },
+  {
+   "path": "audio/o-poder-das-paixoes.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/o-poder-das-paixoes.mp3"
+  },
+  {
+   "path": "audio/o-tesao-da-rita.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/o-tesao-da-rita.mp3"
+  },
+  {
+   "path": "audio/olhe-para-o-ceu.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/olhe-para-o-ceu.mp3"
+  },
+  {
+   "path": "audio/onde-esta-o-amor.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/onde-esta-o-amor.mp3"
+  },
+  {
+   "path": "audio/orgulho-ferido.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/orgulho-ferido.mp3"
+  },
+  {
+   "path": "audio/ouvindo-estrelas.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/ouvindo-estrelas.mp3"
+  },
+  {
+   "path": "audio/parei-com-voce.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/parei-com-voce.mp3"
+  },
+  {
+   "path": "audio/pedro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/pedro.mp3"
+  },
+  {
+   "path": "audio/peregrino.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/peregrino.mp3"
+  },
+  {
+   "path": "audio/pilatos-e-o-ladrao.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/pilatos-e-o-ladrao.mp3"
+  },
+  {
+   "path": "audio/porta-avioes.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/porta-avioes.mp3"
+  },
+  {
+   "path": "audio/pra-nao-mais-sair-noite-addentro.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/pra-nao-mais-sair-noite-addentro.mp3"
+  },
+  {
+   "path": "audio/prometeu-respeito-gerou-dor-vivi-leduc.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/prometeu-respeito-gerou-dor-vivi-leduc.mp3"
+  },
+  {
+   "path": "audio/prometo-te-valorizar.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/prometo-te-valorizar.mp3"
+  },
+  {
+   "path": "audio/quem-me-trouxe-aqui-foi-a-saudade.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/quem-me-trouxe-aqui-foi-a-saudade.mp3"
+  },
+  {
+   "path": "audio/reclama-da-sorte.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/reclama-da-sorte.mp3"
+  },
+  {
+   "path": "audio/reu-confesso.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/reu-confesso.mp3"
+  },
+  {
+   "path": "audio/so-se-for-de-felicidade-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/so-se-for-de-felicidade-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/sonho-ou-pesadelo.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/sonho-ou-pesadelo.mp3"
+  },
+  {
+   "path": "audio/tentei-esquecer.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/tentei-esquecer.mp3"
+  },
+  {
+   "path": "audio/thirty-pieces-of-gold.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/thirty-pieces-of-gold.mp3"
+  },
+  {
+   "path": "audio/to-doido.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/to-doido.mp3"
+  },
+  {
+   "path": "audio/toque-8-para-chorar-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/toque-8-para-chorar-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/toque-8-para-chorar-sandrina.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/toque-8-para-chorar-sandrina.mp3"
+  },
+  {
+   "path": "audio/tranco-a-porta-e-jogo-a-chave-fora.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/tranco-a-porta-e-jogo-a-chave-fora.mp3"
+  },
+  {
+   "path": "audio/una-vez-mas.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/una-vez-mas.mp3"
+  },
+  {
+   "path": "audio/vai-saudade.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/vai-saudade.mp3"
+  },
+  {
+   "path": "audio/vamos-que-vamos.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/vamos-que-vamos.mp3"
+  },
+  {
+   "path": "audio/vem-ca.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/vem-ca.mp3"
+  },
+  {
+   "path": "audio/vigiai-sandra-rosa.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/vigiai-sandra-rosa.mp3"
+  },
+  {
+   "path": "audio/viuva-negra-forro-e-ddemais.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/viuva-negra-forro-e-ddemais.mp3"
+  },
+  {
+   "path": "audio/volta.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/volta.mp3"
+  },
+  {
+   "path": "audio/vou-pra-la-vou-pra-ca.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/vou-pra-la-vou-pra-ca.mp3"
+  },
+  {
+   "path": "audio/vozes-do-coracao-sandrina.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/vozes-do-coracao-sandrina.mp3"
+  },
+  {
+   "path": "audio/vozes-do-coracao.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/vozes-do-coracao.mp3"
+  },
+  {
+   "path": "capas/20-anos-apaixonado.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/20-anos-apaixonado.jpg"
+  },
+  {
+   "path": "capas/30-moedas.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/30-moedas.jpg"
+  },
+  {
+   "path": "capas/5-sentidos.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/5-sentidos.jpg"
+  },
+  {
+   "path": "capas/a-unica-saida-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/a-unica-saida-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/a-unica-saida-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/a-unica-saida-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/abrace-o-travesseiro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/abrace-o-travesseiro.jpg"
+  },
+  {
+   "path": "capas/acalanto-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/acalanto-definitiva.jpg"
+  },
+  {
+   "path": "capas/alianca-e-travesseiro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/alianca-e-travesseiro.jpg"
+  },
+  {
+   "path": "capas/amarra-e-joga-fora.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amarra-e-joga-fora.jpg"
+  },
+  {
+   "path": "capas/ambicao-de-um-traidor-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/ambicao-de-um-traidor-definitiva.jpg"
+  },
+  {
+   "path": "capas/amor-enclausurado.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-enclausurado.jpg"
+  },
+  {
+   "path": "capas/amor-pela-metade-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-pela-metade-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/amor-verdadeiro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-verdadeiro.jpg"
+  },
+  {
+   "path": "capas/antes-de-que-el-mundo-termine-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/antes-de-que-el-mundo-termine-definitiva.jpg"
+  },
+  {
+   "path": "capas/antes-do-mundo-acabar.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/antes-do-mundo-acabar.jpg"
+  },
+  {
+   "path": "capas/aperta-o-cinto.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/aperta-o-cinto.jpg"
+  },
+  {
+   "path": "capas/apostei-nesse-amor-adde.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/apostei-nesse-amor-adde.jpg"
+  },
+  {
+   "path": "capas/aprendi-a-chorar-top.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/aprendi-a-chorar-top.jpg"
+  },
+  {
+   "path": "capas/aprendiz-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/aprendiz-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/armadilhas-do-amor-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/armadilhas-do-amor-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/armadilhas-do-amor.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/armadilhas-do-amor.jpg"
+  },
+  {
+   "path": "capas/bartimeu.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/bartimeu.jpg"
+  },
+  {
+   "path": "capas/beijo-de-cereja-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/beijo-de-cereja-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/beijo-de-cereja-juan-montenegro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/beijo-de-cereja-juan-montenegro.jpg"
+  },
+  {
+   "path": "capas/beijo-de-cereja-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/beijo-de-cereja-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/beijo-de-cereja-sandra-rosa.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/beijo-de-cereja-sandra-rosa.jpg"
+  },
+  {
+   "path": "capas/bobo-da-realeza-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/bobo-da-realeza-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/brasileiro-com-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/brasileiro-com-definitiva.jpg"
+  },
+  {
+   "path": "capas/caixa-preta-3.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/caixa-preta-3.jpg"
+  },
+  {
+   "path": "capas/caixa-preta.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/caixa-preta.jpg"
+  },
+  {
+   "path": "capas/calado-pra-sempre-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/calado-pra-sempre-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/camarada-banda-addeante.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/camarada-banda-addeante.jpg"
+  },
+  {
+   "path": "capas/camarada.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/camarada.jpg"
+  },
+  {
+   "path": "capas/canto-da-boca-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/canto-da-boca-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/canto-da-boca.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/canto-da-boca.jpg"
+  },
+  {
+   "path": "capas/carente-desse-amor-piseiro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/carente-desse-amor-piseiro.jpg"
+  },
+  {
+   "path": "capas/carente-desse-olhar.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/carente-desse-olhar.jpg"
+  },
+  {
+   "path": "capas/carente-do-teu-olhar-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/carente-do-teu-olhar-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/casa-baguncada.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/casa-baguncada.jpg"
+  },
+  {
+   "path": "capas/casei-com-a-raimunda.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/casei-com-a-raimunda.jpg"
+  },
+  {
+   "path": "capas/castelo-de-horror-juan-montenegro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/castelo-de-horror-juan-montenegro.jpg"
+  },
+  {
+   "path": "capas/castelo-de-horror-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/castelo-de-horror-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/castelo-de-horror.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/castelo-de-horror.jpg"
+  },
+  {
+   "path": "capas/cavaleiro-alado-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/cavaleiro-alado-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/celebridade-instantanea.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/celebridade-instantanea.jpg"
+  },
+  {
+   "path": "capas/chega-mais-pra-ca.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/chega-mais-pra-ca.jpg"
+  },
+  {
+   "path": "capas/chuto-porta-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/chuto-porta-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/cicatriz-da-punhalada.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/cicatriz-da-punhalada.jpg"
+  },
+  {
+   "path": "capas/cilada.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/cilada.jpg"
+  },
+  {
+   "path": "capas/cofre-trancado-noite.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/cofre-trancado-noite.jpg"
+  },
+  {
+   "path": "capas/conquistador-addmissao-sertaneja.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/conquistador-addmissao-sertaneja.jpg"
+  },
+  {
+   "path": "capas/contradicao-2.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/contradicao-2.jpg"
+  },
+  {
+   "path": "capas/contradicao-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/contradicao-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/corre-que-a-vida-e-massa.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/corre-que-a-vida-e-massa.jpg"
+  },
+  {
+   "path": "capas/dama-da-noite.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/dama-da-noite.jpg"
+  },
+  {
+   "path": "capas/despues-de-habermos-perdido-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/despues-de-habermos-perdido-definitiva.jpg"
+  },
+  {
+   "path": "capas/devolve-minha-vida-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/devolve-minha-vida-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/dia-da-mentira-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/dia-da-mentira-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/dia-da-mentira-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/dia-da-mentira-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/distancia-certa.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/distancia-certa.jpg"
+  },
+  {
+   "path": "capas/dom-juan.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/dom-juan.jpg"
+  },
+  {
+   "path": "capas/duvido.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/duvido.jpg"
+  },
+  {
+   "path": "capas/e-campeao.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/e-campeao.jpg"
+  },
+  {
+   "path": "capas/el-arrepentido-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/el-arrepentido-definitiva.jpg"
+  },
+  {
+   "path": "capas/ela-mentiu-pra-mim.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/ela-mentiu-pra-mim.jpg"
+  },
+  {
+   "path": "capas/era-um-garoto.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/era-um-garoto.jpg"
+  },
+  {
+   "path": "capas/esboco-grupo-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/esboco-grupo-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/esboco-noite-addentro-sertanejo.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/esboco-noite-addentro-sertanejo.jpg"
+  },
+  {
+   "path": "capas/escudo-de-espinhos.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/escudo-de-espinhos.jpg"
+  },
+  {
+   "path": "capas/espera-que-eu-vou-voltar.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/espera-que-eu-vou-voltar.jpg"
+  },
+  {
+   "path": "capas/estuve-en-el-cielo.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/estuve-en-el-cielo.jpg"
+  },
+  {
+   "path": "capas/eu-te-amo-por-nos-dois.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/eu-te-amo-por-nos-dois.jpg"
+  },
+  {
+   "path": "capas/eu-to-de-boa.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/eu-to-de-boa.jpg"
+  },
+  {
+   "path": "capas/eu-vou-tirar-voce-do-serio-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/eu-vou-tirar-voce-do-serio-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/exaltasamba.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/exaltasamba.jpg"
+  },
+  {
+   "path": "capas/faltou-isso-aqui.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/faltou-isso-aqui.jpg"
+  },
+  {
+   "path": "capas/foge-do-espelho.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/foge-do-espelho.jpg"
+  },
+  {
+   "path": "capas/fogo-da-paixao-adde-morais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/fogo-da-paixao-adde-morais.jpg"
+  },
+  {
+   "path": "capas/fogo-da-paixao.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/fogo-da-paixao.jpg"
+  },
+  {
+   "path": "capas/heranca-maldita.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/heranca-maldita.jpg"
+  },
+  {
+   "path": "capas/historia-de-um-coracao.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/historia-de-um-coracao.jpg"
+  },
+  {
+   "path": "capas/hoje-eu-vou-pro-samba.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/hoje-eu-vou-pro-samba.jpg"
+  },
+  {
+   "path": "capas/hoje-vai-ser-meu-fim-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/hoje-vai-ser-meu-fim-definitiva.jpg"
+  },
+  {
+   "path": "capas/homo-sapiens-pagode.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/homo-sapiens-pagode.jpg"
+  },
+  {
+   "path": "capas/homo-sapiens-personagem.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/homo-sapiens-personagem.jpg"
+  },
+  {
+   "path": "capas/idas-e-voltas-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/idas-e-voltas-definitiva.jpg"
+  },
+  {
+   "path": "capas/inquilino-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/inquilino-definitiva.jpg"
+  },
+  {
+   "path": "capas/jogo-de-azar-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/jogo-de-azar-definitiva.jpg"
+  },
+  {
+   "path": "capas/lazarus-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/lazarus-definitiva.jpg"
+  },
+  {
+   "path": "capas/levanta-e-sai.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/levanta-e-sai.jpg"
+  },
+  {
+   "path": "capas/libera-geral.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/libera-geral.jpg"
+  },
+  {
+   "path": "capas/licenca-pra-causar-noite.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/licenca-pra-causar-noite.jpg"
+  },
+  {
+   "path": "capas/mais-uma-vez-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/mais-uma-vez-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/maria-espanol-menina.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/maria-espanol-menina.jpg"
+  },
+  {
+   "path": "capas/maria-imaculada-ingles-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/maria-imaculada-ingles-definitiva.jpg"
+  },
+  {
+   "path": "capas/maria-imaculada.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/maria-imaculada.jpg"
+  },
+  {
+   "path": "capas/masmorra-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/masmorra-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/me-livrei-de-voce.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/me-livrei-de-voce.jpg"
+  },
+  {
+   "path": "capas/minha-eterna-namorada.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/minha-eterna-namorada.jpg"
+  },
+  {
+   "path": "capas/minha-timidez-adde.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/minha-timidez-adde.jpg"
+  },
+  {
+   "path": "capas/minha-vizinha-e-uma-mala.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/minha-vizinha-e-uma-mala.jpg"
+  },
+  {
+   "path": "capas/mundo-de-sonhos.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/mundo-de-sonhos.jpg"
+  },
+  {
+   "path": "capas/na-cara-nao-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/na-cara-nao-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/nao-da-mais-pra-resistir.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/nao-da-mais-pra-resistir.jpg"
+  },
+  {
+   "path": "capas/nao-da-pra-resistir-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/nao-da-pra-resistir-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/nosso-caso.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/nosso-caso.jpg"
+  },
+  {
+   "path": "capas/nunca-mais-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/nunca-mais-definitiva.jpg"
+  },
+  {
+   "path": "capas/o-arrependido.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/o-arrependido.jpg"
+  },
+  {
+   "path": "capas/o-nome-dela-e.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/o-nome-dela-e.jpg"
+  },
+  {
+   "path": "capas/o-poder-das-paixoes.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/o-poder-das-paixoes.jpg"
+  },
+  {
+   "path": "capas/o-tesao-da-rita.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/o-tesao-da-rita.jpg"
+  },
+  {
+   "path": "capas/olhe-para-o-ceu-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/olhe-para-o-ceu-definitiva.jpg"
+  },
+  {
+   "path": "capas/onde-esta-o-amor.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/onde-esta-o-amor.jpg"
+  },
+  {
+   "path": "capas/orgulho-ferido.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/orgulho-ferido.jpg"
+  },
+  {
+   "path": "capas/ouvindo-estrelas-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/ouvindo-estrelas-definitiva.jpg"
+  },
+  {
+   "path": "capas/parei-com-voce.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/parei-com-voce.jpg"
+  },
+  {
+   "path": "capas/pedro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/pedro.jpg"
+  },
+  {
+   "path": "capas/peregrino.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/peregrino.jpg"
+  },
+  {
+   "path": "capas/pilatos-e-o-ladrao.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/pilatos-e-o-ladrao.jpg"
+  },
+  {
+   "path": "capas/porta-avioes.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/porta-avioes.jpg"
+  },
+  {
+   "path": "capas/pra-nao-mais-sair-noite-addentro.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/pra-nao-mais-sair-noite-addentro.jpg"
+  },
+  {
+   "path": "capas/prometeu-respeito-gerou-dor-vivi-leduc.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/prometeu-respeito-gerou-dor-vivi-leduc.jpg"
+  },
+  {
+   "path": "capas/prometo-te-valorizar-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/prometo-te-valorizar-definitiva.jpg"
+  },
+  {
+   "path": "capas/quem-me-trouxe-aqui-foi-a-saudade.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/quem-me-trouxe-aqui-foi-a-saudade.jpg"
+  },
+  {
+   "path": "capas/reclama-da-sorte-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/reclama-da-sorte-definitiva.jpg"
+  },
+  {
+   "path": "capas/reu-confesso.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/reu-confesso.jpg"
+  },
+  {
+   "path": "capas/romance-da-maldade-banda-addorei-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/romance-da-maldade-banda-addorei-definitiva.jpg"
+  },
+  {
+   "path": "capas/so-se-for-de-felicidade-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/so-se-for-de-felicidade-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/sonho-ou-pesadelo.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/sonho-ou-pesadelo.jpg"
+  },
+  {
+   "path": "capas/tentei-esquecer.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/tentei-esquecer.jpg"
+  },
+  {
+   "path": "capas/thirty-pieces-of-gold-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/thirty-pieces-of-gold-definitiva.jpg"
+  },
+  {
+   "path": "capas/to-doido.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/to-doido.jpg"
+  },
+  {
+   "path": "capas/toque-8-para-chorar-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/toque-8-para-chorar-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/toque-8-para-chorar-sandrina.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/toque-8-para-chorar-sandrina.jpg"
+  },
+  {
+   "path": "capas/tranco-a-porta-e-jogo-a-chave-fora.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/tranco-a-porta-e-jogo-a-chave-fora.jpg"
+  },
+  {
+   "path": "capas/una-vez-mas-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/una-vez-mas-definitiva.jpg"
+  },
+  {
+   "path": "capas/vai-saudade.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/vai-saudade.jpg"
+  },
+  {
+   "path": "capas/vamos-que-vamos.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/vamos-que-vamos.jpg"
+  },
+  {
+   "path": "capas/vem-ca.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/vem-ca.jpg"
+  },
+  {
+   "path": "capas/vigiai-sandra-rosa-v2.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/vigiai-sandra-rosa-v2.jpg"
+  },
+  {
+   "path": "capas/viuva-negra-forro-e-ddemais.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/viuva-negra-forro-e-ddemais.jpg"
+  },
+  {
+   "path": "capas/volta.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/volta.jpg"
+  },
+  {
+   "path": "capas/vou-pra-la-vou-pra-ca.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/vou-pra-la-vou-pra-ca.jpg"
+  },
+  {
+   "path": "capas/vozes-do-coracao-sandrina.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/vozes-do-coracao-sandrina.jpg"
+  },
+  {
+   "path": "capas/vozes-do-coracao.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/vozes-do-coracao.jpg"
+  }
+ ]
+}
