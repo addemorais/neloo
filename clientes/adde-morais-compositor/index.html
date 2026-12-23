@@ -2669,81 +2669,172 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   var stationSlotLoadedAt = 0, stationStallSince = 0, stationStallKey = '';
   /* Grade semanal temática (a mesma dos destaques/postagens do
      Instagram), pelo dia da semana de Brasília — índice 0 = domingo.
-     O bloco das 18h às 20h toca só o que casa com "genres"/"artists"
-     do dia; "fbGenres"/"fbArtists" só entram se nada casar (ex.:
-     Sábado Retrô enquanto a Nostalgic Glow Band não entra no acervo,
-     o bloco segura com o pop de pista — entrou faixa retrô no
-     catálogo, só ela toca no bloco). Terça é exceção por título:
-     "titles" é a lista de episódios da Terça Abençoada do Instagram
-     presentes no catálogo, pelos títulos reais dele — Pedro,
-     30 Moedas e O Arrependido estão marcados Adde Morais/Autoral e
-     entram mesmo assim; as versões estrangeiras marcadas Vozes da
-     Bíblia (El Arrepentido, Maria (español), Lazarus, Thirty Pieces
-     Of Gold) ficam fora do bloco. O lançamento das 19h é a faixa da
-     temática mais recente do catálogo (última na ordem do acervo),
-     salvo "launchTitle": na terça, Maria Imaculada (inglês), fora do
-     pool de episódios e guardada até a estreia das 19h. */
+     LISTAS FIXAS (ordem do Adde, 22/12/2026): o bloco das 18h às 20h
+     toca SÓ a lista já postada daquele dia, na ordem postada, em
+     rodízio. A lista é imutável: lançamento novo da temática entra no
+     FIM da lista do dia quando for postado; nunca trocar, remover ou
+     reordenar o que já está. Pool por gênero/artista genérico NÃO
+     vale: faixa do catálogo fora da lista do dia é intrusa no bloco,
+     mesmo com gênero certo, e não há fallback (Sábado Retrô sem
+     faixa da lista no catálogo não segura o bloco com pop: quando
+     Mirror of the Heart e Gitano entrarem, o bloco toca só elas em
+     rodízio até as outras chegarem). Faixa da lista ainda fora do
+     catálogo é faltante: simplesmente não toca e entra sozinha, na
+     posição dela, quando subir pro catálogo vivo — o casamento é por
+     título normalizado e, havendo versões, pelo intérprete da lista
+     ("a" = intérpretes preferidos, na ordem; "alt" = título como a
+     faixa pode estar no catálogo, com intérprete/gênero exigidos).
+     O lançamento das 19h é a última faixa da lista presente no
+     catálogo (a postada mais recente daquele dia), guardada até as
+     19h — salvo pool de 1–2 faixas, que gira inteiro no bloco pra
+     não repetir uma faixa só por uma hora (o lançamento continua
+     entrando às 19h). Terça: a lista é a dos episódios, como já
+     estava corrigida, mais A Minha Força e Maria Madalena (anunciada,
+     ainda não publicada: fica na lista e só toca quando existir); o
+     lançamento das 19h segue Maria Imaculada (inglês), fora do pool. */
   var STATION_BLOCK_START = 18 * 3600, STATION_BLOCK_LAUNCH = 19 * 3600, STATION_BLOCK_END = 20 * 3600;
   var STATION_THEMES = [
     {name:'Domingo Forró', icon:'🪗', article:'do', dia:'domingo', pool:'só forró e piseiro',
-     genres:['Forró','Piseiro'], artists:['Forró É Ddemais'],
+     titles:[
+       {t:'O Corpo Padece', a:['Adde Morais & Ninho','Os Parças','Adde Morais']},
+       {t:'Amor pela Metade', a:['Forró É Ddemais']},
+       {t:'Só Se For de Felicidade', a:['Forró É Ddemais']},
+       {t:'Toque 8 para Chorar', a:['Addamastor','Forró É Ddemais'],
+        alt:[{t:'Toque 8 para Chirar', a:['Forró É Ddemais','Addamastor']}]},
+       {t:'Vou pra Lá, Vou pra Cá', a:['Forró É Ddemais']},
+       {t:'Amor pra Sempre', a:['Forró É Ddemais']},
+       {t:'Armadilhas do Amor', a:['Forró É Ddemais','Grupo Noite Addentro']}
+     ],
      desc:'18–20h'},
     {name:'Segunda Latina', icon:'💃', article:'da', dia:'segunda-feira', pool:'só faixas em espanhol',
-     genres:['Espanhol'], artists:['Cereza'],
+     titles:[
+       {t:'Estuve en el Cielo', a:['Juan Montenegro']},
+       {t:'Te Voy a Sacar de Quicio', a:['Juan Montenegro']},
+       {t:'Sueños Perfectos', a:['Juan Montenegro']},
+       {t:'Beso de Cereza', a:['Juan Montenegro','Cereza'],
+        alt:[{t:'Beijo de Cereja', a:['Juan Montenegro'], g:'Espanhol'}]},
+       {t:'Piedra Preciosa', a:['Juan Montenegro']},
+       {t:'Intenté Olvidar', a:['Juan Montenegro']}
+     ],
      desc:'18–20h'},
     {name:'Terça Abençoada', icon:'🙏', article:'da', dia:'terça-feira', pool:'só os episódios da Terça Abençoada',
-     genres:[], artists:[],
-     titles:['Pedro','Bartimeu','Levanta e Sai','30 Moedas','Pilatos e o Ladrão','O Arrependido'],
+     titles:[
+       {t:'Pedro', a:['Adde Morais']},
+       {t:'Bartimeu', a:['Vozes da Bíblia']},
+       {t:'Levanta e Sai', a:['Vozes da Bíblia']},
+       {t:'30 Moedas', a:['Adde Morais']},
+       {t:'Pilatos e o Ladrão', a:['Vozes da Bíblia']},
+       {t:'O Arrependido', a:['Adde Morais']},
+       {t:'A Minha Força', a:['Addoradores','Adoradores','Vozes da Bíblia']},
+       {t:'Maria Madalena', a:['Vozes da Bíblia','Adde Morais'],
+        alt:[{t:'Maria Madalena — A Que Viu Primeiro'}]}
+     ],
      launchTitle:'Maria Imaculada (inglês)',
      desc:'18–20h'},
     {name:'Quarta Sertaneja', icon:'🤠', article:'da', dia:'quarta-feira', pool:'só sertanejo e sofrência',
-     genres:['Sertanejo','Sofrência'], artists:['Addmissão Sertaneja'],
+     titles:[
+       {t:'Foge do Espelho', a:['Adde Morais']},
+       {t:'Cicatriz da Punhalada', a:['Adde Morais','Adde Morais & Ninho']},
+       {t:'Outra Noite', a:['Sandrina']},
+       {t:'Rio de Lágrimas', a:['Sandrina']},
+       {t:'Amor Também Acaba'},
+       {t:'Faltou Isso Aqui', a:['Sandrina','Adde Morais']},
+       {t:'Noite Enluarada', a:['Addoido']}
+     ],
      desc:'18–20h'},
     {name:'Quinta Pop', icon:'🎤', article:'da', dia:'quinta-feira', pool:'só pop',
-     genres:['Pop'], artists:['Sandrina','Banda Addeante','Morales'],
+     titles:[
+       {t:"Let's Dance", a:['Luna Vibe']},
+       {t:'Realizar', a:['Banda Addorei']},
+       {t:'Herança Maldita', a:['Adde Morais']},
+       {t:'Licença da Presa', a:['Àddois']},
+       {t:'Canto da Boca', a:['Cereza','Adde Morais','Grupo Noite Addentro']},
+       {t:'Remetente', a:['Morales']},
+       {t:'Onde Está o Amor', a:['Adde Morais']}
+     ],
      desc:'18–20h'},
     {name:'Sexta Samba e Pagode', icon:'🥁', article:'da', dia:'sexta-feira', pool:'só samba e pagode',
-     genres:['Samba/Pagode','Samba','Pagode'], artists:[],
+     titles:[
+       {t:'Coisa de Momento', a:['Grupo Noite Addentro']},
+       {t:'Malícia no Olhar', a:['Grupo Noite Addentro']},
+       {t:'Cavaleiro Alado', a:['Grupo Noite Addentro']},
+       {t:'Homo Sapiens', a:['Grupo Noite Addentro']},
+       {t:'Feitiço do Som', a:['Grupo Noite Addentro']}
+     ],
      desc:'18–20h'},
     {name:'Sábado Retrô', icon:'🪩', article:'do', dia:'sábado', pool:'só flashback e dance retrô',
-     genres:['Retrô','Retro','Dance','Flashback','Synthpop'], artists:['Nostalgic Glow Band'],
-     fbGenres:['Pop'], fbArtists:['Sandrina','Banda Addeante','Morales'],
-     fbPool:'clima retrô anos 80',
-     fbDesc:'18–20h',
+     titles:[
+       {t:'Autumn Wind', a:['Nostalgic Glow Band','Nostalgic']},
+       {t:'Mirror of the Heart', a:['Nostalgic Glow Band','Nostalgic']},
+       {t:'Looking for Love to Linger', a:['Nostalgic Glow Band','Nostalgic']},
+       {t:'Gitano', a:['Nostalgic Glow Band','Nostalgic']},
+       {t:'Divine Mission', a:['Nostalgic Glow Band','Nostalgic']},
+       {t:'My Legacy', a:['Nostalgic Glow Band','Nostalgic']},
+       {t:'Cherry Kiss', a:['Nostalgic Glow Band','Nostalgic']}
+     ],
      desc:'18–20h'}
   ];
   var stationThemeToday = STATION_THEMES[new Date(spDayNumber() * 86400000).getUTCDay()];
   function stationThemeForDay(dayNumber){
     return STATION_THEMES[new Date(dayNumber * 86400000).getUTCDay()];
   }
+  /* Normalização de título/intérprete pra casar a lista fixa com o
+     catálogo vivo: sem acento, sem caixa, sem pontuação (Let's Dance
+     casa com Lets Dance; vírgula de Vou pra Lá, Vou pra Cá some). */
+  function stationNorm(s){
+    return norm(s).replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function stationArtistIdx(trackArtist, preferred){
+    var ta = stationNorm(trackArtist).replace(/^(grupo|banda) /, '');
+    for(var i = 0; i < (preferred || []).length; i++){
+      if(ta === stationNorm(preferred[i]).replace(/^(grupo|banda) /, '')) return i;
+    }
+    return -1;
+  }
   function stationThemePool(theme){
-    var pool = [];
-    if(theme.titles && theme.titles.length){
-      /* Pool por título (terça): só os episódios da lista, na ordem
-         dela, casando pelo título real do catálogo — artista e gênero
-         marcados não entram na conta, nem pra incluir nem pra excluir. */
-      theme.titles.forEach(function(title){
-        for(var i = 0; i < TRACKS.length; i++){
-          if(norm(cleanTitle(TRACKS[i].t)) === norm(title) && pool.indexOf(i) < 0){ pool.push(i); break; }
-        }
+    /* Pool = lista fixa do dia, na ordem postada, só com as faixas que
+       já existem no catálogo. Cada item casa pelo título normalizado;
+       havendo versões, ganha o intérprete da lista ("a", na ordem).
+       Título alternativo ("alt") só casa com o intérprete/gênero
+       exigidos nele — é o que faz Beijo de Cereja (Juan, Espanhol)
+       valer como Beso de Cereza sem deixar as versões em português
+       entrarem, e Toque 8 para Chirar (Forró) valer como Toque 8
+       para Chorar sem puxar a versão da Sandrina. Título exato com
+       intérprete fora da lista só entra se nenhuma versão preferida
+       existir (ex.: Faltou Isso Aqui hoje é Adde Morais, não Sandrina;
+       subir a versão da Sandrina, ela passa a ser a do bloco). */
+    var pool = [], used = {};
+    (theme.titles || []).forEach(function(entry){
+      var specs = [{t:entry.t, a:entry.a || [], exact:true}].concat(
+        (entry.alt || []).map(function(alt){
+          return {t:alt.t, a:alt.a || [], g:alt.g, exact:false};
+        }));
+      var best = -1, bestRank = 99, bestArtist = 99;
+      specs.forEach(function(spec){
+        var want = stationNorm(spec.t);
+        TRACKS.forEach(function(track, i){
+          if(used[i] || stationNorm(cleanTitle(track.t)) !== want) return;
+          var ai = stationArtistIdx(track.a, spec.a);
+          var genreOk = !spec.g || stationNorm(track.g) === stationNorm(spec.g);
+          var rank;
+          if(spec.exact) rank = ai >= 0 ? 0 : 2;
+          else if(ai >= 0 && genreOk) rank = 1;
+          else if(!spec.a.length && genreOk) rank = 3;
+          else return; /* alt com intérprete/gênero exigidos: sem casar, não entra */
+          var artistRank = ai >= 0 ? ai : 90;
+          if(rank < bestRank || (rank === bestRank && artistRank < bestArtist)){
+            best = i; bestRank = rank; bestArtist = artistRank;
+          }
+        });
       });
-      return pool;
-    }
-    TRACKS.forEach(function(t, i){
-      if(theme.genres.indexOf(t.g) >= 0 || theme.artists.indexOf(t.a) >= 0) pool.push(i);
+      if(best >= 0){ pool.push(best); used[best] = 1; }
     });
-    if(!pool.length && (theme.fbGenres || theme.fbArtists)){
-      var fg = theme.fbGenres || [], fa = theme.fbArtists || [];
-      TRACKS.forEach(function(t, i){
-        if(fg.indexOf(t.g) >= 0 || fa.indexOf(t.a) >= 0) pool.push(i);
-      });
-    }
     return pool;
   }
   function stationThemeLaunchIdx(theme, pool){
     if(theme.launchTitle){
       for(var i = 0; i < TRACKS.length; i++){
-        if(norm(cleanTitle(TRACKS[i].t)) === norm(theme.launchTitle)) return i;
+        if(stationNorm(cleanTitle(TRACKS[i].t)) === stationNorm(theme.launchTitle)) return i;
       }
       return -1;
     }
@@ -2766,7 +2857,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
      próximas faixas da sequência são trocadas pelas do pool do dia —
      e, a partir das 19h reais, a primeira faixa é o lançamento, se ele
      ainda não tocou hoje. Só a identidade da faixa muda: a sequência
-     F,F,V, o shuffle das vinhetas e a V master ficam exatamente como
+     F,V,F,V, o shuffle das vinhetas e a V master ficam exatamente como
      estavam, nenhuma música é cortada (a que está tocando termina
      inteira) e a vinheta continua saindo em som pelo MP3 dela. */
   function stationAnchorUpcoming(fromIdx){
@@ -2778,6 +2869,15 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var launchIdx = stationThemeLaunchIdx(theme, pool);
     var launchPending = launchIdx >= 0 && realSec >= STATION_BLOCK_LAUNCH
       && stationLaunchPlayedKey !== stationLaunchKey(day, theme);
+    /* pool de 1–2 faixas gira inteiro: se o lançamento é a faixa que
+       está tocando atravessando as 19h, ele já é o lançamento — não
+       repete logo depois da vinheta */
+    if(launchPending && stationCurrentSlot
+       && stationSlotTrackIdx(stationCurrentSlot) === launchIdx){
+      stationLaunchPlayedKey = stationLaunchKey(day, theme);
+      launchPending = false;
+    }
+    var launchHeld = launchIdx >= 0 && realSec < STATION_BLOCK_LAUNCH && pool.length > 2;
     var prevIdx = stationCurrentSlot ? stationSlotTrackIdx(stationCurrentSlot) : -1;
     var prevPos = pool.indexOf(prevIdx);
     var rot = prevPos >= 0 ? prevPos + 1
@@ -2800,14 +2900,21 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
         continue;
       }
       var ti = stationSlotTrackIdx(s);
-      if(pool.indexOf(ti) >= 0 && s.tag !== 'lancamento'){
+      if(pool.indexOf(ti) >= 0 && s.tag !== 'lancamento' && !(launchHeld && ti === launchIdx)){
         rot = pool.indexOf(ti) + 1; /* já é do pool: mantém e gira a partir dela */
         continue;
       }
-      /* fora do pool, ou lançamento adiantado/repetido: entra episódio do pool */
+      /* fora do pool, ou lançamento adiantado/repetido: entra a próxima
+         da lista, na ordem postada, pulando o lançamento guardado */
       var pick = pool[((rot % pool.length) + pool.length) % pool.length]; rot++;
+      if(launchHeld && pick === launchIdx){
+        pick = pool[((rot % pool.length) + pool.length) % pool.length]; rot++;
+      }
       if(isFirst && pool.length > 1 && pick === prevIdx){
         pick = pool[((rot % pool.length) + pool.length) % pool.length]; rot++;
+        if(launchHeld && pick === launchIdx){
+          pick = pool[((rot % pool.length) + pool.length) % pool.length]; rot++;
+        }
       }
       stationSlots[k] = makeSlot(s, pick, 'tema'); changed = true;
     }
@@ -2818,6 +2925,9 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
         var sj = stationSlots[j];
         if(j !== launchAssignedIdx && sj.kind === 'track' && sj.tag === 'lancamento'){
           var pick2 = pool[((rot % pool.length) + pool.length) % pool.length]; rot++;
+          if(pick2 === launchIdx && pool.length > 1){
+            pick2 = pool[((rot % pool.length) + pool.length) % pool.length]; rot++;
+          }
           stationSlots[j] = makeSlot(sj, pick2, 'tema'); changed = true;
         }
       }
@@ -2828,18 +2938,15 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
      grade anunciam a temática de hoje. */
   function renderStationTheme(dayNumber){
     var theme = stationThemeForDay(dayNumber);
-    /* Sem faixa da temática no catálogo (hoje, o Sábado Retrô), o bloco
-       segura com a reserva — e a descrição diz isso, sem prometer o que
-       ainda não entrou. Entrou faixa da temática, volta o texto cheio. */
-    var hasThemed = stationThemePool(theme).length > 0;
-    var desc = (!hasThemed && theme.fbDesc) ? theme.fbDesc : theme.desc;
-    var pool = (!hasThemed && theme.fbPool) ? theme.fbPool : theme.pool;
-    stationThemeToday = Object.assign({}, theme, {desc:desc, pool:pool});
+    /* Sem faixa da lista no catálogo (hoje, o Sábado Retrô), não há
+       reserva nem texto de reserva: o card anuncia a temática do dia
+       e o bloco só toca a lista quando ela existir no catálogo. */
+    stationThemeToday = Object.assign({}, theme);
     $('stKicker').textContent = 'Hoje · ' + theme.name + ' · Rádio 24 horas';
     $('stThemeInfo').textContent = (theme.icon || '🎵') + ' ' + theme.name + ' · 18–20h';
     $('stThemeCardWhen').textContent = 'HOJE · 18H – 20H';
     $('stThemeCardName').textContent = theme.name;
-    $('stThemeCardText').textContent = pool.charAt(0).toUpperCase() + pool.slice(1);
+    $('stThemeCardText').textContent = theme.pool.charAt(0).toUpperCase() + theme.pool.slice(1);
     var wd = new Date(dayNumber * 86400000).getUTCDay();
     document.querySelectorAll('.day-card[data-weekday]').forEach(function(card){
       var isToday = +card.getAttribute('data-weekday') === wd;
@@ -2927,8 +3034,11 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }
     /* terça, a fé pesa o dia inteiro — mas só os episódios da lista do
        Instagram; versão estrangeira marcada Vozes da Bíblia não ganha peso */
-    if(tuesday && STATION_THEMES[2].titles.some(function(title){
-      return norm(cleanTitle(t.t)) === norm(title);
+    if(tuesday && STATION_THEMES[2].titles.some(function(entry){
+      if(stationNorm(cleanTitle(t.t)) === stationNorm(entry.t)) return true;
+      return (entry.alt || []).some(function(alt){
+        return stationNorm(cleanTitle(t.t)) === stationNorm(alt.t);
+      });
     })) v = Math.min(1, v + .9);
     return v;
   }
@@ -2977,19 +3087,20 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       if(hashes[k] === undefined) hashes[k] = featHash(dayNumber + '|' + volta + '|' + TRACKS[i].id);
       return hashes[k];
     }
-    /* Bloco temático do dia: todo dia, das 18h às 20h, só músicas da
-       temática daquele dia da semana, repetindo dentro do bloco se
-       forem poucas. Às 19h entra o lançamento do dia: a faixa da
-       temática mais recente do catálogo (última na ordem do acervo;
-       na terça, o "launchTitle" Maria Imaculada (inglês), fora do pool),
-       guardada sem tocar antes da estreia — e se uma música estiver
-       tocando às 19h, ela termina inteira e o lançamento entra logo
-       depois dela, nunca cortando a faixa anterior. */
+    /* Bloco temático do dia: todo dia, das 18h às 20h, só a lista fixa
+       daquele dia da semana, na ordem postada, em rodízio — faltante
+       fora do catálogo não toca e nenhuma faixa de fora da lista entra,
+       sem fallback. Às 19h entra o lançamento do dia: a última faixa
+       da lista presente no catálogo (na terça, o "launchTitle" Maria
+       Imaculada (inglês), fora do pool), guardada sem tocar antes da
+       estreia, salvo pool de 1–2 faixas, que gira inteiro no bloco — e
+       se uma música estiver tocando às 19h, ela termina inteira e o
+       lançamento entra logo depois dela, nunca cortando a anterior. */
     var theme = stationThemeForDay(dayNumber);
     var BLOCK_START = STATION_BLOCK_START, BLOCK_LAUNCH = STATION_BLOCK_LAUNCH, BLOCK_END = STATION_BLOCK_END;
     var themePool = stationThemePool(theme);
     var launchIdx = stationThemeLaunchIdx(theme, themePool);
-    var themePlayed = {};
+    var themePlayed = {}, themeNext = 0; /* próxima posição da lista no rodízio do bloco */
     function inBlock(t){ return themePool.length && t >= BLOCK_START && t < BLOCK_END; }
     function nextBoundary(t){
       if(!themePool.length) return Infinity;
@@ -3008,6 +3119,16 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       var boundary = nextBoundary(tsec);
       var gap = boundary - tsec;
       var launchPending = !!(themePool.length && launchIdx >= 0 && !launchDone && tsec >= BLOCK_LAUNCH && tsec < BLOCK_END);
+      /* pool de 1–2 faixas gira inteiro: se o lançamento acabou de tocar
+         atravessando as 19h, ele já foi o lançamento — sem repetir */
+      if(launchPending && themePool.length <= 2){
+        for(var lp = slots.length - 1; lp >= 0; lp--){
+          if(slots[lp].kind === 'track'){
+            if(slots[lp].i === launchIdx){ slots[lp].tag = 'lancamento'; launchDone = true; launchPending = false; }
+            break;
+          }
+        }
+      }
       /* A letra da programação: duas faixas (F, F), uma vinheta (V).
          A V só entra entre músicas inteiras, assim que a segunda faixa
          termina, mesmo pertinho de um marco do bloco ou do lançamento
@@ -3040,14 +3161,23 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
         /* Lançamento do dia: às 19h, ou assim que a música que estava
            tocando às 19h terminar inteira. */
         best = launchIdx;
+        var launchPos = themePool.indexOf(launchIdx);
+        if(launchPos >= 0) themeNext = launchPos + 1; /* rodízio segue depois dele */
+      } else if(inTheme){
+        /* dentro do bloco só entra a lista fixa do dia, na ordem
+           postada, em rodízio; o lançamento fica guardado até as 19h
+           (pool de 1–2 faixas gira inteiro) e depois entra no rodízio */
+        for(var tp = 0; tp < themePool.length; tp++){
+          var cand = themePool[(themeNext + tp) % themePool.length];
+          if(!launchDone && cand === launchIdx && themePool.length > 2) continue;
+          best = cand;
+          themeNext = themeNext + tp + 1;
+          break;
+        }
+        if(best < 0) best = themePool[0];
       } else {
         var pool;
-        if(inTheme){
-          /* dentro do bloco só entra a temática do dia; o lançamento
-             fica guardado até as 19h e depois pode repetir no bloco */
-          pool = themePool.filter(function(i){ return launchDone || i !== launchIdx; });
-          if(!pool.length) pool = themePool;
-        } else {
+        {
           pool = (!launchDone && tsec < BLOCK_END && launchIdx >= 0)
             ? remaining.filter(function(i){ return i !== launchIdx; })
             : remaining;
@@ -3058,9 +3188,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
         }
         pool.forEach(function(i){
           var t = TRACKS[i];
-          var score = inTheme
-            ? featHash(dayNumber + '|tema|' + (themePlayed[i] || 0) + '|' + t.id) * 2.7 - (themePlayed[i] || 0) * 3
-            : stationAffinity(t, hour, tuesday) * 3 + slotHash(i) * 2.7;
+          var score = stationAffinity(t, hour, tuesday) * 3 + slotHash(i) * 2.7;
           if(prev.length){
             if(TRACKS[prev[0]].a === t.a) score -= 1.6;
             if(TRACKS[prev[0]].g === t.g) score -= .6;
