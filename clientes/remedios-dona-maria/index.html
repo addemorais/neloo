@@ -132,6 +132,37 @@
     .install-actions{grid-template-columns:1fr}
   }
 
+  /* ---------- família: código para todos acompanharem ---------- */
+  .family{
+    margin-top:16px;background:var(--surface);border:2px solid var(--green);
+    border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+  }
+  .family-top{display:flex;align-items:center;gap:14px}
+  .family-ico{font-size:36px;line-height:1;flex:none}
+  .family-top h2{margin:0;font-size:25px;line-height:1.15}
+  .family-status{margin:3px 0 0;color:var(--muted);font-size:17px}
+  .family-status.error{color:#b3261e;font-weight:700}
+  @media (prefers-color-scheme:dark){ .family-status.error{color:#f2b8b5} }
+  .family-fields{display:grid;gap:10px;margin-top:14px}
+  .family-fields[hidden]{display:none}
+  .family input{
+    font:inherit;font-size:20px;width:100%;min-height:58px;padding:12px 16px;
+    border:2px solid var(--line);border-radius:14px;
+    background:var(--bg);color:var(--ink);
+  }
+  .family input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .family-actions{display:grid;gap:10px;margin-top:12px}
+  .family-actions button{
+    appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:20px;
+    min-height:58px;padding:12px 18px;border-radius:14px;cursor:pointer;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .family-actions button[hidden]{display:none}
+  .family-actions button:disabled{opacity:.55;cursor:default}
+  .family-actions .enter{background:var(--green);border:2px solid var(--green-dark);color:#fff}
+  .family-actions .leave{background:var(--surface);border:2px solid var(--line);color:var(--ink)}
+  .family-actions button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
   /* ---------- progresso geral ---------- */
   .overall{
     margin-top:16px;background:var(--surface);border:1px solid var(--line);
@@ -278,7 +309,7 @@
     background:var(--surface);border-radius:12px;padding:10px 14px;
   }
   .taken-list .tick{color:var(--green);font-weight:700;flex:none}
-  .taken-list .when{margin-left:auto;color:var(--muted);font-size:16px;white-space:nowrap}
+  .taken-list .when{margin-left:auto;color:var(--muted);font-size:16px;text-align:right}
 
   /* ---------- histórico: semana e mês ---------- */
   .sr-only{
@@ -502,6 +533,26 @@
     <div class="install-steps" id="installSteps" hidden></div>
   </section>
 
+  <section class="family" id="familyCard" aria-labelledby="familyTitle">
+    <div class="family-top">
+      <span class="family-ico" aria-hidden="true">👨‍👩‍👧‍👦</span>
+      <div>
+        <h2 id="familyTitle">Família</h2>
+        <p class="family-status" id="familyStatus" aria-live="polite">Entre com o código para todos acompanharem.</p>
+      </div>
+    </div>
+    <div class="family-fields" id="familyFields">
+      <label class="sr-only" for="familyCodeInput">Código da família</label>
+      <input id="familyCodeInput" type="text" placeholder="Código da família" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <label class="sr-only" for="familyNameInput">Seu nome (opcional)</label>
+      <input id="familyNameInput" type="text" placeholder="Seu nome (opcional)" autocomplete="name" maxlength="40">
+    </div>
+    <div class="family-actions">
+      <button type="button" class="enter" id="familyEnter">Entrar</button>
+      <button type="button" class="leave" id="familyLeave" hidden>Sair</button>
+    </div>
+  </section>
+
   <div class="overall" id="overallBox">
     <div class="overall-top">
       <span class="label">Hoje</span>
@@ -521,7 +572,7 @@
 
   <section class="history" aria-labelledby="historyTitle">
     <h2 id="historyTitle">Histórico</h2>
-    <p class="intro">Os dias quitados ficam guardados neste aparelho.</p>
+    <p class="intro">Dias quitados ficam guardados. Com o código da família, todos veem.</p>
     <div class="history-tabs" role="group" aria-label="Ver histórico por semana ou por mês">
       <button type="button" id="historyWeekBtn" aria-pressed="true">Semana</button>
       <button type="button" id="historyMonthBtn" aria-pressed="false">Mês</button>
@@ -585,7 +636,7 @@
     <h2 id="noticeTitle">Aviso médico</h2>
     <p class="notice-text">As explicações são simples e gerais, tiradas das bulas, só para conhecer cada remédio. Elas <strong>não substituem a orientação do médico ou do farmacêutico</strong> e não dizem a dose nem o motivo exato no caso da Dona Maria.</p>
     <p class="notice-text">Não pare, troque ou mude nenhum remédio sem falar com o médico. Na dúvida, confira a receita ou fale com a farmácia.</p>
-    <p class="notice-text">As marcações ficam salvas neste aparelho e zeram sozinhas quando começa um dia novo. O histórico da semana e do mês fica guardado neste mesmo aparelho: a semana renova no domingo, sem apagar o mês.</p>
+    <p class="notice-text">As marcações zeram sozinhas quando começa um dia novo. Sem o código, ficam só neste aparelho. Com o código da família, as marcações e o histórico são compartilhados com quem tem o código. A semana renova no domingo, sem apagar o mês.</p>
     <div class="row">
       <button type="button" id="noticeClose">Fechar</button>
     </div>
@@ -706,6 +757,23 @@
   var STORAGE_KEY = "remedios-dona-maria-v1";
   var HISTORY_KEY = "remedios-dona-maria-history-v1";
 
+  /* Grupo fechado da família (Supabase). A chave abaixo é a pública
+     (publishable) já usada no site; o código da família NÃO fica no
+     aplicativo — cada aparelho guarda o seu, digitado pela pessoa. */
+  var SUPABASE_URL = "https://wlyckkjauczfnibmeqat.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_MnuO351R9Yuoi4_OXXd3OQ_vykl7L9b";
+  var FAMILY_CODE_KEY = "remedios-dona-maria-family-code";
+  var FAMILY_NAME_KEY = "remedios-dona-maria-family-name";
+  var PENDING_KEY = "remedios-dona-maria-pending-v1";
+  var familyCode = "";
+  var familyName = "";
+  var familyValidated = false;
+  var syncing = false;
+  try{
+    familyCode = localStorage.getItem(FAMILY_CODE_KEY) || "";
+    familyName = localStorage.getItem(FAMILY_NAME_KEY) || "";
+  }catch(e){}
+
   function todayKey(d){
     d = d || new Date();
     var m = String(d.getMonth()+1).padStart(2,"0");
@@ -770,14 +838,17 @@
   /* grava (ou atualiza) o dia no histórico. Dia sem nenhuma marcação e
      sem registro anterior não entra: fica "sem registro", sem inventar
      que foi esquecido. Se já tinha registro e desmarcou tudo, vira 0. */
-  function recordDay(dateKey, taken){
+  function recordDay(dateKey, taken, by){
     var count = Object.keys(taken || {}).length;
     if (!count && !history.days[dateKey]) return;
     var summary = summarize(taken || {});
     var takenCopy = {};
     Object.keys(taken || {}).forEach(function(id){ takenCopy[id] = taken[id]; });
+    var byCopy = {};
+    Object.keys(by || {}).forEach(function(id){ if (by[id]) byCopy[id] = by[id]; });
     history.days[dateKey] = {
       taken: takenCopy,
+      by: byCopy,
       done: summary.done,
       total: summary.total,
       periods: summary.periods
@@ -795,27 +866,28 @@
         var parsed = JSON.parse(raw);
         if (parsed && parsed.taken){
           if (parsed.date === todayKey()){
+            parsed.by = parsed.by || {};
             return parsed;
           }
           /* dia anterior guardado antes do histórico existir:
              arquiva no histórico em vez de jogar fora */
-          if (parsed.date) recordDay(parsed.date, parsed.taken);
+          if (parsed.date) recordDay(parsed.date, parsed.taken, parsed.by);
         }
       }
     }catch(e){ /* aparelho sem armazenamento: segue só na memória */ }
-    return { date: todayKey(), taken: {} };
+    return { date: todayKey(), taken: {}, by: {} };
   }
 
   function save(){
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
-    recordDay(state.date, state.taken);
+    recordDay(state.date, state.taken, state.by);
   }
 
   function ensureToday(){
     if (state.date !== todayKey()){
       /* fecha o dia que passou no histórico e começa o novo zerado */
-      recordDay(state.date, state.taken);
-      state = { date: todayKey(), taken: {} };
+      recordDay(state.date, state.taken, state.by);
+      state = { date: todayKey(), taken: {}, by: {} };
       save();
       renderAll();
     }
@@ -900,17 +972,23 @@
 
   function toggle(item){
     ensureToday();
+    state.by = state.by || {};
     if (state.taken[item.id]){
       delete state.taken[item.id];
+      delete state.by[item.id];
     } else {
       var now = new Date();
       state.taken[item.id] =
         String(now.getHours()).padStart(2,"0") + ":" +
         String(now.getMinutes()).padStart(2,"0");
+      if (familyName) state.by[item.id] = familyName;
+      else delete state.by[item.id];
       if (navigator.vibrate) { try{ navigator.vibrate(30); }catch(e){} }
     }
+    var nowTaken = !!state.taken[item.id];
     save();
     renderAll();
+    queueMark(state.date, item.id, nowTaken);
   }
 
   function renderAll(){
@@ -928,7 +1006,8 @@
           els.toggle.setAttribute("aria-pressed", "true");
           els.toggle.setAttribute("aria-label",
             item.name + ", " + period.title + ", já " + item.takenVerb.toLowerCase() + " às " + takenAt + ". Toque para desmarcar.");
-          els.sub.textContent = item.takenVerb + " às " + takenAt;
+          els.sub.textContent = item.takenVerb + " às " + takenAt +
+            (state.by && state.by[item.id] ? " · " + state.by[item.id] : "");
           els.label.textContent = item.takenVerb;
         } else {
           els.card.classList.remove("taken");
@@ -982,7 +1061,8 @@
       var label = item.name + (item.qty > 1 ? " (" + item.index + " de " + item.qty + ")" : "");
       li.innerHTML = '<span class="tick">✓</span><span></span><span class="when"></span>';
       li.children[1].textContent = label + " — " + item.periodTitle.toLowerCase();
-      li.children[2].textContent = state.taken[item.id];
+      li.children[2].textContent = state.taken[item.id] +
+        (state.by && state.by[item.id] ? " · " + state.by[item.id] : "");
       list.appendChild(li);
     });
 
@@ -1295,10 +1375,13 @@
     overlay.classList.remove("open");
   });
   document.getElementById("confirmRestart").addEventListener("click", function(){
-    state = { date: todayKey(), taken: {} };
+    var markedIds = Object.keys(state.taken);
+    state = { date: todayKey(), taken: {}, by: {} };
     save();
     overlay.classList.remove("open");
     renderAll();
+    markedIds.forEach(function(id){ queueMark(state.date, id, false, true); });
+    if (markedIds.length && familyCode) flushPending();
   });
   overlay.addEventListener("click", function(ev){
     if (ev.target === overlay) overlay.classList.remove("open");
@@ -1326,6 +1409,242 @@
   setInterval(ensureToday, 30000);
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden) ensureToday();
+  });
+
+  /* ---------- família: grupo fechado com código ---------- */
+  var familyStatusEl = document.getElementById("familyStatus");
+  var familyFieldsEl = document.getElementById("familyFields");
+  var familyCodeInput = document.getElementById("familyCodeInput");
+  var familyNameInput = document.getElementById("familyNameInput");
+  var familyEnterBtn = document.getElementById("familyEnter");
+  var familyLeaveBtn = document.getElementById("familyLeave");
+
+  function setFamilyStatus(text, isError){
+    familyStatusEl.textContent = text;
+    familyStatusEl.classList.toggle("error", !!isError);
+  }
+  function connectedText(){
+    var now = new Date();
+    return "Conectado ✓" + (familyName ? " · " + familyName : "") +
+      " · atualizado às " +
+      String(now.getHours()).padStart(2,"0") + ":" +
+      String(now.getMinutes()).padStart(2,"0");
+  }
+  function renderFamily(){
+    var connected = !!familyCode;
+    familyFieldsEl.hidden = connected;
+    familyEnterBtn.hidden = connected;
+    familyLeaveBtn.hidden = !connected;
+    if (!connected) familyNameInput.value = familyName;
+  }
+
+  function rpc(name, payload){
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.text().then(function(text){
+        if (!res.ok){
+          var err = new Error("rpc " + res.status);
+          err.status = res.status;
+          throw err;
+        }
+        return text ? JSON.parse(text) : null;
+      });
+    });
+  }
+
+  /* marcações feitas sem conexão esperam aqui e sobem quando der;
+     enquanto houver pendência, a busca não apaga o que está na tela */
+  function loadPending(){
+    try{
+      var list = JSON.parse(localStorage.getItem(PENDING_KEY));
+      return Array.isArray(list) ? list : [];
+    }catch(e){ return []; }
+  }
+  function savePending(list){
+    try{ localStorage.setItem(PENDING_KEY, JSON.stringify(list)); }catch(e){}
+  }
+  function queueMark(day, itemId, taken, silent){
+    if (!familyCode) return;
+    var list = loadPending().filter(function(op){
+      return !(op.day === day && op.item === itemId);
+    });
+    list.push({ day: day, item: itemId, taken: taken, by: familyName || null });
+    savePending(list);
+    if (!silent){
+      flushPending().then(function(ok){
+        if (ok && familyValidated) setFamilyStatus(connectedText());
+        else if (!ok) setFamilyStatus("Sem conexão. Ficou neste aparelho e sobe depois.", true);
+      });
+    }
+  }
+  function flushPending(){
+    var list = loadPending();
+    if (!familyCode || !list.length) return Promise.resolve(true);
+    var chain = Promise.resolve(true);
+    list.forEach(function(op){
+      chain = chain.then(function(ok){
+        if (!ok) return false;
+        return rpc("remedios_marcar", {
+          p_code: familyCode, p_day: op.day, p_item: op.item,
+          p_taken: op.taken, p_by: op.by || null
+        }).then(function(){
+          savePending(loadPending().filter(function(o){
+            return !(o.day === op.day && o.item === op.item && o.taken === op.taken);
+          }));
+          return true;
+        }).catch(function(){ return false; });
+      });
+    });
+    return chain;
+  }
+
+  function formatTakenAt(value){
+    if (!value) return "";
+    var text = String(value);
+    if (text.indexOf("T") > -1){
+      var d = new Date(text);
+      if (!isNaN(d.getTime())){
+        return String(d.getHours()).padStart(2,"0") + ":" +
+               String(d.getMinutes()).padStart(2,"0");
+      }
+    }
+    return text.slice(0, 5);
+  }
+
+  /* o remoto manda: hoje vem inteiro de lá (desmarcar também propaga);
+     dias passados que voltam substituem o guardado, e o que só existe
+     neste aparelho continua no histórico */
+  function mergeRemote(rows){
+    var byDay = {};
+    (rows || []).forEach(function(row){
+      if (!row || !row.day || !row.item_id) return;
+      var day = String(row.day).slice(0, 10);
+      if (!byDay[day]) byDay[day] = { taken: {}, by: {} };
+      byDay[day].taken[row.item_id] = formatTakenAt(row.taken_at);
+      if (row.marked_by) byDay[day].by[row.item_id] = String(row.marked_by);
+    });
+    var today = todayKey();
+    Object.keys(byDay).forEach(function(day){
+      if (day !== today) recordDay(day, byDay[day].taken, byDay[day].by);
+    });
+    state = {
+      date: today,
+      taken: byDay[today] ? byDay[today].taken : {},
+      by: byDay[today] ? byDay[today].by : {}
+    };
+    save();
+    renderAll();
+  }
+
+  function fetchRows(){
+    var to = new Date();
+    return rpc("remedios_listar", {
+      p_code: familyCode,
+      p_from: todayKey(addDays(to, -399)),
+      p_to: todayKey(to)
+    });
+  }
+
+  function syncRemote(){
+    if (!familyCode || syncing) return Promise.resolve(false);
+    syncing = true;
+    ensureToday();
+    return flushPending().then(function(flushed){
+      if (!flushed) throw new Error("offline");
+      return fetchRows();
+    }).then(function(rows){
+      mergeRemote(rows);
+      setFamilyStatus(connectedText());
+      return true;
+    }).catch(function(){
+      setFamilyStatus("Sem conexão agora. Mostrando este aparelho.", true);
+      return false;
+    }).then(function(result){
+      syncing = false;
+      return result;
+    });
+  }
+
+  familyEnterBtn.addEventListener("click", function(){
+    var code = familyCodeInput.value.trim();
+    var name = familyNameInput.value.trim().slice(0, 40);
+    if (!code){
+      setFamilyStatus("Digite o código da família.", true);
+      familyCodeInput.focus();
+      return;
+    }
+    familyEnterBtn.disabled = true;
+    setFamilyStatus("Entrando…");
+    rpc("remedios_entrar", { p_code: code }).then(function(ok){
+      if (ok !== true){
+        setFamilyStatus("Código não confere. Confira e tente de novo.", true);
+        return null;
+      }
+      familyCode = code;
+      familyName = name;
+      familyValidated = true;
+      try{
+        localStorage.setItem(FAMILY_CODE_KEY, familyCode);
+        localStorage.setItem(FAMILY_NAME_KEY, familyName);
+      }catch(e){}
+      familyCodeInput.value = "";
+      renderFamily();
+      /* o que já estava marcado hoje neste aparelho entra no grupo */
+      Object.keys(state.taken).forEach(function(id){
+        queueMark(state.date, id, true, true);
+      });
+      return syncRemote();
+    }).catch(function(err){
+      setFamilyStatus(err && err.status
+        ? "Grupo ainda não liberado. Tente mais tarde."
+        : "Sem conexão. Tente de novo.", true);
+    }).then(function(){
+      familyEnterBtn.disabled = false;
+    });
+  });
+
+  familyLeaveBtn.addEventListener("click", function(){
+    familyCode = "";
+    familyValidated = false;
+    try{ localStorage.removeItem(FAMILY_CODE_KEY); }catch(e){}
+    savePending([]);
+    renderFamily();
+    setFamilyStatus("Saiu. Agora só neste aparelho.");
+  });
+
+  renderFamily();
+  if (familyCode){
+    setFamilyStatus("Conectando…");
+    rpc("remedios_entrar", { p_code: familyCode }).then(function(ok){
+      if (ok !== true){
+        familyCode = "";
+        try{ localStorage.removeItem(FAMILY_CODE_KEY); }catch(e){}
+        renderFamily();
+        setFamilyStatus("Código não confere mais. Entre de novo.", true);
+        return null;
+      }
+      familyValidated = true;
+      return syncRemote();
+    }).catch(function(){
+      setFamilyStatus("Sem conexão agora. Mostrando este aparelho.", true);
+    });
+  }
+  /* todos acompanhando: busca ao voltar para a tela e a cada 15s */
+  setInterval(function(){
+    if (familyCode && familyValidated && !document.hidden) syncRemote();
+  }, 15000);
+  window.addEventListener("focus", function(){
+    if (familyCode && familyValidated) syncRemote();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && familyCode && familyValidated) syncRemote();
   });
 
   save();
