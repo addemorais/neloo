@@ -400,7 +400,7 @@
   .estacao-sec .kicker{color:var(--gold-2)}
   .estacao-sec h2 em{color:var(--gold-2)}
   .estacao-sec .lead{color:#cfc6b2}
-  .estacao-sec .lead strong{color:var(--gold-2)} .st-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;max-width:760px} .st-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(201,171,114,.45);background:rgba(255,255,255,.04);color:#e9e0cf;border-radius:999px;padding:8px 13px;font-size:.94rem;font-weight:700;line-height:1.15;white-space:nowrap} .st-chip strong{color:var(--gold-2)} @media (max-width:480px){.st-chips{gap:7px}.st-chip{padding:8px 11px;font-size:.9rem}}
+  .estacao-sec .lead strong{color:var(--gold-2)} .st-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;max-width:760px} .st-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(201,171,114,.45);background:rgba(255,255,255,.04);color:#e9e0cf;border-radius:999px;padding:8px 13px;font-size:.94rem;font-weight:700;line-height:1.15;white-space:nowrap}.st-note-chips{margin-top:22px} .st-chip strong{color:var(--gold-2)} @media (max-width:480px){.st-chips{gap:7px}.st-chip{padding:8px 11px;font-size:.9rem}}
   .st-grid{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:38px;margin-top:32px;align-items:start}
   .st-cover-wrap{position:relative}
   .st-cover{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.4);background:#2a2620}
@@ -431,7 +431,7 @@
   .st-play.on{background:transparent;color:#faf7f0;border:1px solid rgba(250,247,240,.45);box-shadow:none}
   .st-vol{display:inline-flex;align-items:center;gap:10px;color:#cfc6b2;font-size:.95rem}
   .st-vol input{width:150px;accent-color:var(--gold);min-height:44px}
-  .st-hint{color:#9d937e;font-size:.92rem;margin:12px 0 0}
+  .st-hint{color:#cfc6b2;font-size:.94rem;font-weight:700;margin:12px 0 0;line-height:1.5}
   .st-next{margin-top:28px}
   .st-next h4{margin:0 0 6px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:800}
   .st-next-row{display:grid;grid-template-columns:52px 42px 1fr;gap:13px;align-items:center;padding:10px 2px;border-top:1px solid rgba(255,255,255,.09)}
@@ -607,7 +607,7 @@
       <div class="reveal">
         <p class="kicker">Streaming dentro do site</p>
         <h2>Ouça <em>agora</em></h2>
-        <p class="lead">O catálogo inteiro mora aqui: <strong style="color:#fff"><span data-track-count>149</span> faixas</strong> pra tocar sem sair da página — quase todas com a letra completa pra ler, e a frase certa acendendo na hora em que é cantada. A música continua tocando enquanto você rola o site.</p>
+        <p class="lead">🎧 <strong style="color:#fff"><span data-track-count>149</span> faixas</strong> · 📜 letra na tela · ▶ toca enquanto você rola</p>
       </div>
       <p class="feat-day" id="featDay">Destaques de hoje</p>
       <div class="feat-grid" id="featGrid" aria-label="Músicas em destaque hoje"></div>
@@ -618,7 +618,7 @@
       <div class="chips" id="chips" role="group" aria-label="Filtrar o catálogo"></div>
       <div class="track-list" id="trackList"></div>
       <div class="more-wrap"><button class="btn btn-ghost" id="moreBtn" type="button" hidden></button></div>
-      <p class="ouca-note">Catálogo conferido em 19/12/2026, direto do acervo do streaming. Pra ouvir no player completo, com os perfis visuais: <a href="https://streamingaddemorais.online" target="_blank" rel="noopener">streamingaddemorais.online ↗</a></p>
+      <p class="ouca-note">🎛️ Player completo: <a href="https://streamingaddemorais.online" target="_blank" rel="noopener">streamingaddemorais.online ↗</a></p>
       <noscript><p class="ouca-note">Pra ouvir as músicas, abra o streaming: <a href="https://streamingaddemorais.online">streamingaddemorais.online</a></p></noscript>
     </div>
   </section>
@@ -633,8 +633,8 @@
         <div class="st-chips" aria-label="Como funciona a Estação Holding">
           <span class="st-chip"><strong id="stThemeInfo">🎵 Temática do dia · 18–20h</strong></span>
           <span class="st-chip">⭐ lançamento 19h</span>
-          <span class="st-chip">🕐 grade Brasília</span>
-          <span class="st-chip">🎵 faixa inteira</span>
+          <span class="st-chip">📻 ao vivo pra todo mundo</span>
+          <span class="st-chip">🕐 Brasília</span>
           <span class="st-chip" id="stVoltaInfo">🔁 volta ~9h</span>
         </div>
       </div>
@@ -649,7 +649,7 @@
           </div>
         </div>
         <div>
-          <p class="st-now-label">Tocando agora · <span id="stClock">relógio de Brasília</span></p>
+          <p class="st-now-label">🔴 Tocando agora · <span id="stClock">Brasília</span></p>
           <h3 class="st-title" id="stTitle" aria-live="polite">Sintonizando a grade…</h3>
           <p class="st-artist" id="stArtist"></p>
           <p class="st-daypart" id="stDaypart"></p>
@@ -668,21 +668,25 @@
             <a class="money-btn money-btn-ghost" href="https://wa.me/5541995515334" target="_blank" rel="noopener" data-gravar="estacao">🎙 Quero gravar esta música</a>
             <button class="money-btn money-btn-gold" type="button" data-open-pix>♥ Contribuir</button>
           </div>
-          <p class="st-hint" id="stHint">Apertou, entrou na música que está no ar agora — igual pra todo mundo, no mesmo ponto.</p>
+          <p class="st-hint" id="stHint">📻 Ao vivo · mesmo ponto pra todo mundo</p>
           <div class="st-next">
-            <h4>A seguir na grade</h4>
+            <h4>⏭ A seguir</h4>
             <div id="stNextList"></div>
           </div>
         </div>
       </div>
       <div class="st-grade" id="stGrade" aria-label="Grade da estação por horário">
-        <div data-daypart="madrugada"><small>0H – 5H</small><strong>Madrugada</strong><p>Juan Montenegro e romance, clima noir.</p></div>
-        <div data-daypart="manha"><small>5H – 11H</small><strong>Manhã</strong><p>Sertanejo e modão pra começar o dia.</p></div>
-        <div data-daypart="tarde"><small>11H – 18H</small><strong>Tarde</strong><p>Pagode, samba e forró — energia.</p></div>
-        <div data-daypart="tema"><small id="stThemeCardWhen">TODO DIA · 18H – 20H</small><strong id="stThemeCardName">Bloco temático do dia</strong><p id="stThemeCardText">Só músicas da temática do dia — e às 19h, o lançamento.</p></div>
-        <div data-daypart="noite"><small>20H – 0H</small><strong>Noite</strong><p>Grupo Noite Addentro e as histórias mais pesadas.</p></div>
+        <div data-daypart="madrugada"><small>0H – 5H</small><strong>🌙 Madrugada</strong><p>Juan Montenegro · noir</p></div>
+        <div data-daypart="manha"><small>5H – 11H</small><strong>☀️ Manhã</strong><p>Sertanejo · modão</p></div>
+        <div data-daypart="tarde"><small>11H – 18H</small><strong>🔥 Tarde</strong><p>Pagode · samba · forró</p></div>
+        <div data-daypart="tema"><small id="stThemeCardWhen">TODO DIA · 18H – 20H</small><strong id="stThemeCardName">⭐ Temática do dia</strong><p id="stThemeCardText">⭐ lançamento 19h</p></div>
+        <div data-daypart="noite"><small>20H – 0H</small><strong>🌌 Noite</strong><p>Noite Addentro · histórias</p></div>
       </div>
-      <p class="st-note">Todo dia, das <span>18h às 20h</span>, a estação entra na temática do dia — <span>segunda, Segunda Latina</span>; <span>terça, Terça Abençoada</span>; <span>quarta, Quarta Sertaneja</span>; <span>quinta, Quinta Pop</span>; <span>sexta, Sexta Samba e Pagode</span>; <span>sábado, Sábado Retrô</span>; <span>domingo, Domingo Forró</span> — músicas daquela temática (no Sábado Retrô, enquanto as faixas retrô não entram no catálogo, o bloco segura com pop de pista), repetindo dentro do bloco se forem poucas. E às <span>19h</span>, assim que a música que estiver tocando terminar, entra o lançamento do dia: a música mais recente da temática, guardada sem tocar antes da estreia. A cada semana, uma estreia nova renova cada bloco. As vozes que você ouve são intérpretes virtuais, avatares criados para apresentar as obras: todas as músicas estão disponíveis para intérpretes, sob acordo e liberação da Holding Adde Morais, e são protegidas por direitos autorais, com registro.</p>
+      <div class="st-chips st-note-chips" aria-label="Sobre as obras da estação">
+        <span class="st-chip">🎭 intérpretes virtuais</span>
+        <span class="st-chip">🎙️ pra gravar: sob acordo</span>
+        <span class="st-chip">© obras protegidas e registradas</span>
+      </div>
       <div class="st-back-wrap">
         <button class="st-back-btn" id="stBackBtn" type="button">← Voltar ao site</button>
       </div>
@@ -717,55 +721,55 @@
       <div class="reveal">
         <p class="kicker">Toda semana · Instagram e Estação Holding</p>
         <h2>Agenda <em>semanal</em></h2>
-        <p class="lead">Cada dia da semana tem sua temática no perfil @addemoraiscompositor — e, em todos os dias, das <strong>18h às 20h</strong>, a Estação Holding entra no bloco temático do dia, com <strong>lançamento às 19h, primeiro na rádio</strong>.</p>
+        <p class="lead">🗓️ Um tema por dia · 🕕 18–20h na Estação · ⭐ 19h estreia primeiro na rádio</p>
       </div>
       <div class="agenda-grid">
         <article class="day-card reveal">
           <span class="day-label">Segunda-feira</span>
           <h3>Segunda Latina</h3>
           <p>Faixas em espanhol, levando as histórias do Adde pra além da fronteira da língua.</p>
-          <p class="day-when">18h–20h na Estação Holding · lançamento às 19h, primeiro na rádio</p>
+          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
         </article>
         <article class="day-card reveal">
           <span class="day-label">Terça-feira</span>
           <h3>Terça Abençoada</h3>
           <p>Vozes da Bíblia — histórias bíblicas em forma de canção.</p>
-          <p class="day-when">18h–20h na Estação Holding · lançamento às 19h, primeiro na rádio</p>
+          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
         </article>
         <article class="day-card reveal">
           <span class="day-label">Quarta-feira</span>
           <h3>Quarta Sertaneja</h3>
           <p>Sertanejo, sofrência e modão de viola: raiz e sentimento.</p>
-          <p class="day-when">18h–20h na Estação Holding · lançamento às 19h, primeiro na rádio</p>
+          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
         </article>
         <article class="day-card reveal">
           <span class="day-label">Quinta-feira</span>
           <h3>Quinta Pop</h3>
           <p>Pop, emoção e pista na medida.</p>
-          <p class="day-when">18h–20h na Estação Holding · lançamento às 19h, primeiro na rádio</p>
+          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
         </article>
         <article class="day-card reveal">
           <span class="day-label">Sexta-feira</span>
           <h3>Sexta Samba e Pagode</h3>
           <p>Roda, sorriso e coração pra abrir o fim de semana.</p>
-          <p class="day-when">18h–20h na Estação Holding · lançamento às 19h, primeiro na rádio</p>
+          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
         </article>
         <article class="day-card reveal">
           <span class="day-label">Sábado</span>
           <h3>Sábado Retrô</h3>
-          <p>Flashback e dance retrô, o brilho dos anos 80 pra dançar como antigamente. Na Estação, enquanto as faixas retrô não entram no catálogo, o bloco segura com pop de pista.</p>
-          <p class="day-when">18h–20h na Estação Holding · lançamento às 19h, primeiro na rádio</p>
+          <p>Flashback e dance retrô, brilho dos anos 80.</p>
+          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
         </article>
         <article class="day-card reveal">
           <span class="day-label">Domingo</span>
           <h3>Domingo Forró</h3>
           <p>Forró e piseiro pra fechar a semana dançando.</p>
-          <p class="day-when">18h–20h na Estação Holding · lançamento às 19h, primeiro na rádio</p>
+          <p class="day-when">🕕 18–20h · ⭐ 19h estreia</p>
         </article>
         <article class="day-card reveal">
           <span class="day-label">Onde acompanhar</span>
           <h3>No Instagram</h3>
-          <p>Tudo isso acontece no perfil oficial — e o lançamento de cada dia estreia primeiro na Estação, às 19h. Siga pra não perder nenhum lançamento da semana.</p>
+          <p>⭐ Estreia 19h na Estação · depois no perfil</p>
           <p style="margin-top:12px"><a href="https://www.instagram.com/addemoraiscompositor/" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline; text-underline-offset:3px">Seguir @addemoraiscompositor ↗</a></p>
         </article>
       </div>
@@ -778,7 +782,7 @@
       <div class="reveal">
         <p class="kicker">Uma obra, muitas vozes</p>
         <h2>Facetas &amp; <em>intérpretes</em></h2>
-        <p class="lead">A mesma poesia pode ganhar vidas diferentes. Por isso o catálogo se desdobra em intérpretes e projetos virtuais — cada um com um universo, um ritmo e um público.</p>
+        <p class="lead">🎭 Uma poesia, muitas vozes — toque numa faceta pra ouvir.</p>
       </div>
       <div class="facetas-grid">
         <div class="faceta featured reveal" data-artist="Adde Morais" role="button" tabindex="0" title="Ouvir Adde Morais"><strong>Adde Morais</strong><span>A voz autoral — o poeta em primeira pessoa.</span><span class="faceta-count">▶ 80 faixas pra ouvir aqui</span></div>
@@ -803,7 +807,7 @@
       <div class="reveal">
         <p class="kicker">Destaques do Instagram</p>
         <h2>Pra ouvir <em>agora</em></h2>
-        <p class="lead">Séries e frentes do catálogo. Toque em um card pra ouvir aqui dentro do site — reggae e flashback seguem no Instagram, toda semana.</p>
+        <p class="lead">▶ Toque num card pra ouvir aqui.</p>
       </div>
       <div class="dest-grid">
         <button class="dest-card reveal" type="button" data-filter-artist="Vozes da Bíblia">
@@ -851,7 +855,7 @@
     <div class="wrap reveal">
       <p class="kicker">Para cantores e intérpretes</p>
       <blockquote>“Seu dom é cantar? Quem sabe, uma delas é pra você? Ouve e me chama.”</blockquote>
-      <p>São 170 poesias registradas esperando a voz certa. Se você canta — sertanejo, pagode, samba, forró, reggae, gospel ou pop — ouça o catálogo aqui mesmo, leia as letras e chame o Adde pra conversar sobre a sua próxima música.</p>
+      <p>📜 170 poesias registradas · 🎧 ouça · 💬 chame o Adde</p>
       <div class="btns" style="justify-content:center">
         <a class="btn btn-dark" href="#ouca" style="min-width:min(300px,100%)">▶ Ouvir o catálogo</a>
         <a class="btn btn-outline" href="https://wa.me/5541997242483?text=Ol%C3%A1%2C%20Adde!%20Sou%20cantor(a)%20e%20quero%20conhecer%20suas%20composi%C3%A7%C3%B5es." target="_blank" rel="noopener" style="min-width:min(300px,100%)">💬 Chamar no WhatsApp</a>
@@ -865,28 +869,28 @@
       <div class="reveal">
         <p class="kicker">Contato</p>
         <h2>Vamos <em>conversar?</em></h2>
-        <p class="lead">Pra conhecer o catálogo, falar de uma composição ou só trocar uma ideia sobre música — é só chamar.</p>
+        <p class="lead">💬 É só chamar.</p>
       </div>
       <div class="contato-grid">
         <a class="contato-card reveal" href="https://wa.me/5541997242483?text=Ol%C3%A1%2C%20Adde!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener">
           <small>WhatsApp</small>
           <strong>(41) 99724-2483</strong>
-          <p>Resposta direta com o Adde. Toque pra abrir a conversa →</p>
+          <p>💬 Falar com o Adde →</p>
         </a>
         <a class="contato-card reveal" href="https://www.instagram.com/addemoraiscompositor/" target="_blank" rel="noopener">
           <small>Instagram</small>
           <strong>@addemoraiscompositor</strong>
-          <p>Lançamentos toda semana, destaques e bastidores. Toque pra seguir →</p>
+          <p>⭐ Lançamentos da semana →</p>
         </a>
         <a class="contato-card reveal" href="https://streamingaddemorais.online" target="_blank" rel="noopener">
           <small>Streaming oficial</small>
           <strong>streamingaddemorais.online</strong>
-          <p>O player completo, com legenda imersiva e os perfis visuais. Toque pra abrir →</p>
+          <p>🎛️ Player completo →</p>
         </a>
         <button class="contato-card reveal" type="button" data-open-pix>
           <small>Contribuir · Pix</small>
           <strong>(41) 99551-5334</strong>
-          <p>Chave Pix (telefone). Quem contribui ouve as inéditas antes de todos. Toque pra contribuir →</p>
+          <p>♥ Inéditas antes de todos →</p>
         </button>
       </div>
       <p style="margin-top:18px; color:var(--muted); font-size:.94rem" class="reveal">📍 Curitiba, PR · Adde Morais | Compositor</p>
@@ -931,14 +935,14 @@
   <div class="pix-panel">
     <p class="pix-kicker">Holding Adde Morais</p>
     <h3 id="pixTitle">Contribuir com a <em>obra</em></h3>
-    <p class="pix-lead">Quem contribui tem acesso às <strong>músicas inéditas antes de todos</strong>: é só enviar o comprovante pelo WhatsApp depois de contribuir.</p>
+    <p class="pix-lead">♥ Contribua · 🎧 <strong>inéditas antes de todos</strong> · 💬 envie o comprovante</p>
     <div class="pix-values" role="group" aria-label="Valores sugeridos de contribuição">
       <button class="pix-value" type="button" data-pix-value="10">R$ 10<small>sugerido</small></button>
       <button class="pix-value" type="button" data-pix-value="20">R$ 20<small>sugerido</small></button>
       <button class="pix-value" type="button" data-pix-value="50">R$ 50<small>sugerido</small></button>
       <button class="pix-value" type="button" data-pix-value="">Outro valor<small>você escolhe</small></button>
     </div>
-    <p class="pix-note" id="pixValueNote">Os valores são só uma sugestão — o valor você informa no seu banco, na hora de fazer o Pix.</p>
+    <p class="pix-note" id="pixValueNote">Valor sugerido — você confirma no banco.</p>
     <div class="pix-key-box">
       <small>Chave Pix · telefone</small>
       <span class="pix-key" id="pixKey">41995515334</span>
@@ -947,8 +951,8 @@
     </div>
     <ol class="pix-steps">
       <li>Copie a chave acima.</li>
-      <li>No seu banco, faça um Pix para a chave <strong>telefone</strong>, cole o número, informe o valor e confira o recebedor antes de confirmar.</li>
-      <li>Envie o comprovante pelo WhatsApp pra receber as inéditas antes de todos.</li>
+      <li>Pix pra chave <strong>telefone</strong>: cole, informe o valor e confira o recebedor.</li>
+      <li>Envie o comprovante no WhatsApp.</li>
     </ol>
     <div class="pix-actions">
       <a class="money-btn money-btn-gold" id="pixWhatsBtn" href="https://wa.me/5541995515334" target="_blank" rel="noopener">💬 Enviar comprovante</a>
@@ -2648,7 +2652,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }, delay || 400);
   }
   var stationLaunchPlayedKey = ''; /* lançamento do bloco já tocado hoje (dia|temática) */
-  var stationOnHint = 'Você está sintonizado. Pode apagar a tela que a estação continua tocando — mas WhatsApp, ligação e alarme sempre têm preferência: se um deles entrar, a estação dá lugar, espera terminar e volta sozinha de onde parou. Cada música toca até o fim: a próxima só entra quando a anterior termina.';
+  var stationOnHint = '📻 Sintonizado · 🔒 tela apagada toca · 📱 WhatsApp/ligação/alarme primeiro';
   var stationPosShown = -10, stationPlaySeq = 0;
   /* Vigia anti-silêncio: quando a entrada atual foi carregada e desde
      quando o áudio está pausado sem motivo (nem pessoa, nem
@@ -2675,30 +2679,30 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   var STATION_THEMES = [
     {name:'Domingo Forró', icon:'🪗', article:'do', dia:'domingo', pool:'só forró e piseiro',
      genres:['Forró','Piseiro'], artists:['Forró É Ddemais'],
-     desc:'Hoje é Domingo Forró: das 18h às 20h, só forró e piseiro pra fechar a semana dançando — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música de forró mais recente do catálogo, guardada até a estreia.'},
+     desc:'18–20h · ⭐ 19h'},
     {name:'Segunda Latina', icon:'💃', article:'da', dia:'segunda-feira', pool:'só faixas em espanhol',
      genres:['Espanhol'], artists:['Cereza'],
-     desc:'Hoje é Segunda Latina: das 18h às 20h, só faixas em espanhol, levando as histórias pra além da fronteira da língua — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música em espanhol mais recente do catálogo, guardada até a estreia.'},
+     desc:'18–20h · ⭐ 19h'},
     {name:'Terça Abençoada', icon:'🙏', article:'da', dia:'terça-feira', pool:'só os episódios da Terça Abençoada',
      genres:[], artists:[],
      titles:['Pedro','Bartimeu','Levanta e Sai','30 Moedas','Pilatos e o Ladrão','O Arrependido'],
      launchTitle:'Maria Imaculada (inglês)',
-     desc:'Hoje é Terça Abençoada: das 18h às 20h, só os episódios da Terça Abençoada — Pedro, Bartimeu, Levanta e Sai, 30 Moedas, Pilatos e o Ladrão e O Arrependido, histórias bíblicas em forma de canção — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, Maria Imaculada (inglês), guardada até a estreia.'},
+     desc:'18–20h · ⭐ 19h'},
     {name:'Quarta Sertaneja', icon:'🤠', article:'da', dia:'quarta-feira', pool:'só sertanejo e sofrência',
      genres:['Sertanejo','Sofrência'], artists:['Addmissão Sertaneja'],
-     desc:'Hoje é Quarta Sertaneja: das 18h às 20h, só sertanejo e sofrência, modão e história de amor que dói — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música sertaneja mais recente do catálogo, guardada até a estreia.'},
+     desc:'18–20h · ⭐ 19h'},
     {name:'Quinta Pop', icon:'🎤', article:'da', dia:'quinta-feira', pool:'só pop',
      genres:['Pop'], artists:['Sandrina','Banda Addeante','Morales'],
-     desc:'Hoje é Quinta Pop: das 18h às 20h, só pop, emoção e pista na medida — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música pop mais recente do catálogo, guardada até a estreia.'},
+     desc:'18–20h · ⭐ 19h'},
     {name:'Sexta Samba e Pagode', icon:'🥁', article:'da', dia:'sexta-feira', pool:'só samba e pagode',
      genres:['Samba/Pagode','Samba','Pagode'], artists:[],
-     desc:'Hoje é Sexta Samba e Pagode: das 18h às 20h, só samba e pagode, roda, sorriso e coração pra abrir o fim de semana — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música de samba e pagode mais recente do catálogo, guardada até a estreia.'},
+     desc:'18–20h · ⭐ 19h'},
     {name:'Sábado Retrô', icon:'🪩', article:'do', dia:'sábado', pool:'só flashback e dance retrô',
      genres:['Retrô','Retro','Dance','Flashback','Synthpop'], artists:['Nostalgic Glow Band'],
      fbGenres:['Pop'], fbArtists:['Sandrina','Banda Addeante','Morales'],
-     fbPool:'clima retrô dos anos 80, por enquanto com pop de pista',
-     fbDesc:'Hoje é Sábado Retrô: das 18h às 20h, o clima dos anos 80 — enquanto as faixas retrô não entram no catálogo, o bloco segura com o pop de pista — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, guardado até a estreia.',
-     desc:'Hoje é Sábado Retrô: das 18h às 20h, só flashback e dance retrô, o brilho dos anos 80 pra dançar como antigamente — e às 19h, assim que a música que estiver tocando terminar, o lançamento do dia, a música retrô mais recente do catálogo, guardada até a estreia.'}
+     fbPool:'clima retrô anos 80',
+     fbDesc:'18–20h · ⭐ 19h',
+     desc:'18–20h · ⭐ 19h'}
   ];
   var stationThemeToday = STATION_THEMES[new Date(spDayNumber() * 86400000).getUTCDay()];
   function stationThemeForDay(dayNumber){
@@ -2827,7 +2831,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     $('stThemeInfo').textContent = (theme.icon || '🎵') + ' ' + theme.name + ' · 18–20h';
     $('stThemeCardWhen').textContent = 'HOJE · 18H – 20H';
     $('stThemeCardName').textContent = theme.name;
-    $('stThemeCardText').textContent = pool.charAt(0).toUpperCase() + pool.slice(1) + ' — e às 19h, o lançamento do dia.';
+    $('stThemeCardText').textContent = pool.charAt(0).toUpperCase() + pool.slice(1) + ' · ⭐ 19h';
   }
 
   function stationTrackDur(t){
@@ -3142,7 +3146,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var partId = part.id, partLabel = part.label;
     if(slot.tag === 'lancamento'){ partId = 'tema'; partLabel = 'Lançamento ' + stationThemeToday.article + ' ' + stationThemeToday.name + ' — estreia do dia, às 19h'; }
     else if(slot.tag === 'tema'){ partId = 'tema'; partLabel = stationThemeToday.name + ' — ' + stationThemeToday.pool + ', das 18h às 20h'; }
-    $('stDaypart').textContent = 'Agora na grade: ' + partLabel;
+    $('stDaypart').textContent = '🕐 ' + partLabel;
     document.querySelectorAll('#stGrade > div').forEach(function(el){
       el.classList.toggle('on', el.getAttribute('data-daypart') === partId);
     });
@@ -3241,7 +3245,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     stationSetPlaybackState('playing');
     $('stPlayBtn').textContent = '▶ Voltar pra estação';
     $('stPlayBtn').classList.remove('on');
-    $('stHint').textContent = 'A estação deu lugar — WhatsApp, ligação e alarme sempre na frente. Terminou aí, ela volta sozinha de onde parou; se quiser voltar agora, aperta o play.';
+    $('stHint').textContent = '📱 WhatsApp/ligação/alarme primeiro · ▶ volta sozinha';
     stationWatchResume();
   }
   /* Vigia de reserva, sem roubar áudio: retoma quando o próprio
@@ -3345,12 +3349,12 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
            não vira cedendo: sem evidência real, quem tenta de novo é
            o vigia anti-silêncio. */
         if(!document.hidden){
-          $('stHint').textContent = 'A estação está no ar — se o som não entrou, sai e sintoniza de novo.';
+          $('stHint').textContent = '📻 No ar · sem som? sai e sintoniza de novo';
         }
         return;
       }
       if(!document.hidden){
-        $('stHint').textContent = 'A estação está no ar — se o som não entrou, sai e sintoniza de novo.';
+        $('stHint').textContent = '📻 No ar · sem som? sai e sintoniza de novo';
       }
     });
   }
@@ -3616,7 +3620,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     stationSetPlaybackState('paused');
     $('stPlayBtn').textContent = '▶ Voltar pra estação';
     $('stPlayBtn').classList.remove('on');
-    $('stHint').textContent = 'Estação pausada. Aperta o play pra voltar no ponto que a grade estiver.';
+    $('stHint').textContent = '⏸ Pausada · ▶ volta ao vivo';
   }
   function stopStation(){
     if(!stationOn) return;
@@ -3637,7 +3641,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     stationSlotIdx = -1; stationShownIdx = -1;
     $('stPlayBtn').textContent = '▶ Sintonizar a estação';
     $('stPlayBtn').classList.remove('on');
-    $('stHint').textContent = 'Apertou, entrou na música que está no ar agora — igual pra todo mundo, no mesmo ponto.';
+    $('stHint').textContent = '📻 Ao vivo · mesmo ponto pra todo mundo';
     if('mediaSession' in navigator){
       try{
         navigator.mediaSession.setActionHandler('play', togglePlay);
