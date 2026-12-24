@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23 capa definitiva lets-dance-luna-vibe",
+ "gerado": "2026-12-23 capa definitiva noite-enluarada-addois",
  "faixas": 165,
  "arquivos": [
   {
@@ -719,6 +719,10 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-tambem-acaba-addois.jpg"
   },
   {
+   "path": "capas/amor-tambem-acaba-addois-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-tambem-acaba-addois-definitiva.jpg"
+  },
+  {
    "path": "capas/amor-verdadeiro.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-verdadeiro.jpg"
   },
@@ -1335,16 +1339,8 @@
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/rio-de-lagrimas-sandrina-definitiva.jpg"
   },
   {
-   "path": "capas/amor-tambem-acaba-addois-definitiva.jpg",
-   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-tambem-acaba-addois-definitiva.jpg"
-  },
-  {
    "path": "capas/noite-enluarada-addois-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/noite-enluarada-addois-definitiva.jpg"
-  },
-  {
-   "path": "capas/lets-dance-luna-vibe-definitiva.jpg",
-   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/lets-dance-luna-vibe-definitiva.jpg"
   }
  ]
 }
