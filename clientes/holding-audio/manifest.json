@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23 capa definitiva coisa-de-momento-noite-addentro",
+ "gerado": "2026-12-23 capa definitiva malicia-no-olhar-noite-addentro",
  "faixas": 165,
  "arquivos": [
   {
@@ -1361,6 +1361,10 @@
   {
    "path": "capas/coisa-de-momento-noite-addentro-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/coisa-de-momento-noite-addentro-definitiva.jpg"
+  },
+  {
+   "path": "capas/malicia-no-olhar-noite-addentro-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/malicia-no-olhar-noite-addentro-definitiva.jpg"
   }
  ]
 }
