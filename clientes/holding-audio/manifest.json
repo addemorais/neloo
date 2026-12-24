@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23 capa definitiva te-voy",
+ "gerado": "2026-12-23 capa definitiva beso-de-cereza",
  "faixas": 165,
  "arquivos": [
   {
@@ -1317,6 +1317,10 @@
   {
    "path": "capas/te-voy-a-sacar-de-quicio-juan-montenegro-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/te-voy-a-sacar-de-quicio-juan-montenegro-definitiva.jpg"
+  },
+  {
+   "path": "capas/beso-de-cereza-cereza-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/beso-de-cereza-cereza-definitiva.jpg"
   }
  ]
 }
