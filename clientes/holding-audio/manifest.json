@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23 capa definitiva realizar-banda-addorei",
+ "gerado": "2026-12-23 capa definitiva licenca-da-presa-addois",
  "faixas": 165,
  "arquivos": [
   {
@@ -1349,6 +1349,10 @@
   {
    "path": "capas/realizar-banda-addorei-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/realizar-banda-addorei-definitiva.jpg"
+  },
+  {
+   "path": "capas/licenca-da-presa-addois-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/licenca-da-presa-addois-definitiva.jpg"
   }
  ]
 }
