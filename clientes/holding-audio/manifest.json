@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23 capa definitiva rio-de-lagrimas-sandrina",
+ "gerado": "2026-12-23 capa definitiva amor-tambem-acaba-addois",
  "faixas": 165,
  "arquivos": [
   {
@@ -717,6 +717,10 @@
   {
    "path": "capas/amor-tambem-acaba-addois.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-tambem-acaba-addois.jpg"
+  },
+  {
+   "path": "capas/amor-tambem-acaba-addois-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-tambem-acaba-addois-definitiva.jpg"
   },
   {
    "path": "capas/amor-verdadeiro.jpg",
