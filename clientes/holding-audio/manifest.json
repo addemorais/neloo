@@ -1309,6 +1309,10 @@
   {
    "path": "capas/vozes-do-coracao.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/vozes-do-coracao.jpg"
+  },
+  {
+   "path": "audio/vinhetas-dia-estacao.mp3",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/vinhetas-dia-estacao.mp3"
   }
  ]
 }
