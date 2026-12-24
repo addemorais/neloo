@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23 capa definitiva remetente-morales",
+ "gerado": "2026-12-23 capa definitiva coisa-de-momento-noite-addentro",
  "faixas": 165,
  "arquivos": [
   {
@@ -1357,6 +1357,10 @@
   {
    "path": "capas/remetente-morales-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/remetente-morales-definitiva.jpg"
+  },
+  {
+   "path": "capas/coisa-de-momento-noite-addentro-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/coisa-de-momento-noite-addentro-definitiva.jpg"
   }
  ]
 }
