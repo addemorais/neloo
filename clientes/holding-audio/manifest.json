@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23 capa definitiva licenca-da-presa-addois",
+ "gerado": "2026-12-23 capa definitiva remetente-morales",
  "faixas": 165,
  "arquivos": [
   {
@@ -1353,6 +1353,10 @@
   {
    "path": "capas/licenca-da-presa-addois-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/licenca-da-presa-addois-definitiva.jpg"
+  },
+  {
+   "path": "capas/remetente-morales-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/remetente-morales-definitiva.jpg"
   }
  ]
 }
