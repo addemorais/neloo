@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23 vinhetas-dia",
+ "gerado": "2026-12-23 capa definitiva te-voy",
  "faixas": 165,
  "arquivos": [
   {
@@ -1313,6 +1313,10 @@
   {
    "path": "audio/vinhetas-dia-estacao.mp3",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/vinhetas-dia-estacao.mp3"
+  },
+  {
+   "path": "capas/te-voy-a-sacar-de-quicio-juan-montenegro-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/te-voy-a-sacar-de-quicio-juan-montenegro-definitiva.jpg"
   }
  ]
 }
