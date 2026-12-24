@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23 capa definitiva beso-de-cereza",
+ "gerado": "2026-12-23 capa definitiva outra-noite-sandrina",
  "faixas": 165,
  "arquivos": [
   {
@@ -1325,6 +1325,10 @@
   {
    "path": "capas/a-minha-forca-addoradores-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/a-minha-forca-addoradores-definitiva.jpg"
+  },
+  {
+   "path": "capas/outra-noite-sandrina-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/outra-noite-sandrina-definitiva.jpg"
   }
  ]
 }
