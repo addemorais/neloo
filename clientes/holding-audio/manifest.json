@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-24 duas-novas do-que-a-gente-nao-viveu + a-batida-revela",
+ "gerado": "2026-12-24 capa definitiva feitico-do-som-noite-addentro (temporaria, Adde troca depois)",
  "faixas": 167,
  "arquivos": [
   {
@@ -1381,6 +1381,10 @@
   {
    "path": "capas/vozes-do-coracao.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/vozes-do-coracao.jpg"
+  },
+  {
+   "path": "capas/feitico-do-som-noite-addentro-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/feitico-do-som-noite-addentro-definitiva.jpg"
   }
  ]
 }
