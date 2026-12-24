@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-24 capa definitiva feitico-do-som-noite-addentro (temporaria, Adde troca depois)",
+ "gerado": "2026-12-24 capa definitiva mirror-of-the-heart-nostalgic",
  "faixas": 167,
  "arquivos": [
   {
@@ -1385,6 +1385,10 @@
   {
    "path": "capas/feitico-do-som-noite-addentro-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/feitico-do-som-noite-addentro-definitiva.jpg"
+  },
+  {
+   "path": "capas/mirror-of-the-heart-nostalgic-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/mirror-of-the-heart-nostalgic-definitiva.jpg"
   }
  ]
 }
