@@ -2703,7 +2703,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
      lançamento das 19h segue Maria Imaculada (inglês), fora do pool. */
   var STATION_BLOCK_START = 18 * 3600, STATION_BLOCK_LAUNCH = 19 * 3600, STATION_BLOCK_END = 20 * 3600;
   var STATION_THEMES = [
-    {name:'Domingo Forró', icon:'🪗', article:'do', dia:'domingo', pool:'só forró e piseiro',
+    {selo:'DF', name:'Domingo Forró', icon:'🪗', article:'do', dia:'domingo', pool:'só forró e piseiro', seloGenres:['forro','piseiro'], seloArtists:['Forró É Ddemais','Addamastor'],
      titles:[
        {t:'O Corpo Padece', a:['Adde Morais & Ninho','Os Parças','Adde Morais']},
        {t:'Amor pela Metade', a:['Forró É Ddemais']},
@@ -2715,7 +2715,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
        {t:'Armadilhas do Amor', a:['Forró É Ddemais','Grupo Noite Addentro']}
      ],
      desc:'18–20h'},
-    {name:'Segunda Latina', icon:'💃', article:'da', dia:'segunda-feira', pool:'só faixas em espanhol',
+    {selo:'SL', name:'Segunda Latina', icon:'💃', article:'da', dia:'segunda-feira', pool:'só faixas em espanhol', seloGenres:['espanhol','latina','bolero'], seloArtists:['Juan Montenegro','Cereza','Sandra Rosa'],
      titles:[
        {t:'Estuve en el Cielo', a:['Juan Montenegro']},
        {t:'Te Voy a Sacar de Quicio', a:['Juan Montenegro']},
@@ -2726,7 +2726,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
        {t:'Intenté Olvidar', a:['Juan Montenegro']}
      ],
      desc:'18–20h'},
-    {name:'Terça Abençoada', icon:'🙏', article:'da', dia:'terça-feira', pool:'só os episódios da Terça Abençoada',
+    {selo:'TA', name:'Terça Abençoada', icon:'🙏', article:'da', dia:'terça-feira', pool:'só os episódios da Terça Abençoada', seloGenres:['gospel'], seloArtists:['Vozes da Bíblia','Banda Addorei','Addoradores'],
      titles:[
        {t:'Pedro', a:['Adde Morais']},
        {t:'Bartimeu', a:['Vozes da Bíblia']},
@@ -2740,7 +2740,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
      ],
      launchTitle:'Maria Imaculada (inglês)',
      desc:'18–20h'},
-    {name:'Quarta Sertaneja', icon:'🤠', article:'da', dia:'quarta-feira', pool:'só sertanejo e sofrência',
+    {selo:'QS', name:'Quarta Sertaneja', icon:'🤠', article:'da', dia:'quarta-feira', pool:'só sertanejo e sofrência', seloGenres:['sertanejo','sofrencia'], seloArtists:['Sandrina','Àddois'], seloExcludeArtists:['Forró É Ddemais'],
      titles:[
        {t:'Foge do Espelho', a:['Adde Morais']},
        {t:'Cicatriz da Punhalada', a:['Adde Morais','Adde Morais & Ninho']},
@@ -2751,7 +2751,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
        {t:'Noite Enluarada', a:['Addoido']}
      ],
      desc:'18–20h'},
-    {name:'Quinta Pop', icon:'🎤', article:'da', dia:'quinta-feira', pool:'só pop',
+    {selo:'QP', name:'Quinta Pop', icon:'🎤', article:'da', dia:'quinta-feira', pool:'só pop', seloGenres:['pop','reggae'], seloArtists:['Luna Vibe','Morales','Vivi Leduc','Addoido'], seloExcludeArtists:['Banda Addorei'],
      titles:[
        {t:"Let's Dance", a:['Luna Vibe']},
        {t:'Realizar', a:['Banda Addorei']},
@@ -2762,7 +2762,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
        {t:'Onde Está o Amor', a:['Adde Morais']}
      ],
      desc:'18–20h'},
-    {name:'Sexta Samba e Pagode', icon:'🥁', article:'da', dia:'sexta-feira', pool:'só samba e pagode',
+    {selo:'SSP', name:'Sexta Samba e Pagode', icon:'🥁', article:'da', dia:'sexta-feira', pool:'só samba e pagode', seloGenres:['samba','pagode'], seloArtists:[],
      titles:[
        {t:'Coisa de Momento', a:['Grupo Noite Addentro']},
        {t:'Malícia no Olhar', a:['Grupo Noite Addentro']},
@@ -2771,7 +2771,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
        {t:'Feitiço do Som', a:['Grupo Noite Addentro']}
      ],
      desc:'18–20h'},
-    {name:'Sábado Retrô', icon:'🪩', article:'do', dia:'sábado', pool:'só flashback e dance retrô',
+    {selo:'SR', name:'Sábado Retrô', icon:'🪩', article:'do', dia:'sábado', pool:'só flashback e dance retrô', seloGenres:['retro'], seloArtists:['Nostalgic Glow Band'],
      titles:[
        {t:'Autumn Wind', a:['Nostalgic Glow Band','Nostalgic']},
        {t:'Mirror of the Heart', a:['Nostalgic Glow Band','Nostalgic']},
@@ -2800,7 +2800,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }
     return -1;
   }
-  function stationThemePool(theme){
+  function stationThemeFixedPool(theme){
     /* Pool = lista fixa do dia, na ordem postada, só com as faixas que
        já existem no catálogo. Cada item casa pelo título normalizado;
        havendo versões, ganha o intérprete da lista ("a", na ordem).
@@ -2847,7 +2847,27 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
       }
       return -1;
     }
-    return pool.length ? pool[pool.length - 1] : -1;
+    var fixed = stationThemeFixedPool(theme);
+    return fixed.length ? fixed[fixed.length - 1] : (pool.length ? pool[pool.length - 1] : -1);
+  }
+  /* Selo literal do dia (ordem do Adde, 25/12/2026): cada faixa
+     pertence ao selo do seu gênero/intérprete (DF, SL, TA, QS, QP,
+     SSP, SR) e o bloco 18h–20h gira SOMENTE entre as faixas do
+     selo daquele dia — lista postada não puxa faixa de outro selo.
+     Fora do bloco, a grade segue normal com o restante. */
+  function stationTrackHasSelo(track, theme){
+    if(stationArtistIdx(track.a, theme.seloExcludeArtists || []) >= 0) return false;
+    var g = stationNorm(track.g);
+    var genreOk = (theme.seloGenres || []).some(function(w){ return g.indexOf(stationNorm(w)) >= 0; });
+    return genreOk || stationArtistIdx(track.a, theme.seloArtists || []) >= 0;
+  }
+  function stationThemePool(theme){
+    var pool = [];
+    TRACKS.forEach(function(track, i){ if(stationTrackHasSelo(track, theme)) pool.push(i); });
+    pool.sort(function(x, y){
+      return featHash(theme.selo + '|' + TRACKS[x].id) - featHash(theme.selo + '|' + TRACKS[y].id);
+    });
+    return pool;
   }
   function stationLaunchKey(dayNumber, theme){ return dayNumber + '|' + theme.name; }
   function stationSlotTrackIdx(slot){
