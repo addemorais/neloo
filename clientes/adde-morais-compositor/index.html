@@ -306,7 +306,10 @@
   .lyric-head h3{font-family:"Playfair Display",serif; font-size:1.45rem; margin:0; line-height:1.12}
   .lyric-head p{margin:4px 0 0; color:#b8ad9a; font-size:.92rem}
   .lyric-close{margin-left:auto; width:46px; height:46px; border-radius:50%; border:1px solid rgba(250,247,240,.3); background:none; color:#faf7f0; font-size:1.1rem; cursor:pointer; flex-shrink:0}
-  .lyric-body{overflow-y:auto; padding:18px 26px 30px; scroll-behavior:smooth}
+  /* Legenda centralizada (Adde, 2026-12-26): respiro em cima/embaixo pra
+     linha atual poder ficar no meio da área de mostragem, sem esconder
+     atrás do card do player (cabeçalho da letra). */
+  .lyric-body{position:relative; overflow-y:auto; padding:min(24dvh,240px) 26px min(24dvh,240px); scroll-behavior:smooth}
   .lyric-line{font-family:"Playfair Display",serif; font-size:1.28rem; line-height:1.45; color:#cfc6b2; padding:5px 10px; border-radius:10px; cursor:pointer; margin:0}
   .lyric-line:hover{color:#fff}
   .lyric-line.now{color:var(--gold-2); background:rgba(185,151,91,.13); font-weight:600}
@@ -1411,7 +1414,12 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     var el = body.querySelector('[data-line="'+idx+'"]');
     if(el){
       el.classList.add('now');
-      var top = el.offsetTop - body.clientHeight/2 + el.clientHeight/2;
+      /* Centraliza a linha atual na área de mostragem: mede pela posição
+         real na tela (offsetTop incluía o cabeçalho e jogava a linha pra
+         cima, escondida atrás do card do player). */
+      var bodyRect = body.getBoundingClientRect();
+      var elRect = el.getBoundingClientRect();
+      var top = body.scrollTop + (elRect.top - bodyRect.top) - body.clientHeight/2 + el.clientHeight/2;
       body.scrollTo({top: Math.max(0,top), behavior:'smooth'});
     }
   }
@@ -1436,7 +1444,9 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }
     $('lyricBody').innerHTML = html;
     $('lEditBtn').hidden = !composerMode;
-    $('lyricBody').scrollTop = 0;
+    /* Abre já abaixo do respiro superior: primeira linha visível; se a
+       faixa está tocando, markLyricLine centraliza a linha atual. */
+    $('lyricBody').scrollTop = Math.max(0, parseFloat(getComputedStyle($('lyricBody')).paddingTop) - 18);
     $('lyricOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
     refreshPlayIcons();
