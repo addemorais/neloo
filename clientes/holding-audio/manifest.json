@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-24 capa definitiva mirror-of-the-heart-nostalgic",
+ "gerado": "2026-12-27 capas definitivas 16-18 gitano-nostalgic o-corpo-padece-forro-e-ddemais amor-pra-sempre-forro-e-ddemais",
  "faixas": 167,
  "arquivos": [
   {
@@ -1389,6 +1389,18 @@
   {
    "path": "capas/mirror-of-the-heart-nostalgic-definitiva.jpg",
    "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/mirror-of-the-heart-nostalgic-definitiva.jpg"
+  },
+  {
+   "path": "capas/gitano-nostalgic-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/gitano-nostalgic-definitiva.jpg"
+  },
+  {
+   "path": "capas/o-corpo-padece-forro-e-ddemais-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/o-corpo-padece-forro-e-ddemais-definitiva.jpg"
+  },
+  {
+   "path": "capas/amor-pra-sempre-forro-e-ddemais-definitiva.jpg",
+   "url": "https://wlyckkjauczfnibmeqat.supabase.co/storage/v1/object/public/streaming/capas/amor-pra-sempre-forro-e-ddemais-definitiva.jpg"
   }
  ]
 }
