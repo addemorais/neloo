@@ -2679,7 +2679,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     }, delay || 400);
   }
   var stationLaunchPlayedKey = ''; /* lançamento do bloco já tocado hoje (dia|temática) */
-  var stationOnHint = '📻 Sintonizado · 🔒 tela apagada toca · 📱 WhatsApp/ligação/alarme primeiro';
+  var stationOnHint = '📻 Sintonizado · 🔒 tela apagada toca';
   var stationPosShown = -10, stationPlaySeq = 0;
   /* Vigia anti-silêncio: quando a entrada atual foi carregada e desde
      quando o áudio está pausado sem motivo (nem pessoa, nem
@@ -3469,7 +3469,7 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     stationSetPlaybackState('playing');
     $('stPlayBtn').textContent = '▶ Voltar pra estação';
     $('stPlayBtn').classList.remove('on');
-    $('stHint').textContent = '📱 WhatsApp/ligação/alarme primeiro · ▶ volta sozinha';
+    $('stHint').textContent = '▶ volta sozinha';
     stationWatchResume();
   }
   /* Vigia de reserva, sem roubar áudio: retoma quando o próprio
