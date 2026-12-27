@@ -1461,7 +1461,6 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   $('lyricOverlay').addEventListener('click', function(e){ if(e.target===this) closeLyric(); });
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape'){ closeLyric(); closeAdmin(); }
-    if((e.ctrlKey||e.metaKey) && e.shiftKey && (e.key==='E'||e.key==='e')){ e.preventDefault(); openUnlock(); }
   });
   $('lyricBody').addEventListener('click', function(e){
     var el = e.target.closest('[data-seek]');
@@ -1591,8 +1590,6 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
     if(gateClicks>=5){ gateClicks = 0; openUnlock(); }
   }
   $('composerGate').addEventListener('click', gateTap);
-  var eyebrow = document.querySelector('.hero-eyebrow');
-  if(eyebrow) eyebrow.addEventListener('click', gateTap);
   $('unlockClose').addEventListener('click', closeAdmin);
   $('unlockOverlay').addEventListener('click', function(e){ if(e.target===this) closeAdmin(); });
   function tryUnlock(){
@@ -4169,7 +4166,6 @@ var TRACKS=[{"id":"ZD0VrwSjSjiU3sPtTMy4","t":"Amor pela Metade","a":"Forró É D
   renderChips(); renderFeatured(); renderList();
   updateComposerUI();
   stationRefresh();
-  if(location.hash==='#compositor' && !composerMode) openUnlock();
 
   /* ---------- catálogo vivo: busca faixas novas no mesmo acervo do streaming ---------- */
   var ARTIST_MAP = {'ADDE MORAIS':'Adde Morais','NOITE ADDENTRO':'Grupo Noite Addentro','Noite Addentro':'Grupo Noite Addentro','Noite addentro':'Grupo Noite Addentro','GRUPO NOITE ADDENTRO':'Grupo Noite Addentro','Grupo Noite Addentro':'Grupo Noite Addentro','FORRÓ É DDEMAIS':'Forró É Ddemais','VOZES DA BÍBLIA':'Vozes da Bíblia','JUAN MONTENEGRO':'Juan Montenegro','SANDRA ROSA':'Sandra Rosa','SANDRINA':'Sandrina','VIVI LEDUC':'Vivi Leduc','ADDMISSÃO SERTANEJA':'Addmissão Sertaneja','BANDA ADDOREI':'Banda Addorei','MORALES':'Morales','ADDE MORAIS & NINHO':'Adde Morais & Ninho','BANDA ADDEANTE':'Banda Addeante'};
