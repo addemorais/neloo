@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neloo Centros Comerciais — Master</title>
+<meta name="description" content="Site master Neloo: centros comerciais, lojas indexadas e controle do Google Meu Negócio num lugar só.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0f172a;color:#e2e8f0}
+header{padding:22px 18px;background:linear-gradient(135deg,#14532d,#0f766e)}h1{margin:0;font-size:25px}header p{margin:6px 0 0;opacity:.92;max-width:760px}
+main{max-width:1100px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px}.card h3{margin:0 0 6px;font-size:18px}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;background:#164e63;font-size:12px;margin:2px 2px 2px 0}
+.ok{background:#14532d}.muted{color:#94a3b8;font-size:14px}
+button,input,select{font:inherit;border-radius:10px;border:1px solid #475569;padding:11px;background:#0b1220;color:#e2e8f0;width:100%;margin:4px 0}
+button{background:#0f766e;border:0;font-weight:700;cursor:pointer;color:#fff}button.sec{background:#334155;width:auto;padding:7px 12px}
+a.btn{display:block;text-align:center;background:#14532d;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:11px;margin-top:10px}
+section{margin:24px 0}h2{margin:0 0 12px}.tblwrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}td,th{padding:8px;border-bottom:1px solid #334155;text-align:left;font-size:14px;vertical-align:top}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:14px}.kpi b{font-size:27px;display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.fila p{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:10px 12px}
+footer{padding:20px;text-align:center;color:#94a3b8;font-size:13px}
+</style></head><body>
+<header><h1>🏬 Neloo Centros Comerciais</h1>
+<p>Site master: cada centro comercial, suas lojas indexadas e o controle do Google Meu Negócio num lugar só. Toda edição nasce na fila, passa por aprovação e só então é aplicada no perfil.</p></header>
+<main>
+<div class="kpis" id="kpis"></div>
+
+<section><h2>Centros comerciais</h2><div class="grid" id="centros"></div></section>
+
+<section class="card"><h2>➕ Indexar loja</h2>
+<select id="fCentro"></select>
+<div class="row"><input id="fLoja" placeholder="Nome da loja (como na placa)"><input id="fCat" placeholder="Categoria (ex.: farmácia, salão, lanchonete)"></div>
+<div class="row"><input id="fSala" placeholder="Sala / loja nº"><input id="fWhats" placeholder="WhatsApp da loja"></div>
+<select id="fGmn"><option>Sem perfil no Google</option><option>Perfil existe — sem acesso</option><option>Perfil sob gestão Neloo</option><option>Perfil verificado e completo</option></select>
+<button onclick="addLoja()">Indexar loja neste centro</button>
+<p class="muted">Salva neste aparelho. A loja indexada já aparece no diretório da página de apresentação do centro (mesmo aparelho). Use Exportar para guardar uma cópia.</p></section>
+
+<section><h2>Lojas indexadas</h2>
+<div class="row"><input id="busca" placeholder="🔎 Buscar loja, categoria ou centro" oninput="render()"><select id="filtroCentro" onchange="render()"></select></div>
+<div class="card tblwrap"><table><thead><tr><th>Loja</th><th>Centro</th><th>Categoria</th><th>Google Meu Negócio</th><th></th></tr></thead><tbody id="lojas"></tbody></table></div></section>
+
+<section class="card"><h2>📋 Fila de edições do Google Meu Negócio</h2>
+<p class="muted">Fluxo: <b>na fila → aprovada → aplicada</b>. Nada é publicado no Google sem aprovação.</p>
+<div class="row"><select id="eTipo"><option>Responder avaliações</option><option>Horários / feriado</option><option>Fotos novas</option><option>Postagem / oferta</option><option>Telefone / WhatsApp</option><option>Criar perfil da loja</option><option>Corrigir endereço/pino</option><option>Descrição / serviços</option></select>
+<input id="eAlvo" placeholder="Centro ou loja"></div>
+<input id="eDetalhe" placeholder="Detalhe da edição">
+<button onclick="addEdicao()">Adicionar à fila</button><div class="fila" id="fila"></div></section>
+
+<section class="card"><h2>💾 Cópia dos dados</h2>
+<div class="row"><button onclick="exportar()">Exportar (baixar JSON)</button>
+<button onclick="document.getElementById('imp').click()">Importar JSON</button></div>
+<input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importar(this)">
+<p class="muted">Guarda lojas indexadas + fila. Na evolução do projeto, estes dados vão para banco compartilhado com login.</p></section>
+</main>
+<footer>Neloo Negócio Local Online · Centros Comerciais · Curitiba/PR</footer>
+<script>
+const CENTROS=[{"slug": "bergamo", "nome": "Centro Comercial Bérgamo", "local": "R. Maestro Carlos Frank — Boqueirão, Curitiba/PR", "conta": "Conta pessoal", "nota": null, "pend": "Avaliações: lotes 2 e 3 de respostas aguardando reconexão da conta", "emoji": "🏬"}, {"slug": "village-xv", "nome": "Centro Comercial Village XV", "local": "R. Maestro Carlos Frank, 2250 — Boqueirão, Curitiba/PR", "conta": "Pessoal + Neloo", "nota": "5,0", "pend": "6 avaliações sem resposta (14/12/2026)", "emoji": "🏙️"}, {"slug": "canet-mall", "nome": "Canet Mall", "local": "Curitiba/PR — endereço a confirmar", "conta": "Conta Neloo", "nota": null, "pend": "Mapear as lojas do centro", "emoji": "🛍️"}, {"slug": "brasilia", "nome": "Centro Comercial Brasília", "local": "Curitiba/PR — endereço a confirmar", "conta": "Conta Neloo", "nota": null, "pend": "Mapear as lojas do centro", "emoji": "🏢"}, {"slug": "galeria-xaxim", "nome": "Galeria Xaxim — DCL Malls", "local": "Xaxim, Curitiba/PR", "conta": "Conta Neloo", "nota": null, "pend": "Mapear as lojas da galeria", "emoji": "🛒"}, {"slug": "street-center-derosso", "nome": "Street Center Derosso", "local": "R. Francisco Derosso, 3073 — Xaxim, Curitiba/PR", "conta": "Conta Neloo", "nota": "4,5", "pend": "233 avaliações sem resposta (14/12/2026); perfil sem telefone, site e horários", "emoji": "⭐"}];
+let lojas=[];let fila=[];
+try{lojas=JSON.parse(localStorage.getItem("ncc_lojas")||"[]")}catch(e){lojas=[]}
+try{fila=JSON.parse(localStorage.getItem("ncc_fila")||"[]")}catch(e){fila=[]}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function salvar(){localStorage.setItem("ncc_lojas",JSON.stringify(lojas));localStorage.setItem("ncc_fila",JSON.stringify(fila))}
+function render(){
+ const pend=fila.filter(f=>f.estado!=="aplicada").length;
+ $("kpis").innerHTML=[[CENTROS.length,"centros no master"],[lojas.length,"lojas indexadas"],[lojas.filter(l=>/gestão|completo/.test(l.gmn)).length,"lojas sob gestão GMN"],[pend,"edições aguardando"]].map(x=>`<div class="kpi"><b>${x[0]}</b>${x[1]}</div>`).join("");
+ $("centros").innerHTML=CENTROS.map(c=>`<div class="card"><h3>${c.emoji} ${esc(c.nome)}</h3><div class="muted">📍 ${esc(c.local)}</div>
+ <span class="badge ok">Perfil master sob gestão</span><span class="badge">${esc(c.conta)}</span><span class="badge">${lojas.filter(l=>l.centro===c.nome).length} lojas indexadas</span>
+ ${c.nota?`<span class="badge">⭐ ${esc(c.nota)}</span>`:""}
+ <p class="muted">⚠️ ${esc(c.pend)}</p><a class="btn" href="./${c.slug}/">Ver página de apresentação →</a></div>`).join("");
+ const fc=$("fCentro").value,fl=$("filtroCentro").value;
+ $("fCentro").innerHTML=CENTROS.map(c=>`<option>${esc(c.nome)}</option>`).join("");if(fc)$("fCentro").value=fc;
+ $("filtroCentro").innerHTML=`<option value="">Todos os centros</option>`+CENTROS.map(c=>`<option>${esc(c.nome)}</option>`).join("");$("filtroCentro").value=fl||"";
+ const q=($("busca").value||"").toLowerCase(),f=$("filtroCentro").value;
+ const vis=lojas.map((l,i)=>({...l,i})).filter(l=>(!f||l.centro===f)&&(!q||(l.nome+" "+l.cat+" "+l.centro).toLowerCase().includes(q)));
+ $("lojas").innerHTML=vis.length?vis.map(l=>`<tr><td><b>${esc(l.nome)}</b><br><span class="muted">${esc(l.sala||"")} ${esc(l.whats||"")}</span></td><td>${esc(l.centro)}</td><td>${esc(l.cat||"—")}</td><td>${esc(l.gmn)}</td><td><button class="sec" onclick="delLoja(${l.i})" title="Remover">✕</button></td></tr>`).join(""):`<tr><td colspan="5" class="muted">Nenhuma loja aqui ainda — indexe a primeira acima.</td></tr>`;
+ $("fila").innerHTML=fila.length?fila.map((x,i)=>`<p>${x.estado==="aplicada"?"✅":x.estado==="aprovada"?"👍":"⏳"} <b>${esc(x.tipo)}</b> — ${esc(x.alvo)}: ${esc(x.detalhe)} <span class="badge">${esc(x.estado)}</span>
+ ${x.estado==="na fila"?`<button class="sec" onclick="mudaEd(${i},'aprovada')">Aprovar</button>`:""}
+ ${x.estado==="aprovada"?`<button class="sec" onclick="mudaEd(${i},'aplicada')">Marcar aplicada</button>`:""}
+ <button class="sec" onclick="delEd(${i})">✕</button></p>`).join(""):'<p class="muted">Fila vazia.</p>';
+ salvar();
+}
+function addLoja(){const n=$("fLoja").value.trim();if(!n)return alert("Nome da loja?");lojas.push({centro:$("fCentro").value,nome:n,cat:$("fCat").value.trim(),sala:$("fSala").value.trim(),whats:$("fWhats").value.trim(),gmn:$("fGmn").value});$("fLoja").value="";$("fCat").value="";$("fSala").value="";$("fWhats").value="";render()}
+function delLoja(i){if(confirm("Remover esta loja do índice?")){lojas.splice(i,1);render()}}
+function addEdicao(){const a=$("eAlvo").value.trim();if(!a)return alert("Centro ou loja?");fila.push({tipo:$("eTipo").value,alvo:a,detalhe:$("eDetalhe").value.trim(),estado:"na fila"});$("eDetalhe").value="";render()}
+function mudaEd(i,e){fila[i].estado=e;render()}
+function delEd(i){if(confirm("Remover da fila?")){fila.splice(i,1);render()}}
+function exportar(){const b=new Blob([JSON.stringify({lojas,fila},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="neloo-centros-comerciais.json";a.click();URL.revokeObjectURL(a.href)}
+function importar(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(Array.isArray(d.lojas))lojas=d.lojas;if(Array.isArray(d.fila))fila=d.fila;render();alert("Dados importados ✔")}catch(e){alert("Arquivo inválido")}})}
+render();
+</script></body></html>

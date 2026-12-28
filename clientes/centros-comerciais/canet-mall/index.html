@@ -1,0 +1,53 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canet Mall — Neloo Centros Comerciais</title>
+<meta name="description" content="Canet Mall, Curitiba/PR — endereço a confirmar. Diretório de lojas e presença no Google cuidados pela Neloo.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f8fafc;color:#0f172a}
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:44px 20px 36px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.28),transparent 42%),radial-gradient(circle at 10% 90%,rgba(255,255,255,.16),transparent 40%)}
+.hero>*{position:relative}.emoji{font-size:52px}.hero h1{margin:8px 0 6px;font-size:clamp(26px,6vw,40px);line-height:1.15}
+.hero p{margin:4px auto;max-width:620px;opacity:.95}.selo{display:inline-block;margin-top:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700}
+main{max-width:860px;margin:auto;padding:20px 16px 8px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(15,23,42,.06)}
+.card h2{margin:0 0 10px;font-size:20px}.muted{color:#64748b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mini{background:#f1f5f9;border-radius:14px;padding:14px}.mini b{display:block;font-size:17px;margin-bottom:3px}
+.loja{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #e2e8f0;padding:11px 2px}.loja:last-child{border-bottom:0}
+.tag{font-size:12px;background:#ecfdf5;color:#166534;border:1px solid #bbf7d0;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}@media(max-width:560px){.cta{grid-template-columns:1fr}}
+a.btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:14px;padding:15px;color:#fff;background:#16a34a}
+a.btn.alt{background:#1e3a8a}a.voltar{color:#475569;font-weight:700;text-decoration:none}
+footer{text-align:center;color:#94a3b8;font-size:13px;padding:18px}
+</style></head><body>
+<header class="hero"><div class="emoji">🛍️</div><h1>Canet Mall</h1>
+<p>📍 Curitiba/PR — endereço a confirmar</p><p>Perfil sob gestão Neloo</p>
+<span class="selo">Presença no Google cuidada pela Neloo</span></header>
+<main>
+<div class="card"><h2>O centro no mapa</h2>
+<p class="muted">Quem procura uma loja aqui perto encontra primeiro quem está bem posicionado no Google. O perfil master do <b>Canet Mall</b> já está sob gestão da Neloo — e cada loja do centro pode ter o seu próprio perfil, indexado e cuidado a partir de um único lugar.</p>
+<div class="grid">
+<div class="mini"><b>🏬 Perfil master</b>Centro encontrado na busca e no Maps, com informações conferidas.</div>
+<div class="mini"><b>🛍️ Lojas indexadas</b>Cada loja com sala, categoria e WhatsApp no diretório do centro.</div>
+<div class="mini"><b>⭐ Avaliações</b>Respostas cuidadas em lote aprovado — cliente respondido volta.</div>
+</div></div>
+
+<div class="card"><h2>Próximo passo</h2><p>Mapear e indexar cada loja, com perfil próprio no Google.</p>
+<p class="muted">Toda edição passa por aprovação antes de ir ao ar no Google. Sem surpresa, sem perfil abandonado.</p></div>
+
+<div class="card"><h2>Lojas do centro</h2><div id="diretorio"></div></div>
+
+<div class="cta">
+<a class="btn" href="https://wa.me/5541997251658?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20gest%C3%A3o%20do%20Canet%20Mall%20no%20Google%20%28Neloo%20Centros%20Comerciais%29." target="_blank" rel="noopener">💬 Falar com a Neloo no WhatsApp</a>
+<a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Canet%20Mall%20Curitiba/PR%20%E2%80%94%20endere%C3%A7o%20a%20confirmar" target="_blank" rel="noopener">🧭 Como chegar</a>
+</div>
+<p><a class="voltar" href="../">← Todos os centros comerciais Neloo</a></p>
+</main>
+<footer>Neloo Negócio Local Online · Curitiba/PR</footer>
+<script>
+const CENTRO="Canet Mall";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lojas=[];try{lojas=JSON.parse(localStorage.getItem("ncc_lojas")||"[]")}catch(e){}
+const minhas=lojas.filter(l=>l.centro===CENTRO);
+document.getElementById("diretorio").innerHTML=minhas.length?minhas.map(l=>`<div class="loja"><div><b>${esc(l.nome)}</b><br><span class="muted">${esc(l.cat||"")}${l.sala?" · "+esc(l.sala):""}</span></div><span class="tag">${esc(l.gmn)}</span></div>`).join("")
+:`<p class="muted">Diretório em montagem — as lojas estão sendo mapeadas e indexadas pela Neloo. Quer a sua loja aqui? Chama no WhatsApp 👇</p>`;
+</script></body></html>
