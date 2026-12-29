@@ -631,7 +631,7 @@
 <div class="overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
   <div class="dialog">
     <h2 id="noticeTitle">Aviso médico</h2>
-    <p class="notice-text">As explicações são simples e gerais, tiradas das bulas, só para conhecer cada remédio. Elas <strong>não substituem a orientação do médico ou do farmacêutico</strong> e não dizem a dose nem o motivo exato no caso da Dona Maria.</p>
+    <p class="notice-text">As explicações são simples e gerais, tiradas das bulas, só para conhecer cada remédio. Elas <strong>não substituem a orientação do médico ou do farmacêutico</strong> e não dizem o motivo exato no caso da Dona Maria.</p>
     <p class="notice-text">Não pare, troque ou mude nenhum remédio sem falar com o médico. Na dúvida, confira a receita ou fale com a farmácia.</p>
     <p class="notice-text">As marcações zeram sozinhas quando começa um dia novo. O acompanhamento é aberto pelo link: quem abre vê as marcações e o histórico e pode marcar. A semana renova no domingo, sem apagar o mês.</p>
     <div class="row">
@@ -656,59 +656,66 @@
   "use strict";
 
   /* Lista corrigida — cada comprimido é um item clicável.
-     Quantidade 2 = dois itens separados. Sem dose em mg. */
+     Quantidade 2 = dois itens separados. Dose em mg informada pela família (AAS e Forxiga ainda sem mg). */
   var PERIODS = [
     { id:"manha", title:"Manhã", icon:"sun", meds:[
-      { name:"Enalapril",        qty:1 },
-      { name:"Hidroclorotiazida",qty:1 },
-      { name:"Carvedilol",       qty:1 },
-      { name:"Metformina (Glifage)", qty:2 },
-      { name:"Codein",           qty:1 }
+      { name:"Enalapril",        dose:"10 mg", qty:1 },
+      { name:"Hidroclorotiazida",dose:"25 mg", qty:1 },
+      { name:"Carvedilol",       dose:"25 mg", qty:1 },
+      { name:"Metformina (Glifage)", dose:"500 mg", qty:2 },
+      { name:"Codein",           dose:"30 mg", qty:1 }
     ]},
     { id:"tarde", title:"Tarde", icon:"cloudSun", meds:[
-      { name:"Gliclazida", qty:2 },
+      { name:"Gliclazida", dose:"30 mg", qty:2 },
       { name:"Forxiga",    qty:1 },
       { name:"AAS",        qty:1 }
     ]},
     { id:"noite", title:"Noite", icon:"moon", meds:[
-      { name:"Enalapril",            qty:1 },
-      { name:"Sinvastatina",         qty:1 },
-      { name:"Metformina (Glifage)", qty:1 },
-      { name:"Paracetamol",          qty:1 },
+      { name:"Enalapril",            dose:"10 mg", qty:1 },
+      { name:"Sinvastatina",         dose:"20 mg", qty:1 },
+      { name:"Metformina (Glifage)", dose:"500 mg", qty:1 },
+      { name:"Paracetamol",          dose:"500 mg", qty:1 },
       { name:"Insulina — 10 unidades",        qty:1, sub:"Aplicar à noite", icon:"syringe", takenVerb:"Aplicado" }
     ]}
   ];
 
-  /* Glossário pesquisado nas bulas (linguagem simples, sem dose
-     e sem recomendação). "when" = em que parte do dia ele aparece. */
+  /* Glossário pesquisado nas bulas (linguagem simples e sem
+     recomendação). "when" = em que parte do dia ele aparece;
+     "dose" = mg informado pela família, quando já informado. */
   var INFO = {
     "Enalapril": {
       when: "Manhã e noite",
+      dose: "10 mg",
       text: "Ajuda a controlar a pressão alta. Ele relaxa os vasos sanguíneos, o que facilita o trabalho do coração. Também é usado para proteger o coração quando ele está fraco (insuficiência cardíaca).",
       source: "https://www.drogasil.com.br/bulas/maleato-de-enalapril"
     },
     "Hidroclorotiazida": {
       when: "Manhã",
+      dose: "25 mg",
       text: "É um remédio que faz urinar mais (diurético). Ao eliminar o excesso de líquido e sal do corpo, ajuda a baixar a pressão e a diminuir inchaços.",
       source: "https://www.drogariaminasbrasil.com.br/bulas/hidroclorotiazida"
     },
     "Carvedilol": {
       when: "Manhã",
+      dose: "25 mg",
       text: "Ajuda a controlar a pressão alta e protege o coração. É usado quando o coração está fraco e também para a dor no peito de origem cardíaca (angina).",
       source: "https://www.drogasil.com.br/bulas/carvedilol"
     },
     "Gliclazida": {
       when: "Tarde",
+      dose: "30 mg",
       text: "Remédio para o diabetes tipo 2. Ele ajuda o pâncreas a liberar insulina, o hormônio que controla o açúcar no sangue.",
       source: "https://www.drogasil.com.br/bulas/gliclazida"
     },
     "Metformina (Glifage)": {
       when: "Manhã e noite",
+      dose: "500 mg",
       text: "Remédio para o diabetes tipo 2. Ajuda a baixar o açúcar no sangue e costuma ser usado junto com outros remédios para diabetes.",
       source: "https://www.drogasil.com.br/bulas/glifage"
     },
     "Codein": {
       when: "Manhã",
+      dose: "30 mg",
       text: "Remédio para aliviar dor moderada. A substância é a codeína, um analgésico forte que age no cérebro diminuindo a sensação de dor. Só é vendido com receita médica retida na farmácia.",
       source: "https://bula-anvisa.s3.sa-east-1.amazonaws.com/102980199_paciente.pdf"
     },
@@ -724,11 +731,13 @@
     },
     "Sinvastatina": {
       when: "Noite",
+      dose: "20 mg",
       text: "Ajuda a baixar o colesterol ruim e as gorduras do sangue. Com isso, protege o coração e os vasos, diminuindo o risco de infarto e derrame.",
       source: "https://www.pro.novartis.com/br-pt/sites/pro_novartis_com_br/files/2026-01/Bula-SINVASTATINA-Comprimido-revestido-Paciente.pdf"
     },
     "Paracetamol": {
       when: "Noite",
+      dose: "500 mg",
       text: "Alivia dores leves a moderadas, como dor de cabeça e dor no corpo, e ajuda a baixar a febre.",
       source: "https://www.drogasil.com.br/bulas/paracetamol"
     },
@@ -786,6 +795,8 @@
           periodId: period.id,
           periodTitle: period.title,
           name: med.name,
+          dose: med.dose || null,
+          displayName: med.name + (med.dose ? " " + med.dose : ""),
           index: i,
           qty: med.qty,
           sub: med.sub || null,
@@ -936,12 +947,12 @@
           '<span class="toggle-label">Marcar</span>' +
         '</button>';
 
-      card.querySelector(".name").textContent = item.name;
+      card.querySelector(".name").textContent = item.displayName;
       var subEl = card.querySelector(".sub");
       subEl.textContent = sub;
 
       var nameBtn = card.querySelector(".name-btn");
-      nameBtn.setAttribute("aria-label", item.name + ". Toque para saber para que serve.");
+      nameBtn.setAttribute("aria-label", item.displayName + ". Toque para saber para que serve.");
       nameBtn.addEventListener("click", function(){ openInfo(item.name); });
 
       var toggleBtn = card.querySelector(".med-toggle");
@@ -1000,7 +1011,7 @@
           els.card.classList.add("taken");
           els.toggle.setAttribute("aria-pressed", "true");
           els.toggle.setAttribute("aria-label",
-            item.name + ", " + period.title + ", já " + item.takenVerb.toLowerCase() + " às " + takenAt + ". Toque para desmarcar.");
+            item.displayName + ", " + period.title + ", já " + item.takenVerb.toLowerCase() + " às " + takenAt + ". Toque para desmarcar.");
           els.sub.textContent = item.takenVerb + " às " + takenAt +
             (state.by && state.by[item.id] ? " · " + state.by[item.id] : "");
           els.label.textContent = item.takenVerb;
@@ -1008,7 +1019,7 @@
           els.card.classList.remove("taken");
           els.toggle.setAttribute("aria-pressed", "false");
           els.toggle.setAttribute("aria-label",
-            item.name + ", " + period.title + ", " + els.subText + ". Toque para marcar como " + item.takenVerb.toLowerCase() + ".");
+            item.displayName + ", " + period.title + ", " + els.subText + ". Toque para marcar como " + item.takenVerb.toLowerCase() + ".");
           els.sub.textContent = els.subText;
           els.label.textContent = "Marcar";
         }
@@ -1053,7 +1064,7 @@
     empty.style.display = takenItems.length ? "none" : "";
     takenItems.forEach(function(item){
       var li = document.createElement("li");
-      var label = item.name + (item.qty > 1 ? " (" + item.index + " de " + item.qty + ")" : "");
+      var label = item.displayName + (item.qty > 1 ? " (" + item.index + " de " + item.qty + ")" : "");
       li.innerHTML = '<span class="tick">✓</span><span></span><span class="when"></span>';
       li.children[1].textContent = label + " — " + item.periodTitle.toLowerCase();
       li.children[2].textContent = state.taken[item.id] +
@@ -1292,7 +1303,7 @@
   function openInfo(name){
     var info = INFO[name];
     if (!info) return;
-    document.getElementById("infoTitle").textContent = name;
+    document.getElementById("infoTitle").textContent = name + (info.dose ? " " + info.dose : "");
     document.getElementById("infoWhen").textContent = info.when;
     document.getElementById("infoText").textContent = info.text;
     var sourceEl = document.getElementById("infoSource");
@@ -1320,7 +1331,7 @@
     var details = document.createElement("details");
     var summary = document.createElement("summary");
     var nameSpan = document.createElement("span");
-    nameSpan.textContent = name;
+    nameSpan.textContent = name + (info.dose ? " " + info.dose : "");
     var whenSpan = document.createElement("span");
     whenSpan.className = "when";
     whenSpan.textContent = info.when;
