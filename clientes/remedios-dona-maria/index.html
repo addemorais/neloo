@@ -132,7 +132,7 @@
     .install-actions{grid-template-columns:1fr}
   }
 
-  /* ---------- família: código para todos acompanharem ---------- */
+  /* ---------- família: acompanhamento aberto pelo link ---------- */
   .family{
     margin-top:16px;background:var(--surface);border:2px solid var(--green);
     border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
@@ -538,18 +538,15 @@
       <span class="family-ico" aria-hidden="true">👨‍👩‍👧‍👦</span>
       <div>
         <h2 id="familyTitle">Família</h2>
-        <p class="family-status" id="familyStatus" aria-live="polite">Entre com o código para todos acompanharem.</p>
+        <p class="family-status" id="familyStatus" aria-live="polite">Aberto para a família acompanhar.</p>
       </div>
     </div>
     <div class="family-fields" id="familyFields">
-      <label class="sr-only" for="familyCodeInput">Código da família</label>
-      <input id="familyCodeInput" type="text" placeholder="Código da família" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <label class="sr-only" for="familyNameInput">Seu nome (opcional)</label>
-      <input id="familyNameInput" type="text" placeholder="Seu nome (opcional)" autocomplete="name" maxlength="40">
+      <input id="familyNameInput" type="text" placeholder="Seu nome (opcional) — quem marcou" autocomplete="name" maxlength="40">
     </div>
     <div class="family-actions">
-      <button type="button" class="enter" id="familyEnter">Entrar</button>
-      <button type="button" class="leave" id="familyLeave" hidden>Sair</button>
+      <button type="button" class="enter" id="familyShare">Compartilhar com a família</button>
     </div>
   </section>
 
@@ -572,7 +569,7 @@
 
   <section class="history" aria-labelledby="historyTitle">
     <h2 id="historyTitle">Histórico</h2>
-    <p class="intro">Dias quitados ficam guardados. Com o código da família, todos veem.</p>
+    <p class="intro">Dias quitados ficam guardados. Todos veem pelo mesmo link.</p>
     <div class="history-tabs" role="group" aria-label="Ver histórico por semana ou por mês">
       <button type="button" id="historyWeekBtn" aria-pressed="true">Semana</button>
       <button type="button" id="historyMonthBtn" aria-pressed="false">Mês</button>
@@ -636,7 +633,7 @@
     <h2 id="noticeTitle">Aviso médico</h2>
     <p class="notice-text">As explicações são simples e gerais, tiradas das bulas, só para conhecer cada remédio. Elas <strong>não substituem a orientação do médico ou do farmacêutico</strong> e não dizem a dose nem o motivo exato no caso da Dona Maria.</p>
     <p class="notice-text">Não pare, troque ou mude nenhum remédio sem falar com o médico. Na dúvida, confira a receita ou fale com a farmácia.</p>
-    <p class="notice-text">As marcações zeram sozinhas quando começa um dia novo. Sem o código, ficam só neste aparelho. Com o código da família, as marcações e o histórico são compartilhados com quem tem o código. A semana renova no domingo, sem apagar o mês.</p>
+    <p class="notice-text">As marcações zeram sozinhas quando começa um dia novo. O acompanhamento é aberto pelo link: quem abre vê as marcações e o histórico e pode marcar. A semana renova no domingo, sem apagar o mês.</p>
     <div class="row">
       <button type="button" id="noticeClose">Fechar</button>
     </div>
@@ -757,21 +754,19 @@
   var STORAGE_KEY = "remedios-dona-maria-v1";
   var HISTORY_KEY = "remedios-dona-maria-history-v1";
 
-  /* Grupo fechado da família (Supabase). A chave abaixo é a pública
-     (publishable) já usada no site; o código da família NÃO fica no
-     aplicativo — cada aparelho guarda o seu, digitado pela pessoa. */
+  /* Acompanhamento aberto da família (Supabase), sem senha: quem abre
+     o link vê e marca. A chave abaixo é a pública (publishable). */
   var SUPABASE_URL = "https://wlyckkjauczfnibmeqat.supabase.co";
   var SUPABASE_KEY = "sb_publishable_MnuO351R9Yuoi4_OXXd3OQ_vykl7L9b";
-  var FAMILY_CODE_KEY = "remedios-dona-maria-family-code";
   var FAMILY_NAME_KEY = "remedios-dona-maria-family-name";
   var PENDING_KEY = "remedios-dona-maria-pending-v1";
-  var familyCode = "";
+  var OPEN_UPLOAD_KEY = "remedios-dona-maria-open-upload-v1";
   var familyName = "";
-  var familyValidated = false;
   var syncing = false;
   try{
-    familyCode = localStorage.getItem(FAMILY_CODE_KEY) || "";
     familyName = localStorage.getItem(FAMILY_NAME_KEY) || "";
+    /* limpa o código antigo guardado neste aparelho: não é mais usado */
+    localStorage.removeItem("remedios-dona-maria-family-code");
   }catch(e){}
 
   function todayKey(d){
@@ -1381,7 +1376,7 @@
     overlay.classList.remove("open");
     renderAll();
     markedIds.forEach(function(id){ queueMark(state.date, id, false, true); });
-    if (markedIds.length && familyCode) flushPending();
+    if (markedIds.length) flushPending();
   });
   overlay.addEventListener("click", function(ev){
     if (ev.target === overlay) overlay.classList.remove("open");
@@ -1411,13 +1406,10 @@
     if (!document.hidden) ensureToday();
   });
 
-  /* ---------- família: grupo fechado com código ---------- */
+  /* ---------- família: acompanhamento aberto, sem senha ---------- */
   var familyStatusEl = document.getElementById("familyStatus");
-  var familyFieldsEl = document.getElementById("familyFields");
-  var familyCodeInput = document.getElementById("familyCodeInput");
   var familyNameInput = document.getElementById("familyNameInput");
-  var familyEnterBtn = document.getElementById("familyEnter");
-  var familyLeaveBtn = document.getElementById("familyLeave");
+  var familyShareBtn = document.getElementById("familyShare");
 
   function setFamilyStatus(text, isError){
     familyStatusEl.textContent = text;
@@ -1425,18 +1417,34 @@
   }
   function connectedText(){
     var now = new Date();
-    return "Conectado ✓" + (familyName ? " · " + familyName : "") +
+    return "Aberto para a família ✓" + (familyName ? " · " + familyName : "") +
       " · atualizado às " +
       String(now.getHours()).padStart(2,"0") + ":" +
       String(now.getMinutes()).padStart(2,"0");
   }
   function renderFamily(){
-    var connected = !!familyCode;
-    familyFieldsEl.hidden = connected;
-    familyEnterBtn.hidden = connected;
-    familyLeaveBtn.hidden = !connected;
-    if (!connected) familyNameInput.value = familyName;
+    if (document.activeElement !== familyNameInput) familyNameInput.value = familyName;
   }
+  familyNameInput.addEventListener("input", function(){
+    familyName = familyNameInput.value.trim().slice(0, 40);
+    try{ localStorage.setItem(FAMILY_NAME_KEY, familyName); }catch(e){}
+  });
+  familyShareBtn.addEventListener("click", function(){
+    var url = window.location.href.split("#")[0];
+    var text = "Remédios da Dona Maria — acompanhamento aberto para a família:";
+    if (navigator.share){
+      navigator.share({ title: "Remédios da Dona Maria", text: text, url: url })
+        .catch(function(){});
+    } else if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        setFamilyStatus("Link copiado ✓ Manda para a família.");
+      }).catch(function(){
+        setFamilyStatus(url);
+      });
+    } else {
+      setFamilyStatus(url);
+    }
+  });
 
   function rpc(name, payload){
     return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
@@ -1471,7 +1479,6 @@
     try{ localStorage.setItem(PENDING_KEY, JSON.stringify(list)); }catch(e){}
   }
   function queueMark(day, itemId, taken, silent){
-    if (!familyCode) return;
     var list = loadPending().filter(function(op){
       return !(op.day === day && op.item === itemId);
     });
@@ -1479,20 +1486,20 @@
     savePending(list);
     if (!silent){
       flushPending().then(function(ok){
-        if (ok && familyValidated) setFamilyStatus(connectedText());
+        if (ok) setFamilyStatus(connectedText());
         else if (!ok) setFamilyStatus("Sem conexão. Ficou neste aparelho e sobe depois.", true);
       });
     }
   }
   function flushPending(){
     var list = loadPending();
-    if (!familyCode || !list.length) return Promise.resolve(true);
+    if (!list.length) return Promise.resolve(true);
     var chain = Promise.resolve(true);
     list.forEach(function(op){
       chain = chain.then(function(ok){
         if (!ok) return false;
-        return rpc("remedios_marcar", {
-          p_code: familyCode, p_day: op.day, p_item: op.item,
+        return rpc("remedios_marcar_aberto", {
+          p_day: op.day, p_item: op.item,
           p_taken: op.taken, p_by: op.by || null
         }).then(function(){
           savePending(loadPending().filter(function(o){
@@ -1545,15 +1552,14 @@
 
   function fetchRows(){
     var to = new Date();
-    return rpc("remedios_listar", {
-      p_code: familyCode,
+    return rpc("remedios_listar_aberto", {
       p_from: todayKey(addDays(to, -399)),
       p_to: todayKey(to)
     });
   }
 
   function syncRemote(){
-    if (!familyCode || syncing) return Promise.resolve(false);
+    if (syncing) return Promise.resolve(false);
     syncing = true;
     ensureToday();
     return flushPending().then(function(flushed){
@@ -1572,79 +1578,28 @@
     });
   }
 
-  familyEnterBtn.addEventListener("click", function(){
-    var code = familyCodeInput.value.trim();
-    var name = familyNameInput.value.trim().slice(0, 40);
-    if (!code){
-      setFamilyStatus("Digite o código da família.", true);
-      familyCodeInput.focus();
-      return;
-    }
-    familyEnterBtn.disabled = true;
-    setFamilyStatus("Entrando…");
-    rpc("remedios_entrar", { p_code: code }).then(function(ok){
-      if (ok !== true){
-        setFamilyStatus("Código não confere. Confira e tente de novo.", true);
-        return null;
-      }
-      familyCode = code;
-      familyName = name;
-      familyValidated = true;
-      try{
-        localStorage.setItem(FAMILY_CODE_KEY, familyCode);
-        localStorage.setItem(FAMILY_NAME_KEY, familyName);
-      }catch(e){}
-      familyCodeInput.value = "";
-      renderFamily();
-      /* o que já estava marcado hoje neste aparelho entra no grupo */
+  renderFamily();
+  setFamilyStatus("Conectando…");
+  /* primeira abertura sem senha: o que já estava marcado hoje neste
+     aparelho entra no acompanhamento aberto (uma vez só) */
+  try{
+    if (!localStorage.getItem(OPEN_UPLOAD_KEY)){
       Object.keys(state.taken).forEach(function(id){
         queueMark(state.date, id, true, true);
       });
-      return syncRemote();
-    }).catch(function(err){
-      setFamilyStatus(err && err.status
-        ? "Grupo ainda não liberado. Tente mais tarde."
-        : "Sem conexão. Tente de novo.", true);
-    }).then(function(){
-      familyEnterBtn.disabled = false;
-    });
-  });
-
-  familyLeaveBtn.addEventListener("click", function(){
-    familyCode = "";
-    familyValidated = false;
-    try{ localStorage.removeItem(FAMILY_CODE_KEY); }catch(e){}
-    savePending([]);
-    renderFamily();
-    setFamilyStatus("Saiu. Agora só neste aparelho.");
-  });
-
-  renderFamily();
-  if (familyCode){
-    setFamilyStatus("Conectando…");
-    rpc("remedios_entrar", { p_code: familyCode }).then(function(ok){
-      if (ok !== true){
-        familyCode = "";
-        try{ localStorage.removeItem(FAMILY_CODE_KEY); }catch(e){}
-        renderFamily();
-        setFamilyStatus("Código não confere mais. Entre de novo.", true);
-        return null;
-      }
-      familyValidated = true;
-      return syncRemote();
-    }).catch(function(){
-      setFamilyStatus("Sem conexão agora. Mostrando este aparelho.", true);
-    });
-  }
+      localStorage.setItem(OPEN_UPLOAD_KEY, "1");
+    }
+  }catch(e){}
+  syncRemote();
   /* todos acompanhando: busca ao voltar para a tela e a cada 15s */
   setInterval(function(){
-    if (familyCode && familyValidated && !document.hidden) syncRemote();
+    if (!document.hidden) syncRemote();
   }, 15000);
   window.addEventListener("focus", function(){
-    if (familyCode && familyValidated) syncRemote();
+    syncRemote();
   });
   document.addEventListener("visibilitychange", function(){
-    if (!document.hidden && familyCode && familyValidated) syncRemote();
+    if (!document.hidden) syncRemote();
   });
 
   save();
